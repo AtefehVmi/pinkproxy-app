@@ -11,6 +11,10 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        deepPurple: "#280539",
+        primary: "#FF31C5",
+        grey: "#6F777A",
+        active: "#F5F8F9",
       },
     },
   },
