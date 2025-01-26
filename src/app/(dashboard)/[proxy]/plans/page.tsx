@@ -1,13 +1,30 @@
 import Description from "@/modules/Plans/Description";
 import Features from "@/modules/Plans/Features";
 import Pricing from "@/modules/Plans/Pricing";
+import RotatingIcon from "public/icons/rotating-big.svg";
 
 const RotatingResidential = () => {
   return (
     <div className="flex flex-col gap-20 p-[30px]">
       <div className="grid grid-cols-2 gap-5">
-        <Description />
-        <Features />
+        <Description
+          Icon={RotatingIcon}
+          title={"Rotating Residential pricing"}
+          desc={
+            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
+          }
+        />
+        <Features
+          features={[
+            "Precise Geo-Targeting",
+            "Multi-Protocol Compatibility",
+            "Dynamic Proxy Rotation",
+            "Unlimited Scalability",
+            "24/7 Expert Support",
+            "Lightning-Fast Performance",
+            "24/7 support",
+          ]}
+        />
       </div>
       <Pricing
         products={[

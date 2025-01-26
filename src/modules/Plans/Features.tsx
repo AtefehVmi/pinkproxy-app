@@ -1,16 +1,11 @@
 import Checkbox from "public/icons/checkbox-circle-fill.svg";
+import React from "react";
 
-const features = [
-  "Precise Geo-Targeting",
-  "Multi-Protocol Compatibility",
-  "Dynamic Proxy Rotation",
-  "Unlimited Scalability",
-  "24/7 Expert Support",
-  "Lightning-Fast Performance",
-  "24/7 support",
-];
+interface FeaturesProps {
+  features: string[];
+}
 
-const Features = () => {
+const Features: React.FC<FeaturesProps> = ({ features }) => {
   return (
     <div className="flex bg-white flex-col justify-between p-6 w-full">
       <h3 className="text-lg leading-[18px] font-semibold">
