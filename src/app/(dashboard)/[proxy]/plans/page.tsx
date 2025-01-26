@@ -7,7 +7,7 @@ import RotatingIcon from "public/icons/rotating-big.svg";
 
 const RotatingResidential = () => {
   return (
-    <div className="flex flex-col gap-20 p-[30px]">
+    <div className="flex flex-col gap-20">
       <div className="grid grid-cols-2 gap-5">
         <Description
           Icon={RotatingIcon}
