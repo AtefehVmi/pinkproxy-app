@@ -16,6 +16,7 @@ export default {
         primary: "#FF31C5",
         grey: "#6F777A",
         active: "#F5F8F9",
+        tertiary: "#E7EDEE",
       },
       maxWidth: { container: "1060px" },
     },
