@@ -1,4 +1,5 @@
 import Description from "@/modules/Plans/Description";
+import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import Pricing from "@/modules/Plans/Pricing";
 import RotatingIcon from "public/icons/rotating-big.svg";
@@ -58,6 +59,10 @@ const RotatingResidential = () => {
           },
         ]}
       />
+
+      <div className="grid grid-cols-2 gap-5">
+        <EnterprisePlan />
+      </div>
     </div>
   );
 };
