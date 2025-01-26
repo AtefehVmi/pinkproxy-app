@@ -11,7 +11,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
       <Navbar />
       <div className="flex">
         <Sidebar />
-        {children}
+        <div className="dashboard-layout__content grow">{children}</div>
       </div>
     </div>
   );

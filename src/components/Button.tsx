@@ -25,13 +25,13 @@ const Button = ({
     variant === "primary" &&
       "bg-buttonPrimary py-[14px] lg:py-5 w-1/2 sm:w-fit text-white hover:bg-buttonPrimary/80",
     variant === "secondary" &&
-      "bg-white text-primary py-[14px] w-1/2 sm:w-fit lg:py-5 hover:bg-white/10 border-[1px] border-borderColor",
+      "bg-deepRed text-white py-[14px] w-1/2 sm:w-fit lg:py-5 hover:bg-deepRed/80 border-[1px] border-borderColor",
     variant === "tertiary" &&
       "bg-tertiary py-[14px] text-black hover:bg-tertiary/80",
     variant === "ghost" &&
       "bg-transparent py-5 text-white border-[1px] border-white hover:bg-white/20",
     variant === "outlined" &&
-      "bg-transparent py-5 text-primary border-[1px] border-primary hover:bg-primary/10"
+      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
   );
 
   return (

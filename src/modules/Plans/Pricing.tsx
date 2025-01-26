@@ -5,7 +5,7 @@ import React from "react";
 import cn from "@/utils/cn";
 
 import { useRouter } from "next/navigation";
-import Button from "@/components/Buuton";
+import Button from "@/components/Button";
 
 interface Product {
   name: string;

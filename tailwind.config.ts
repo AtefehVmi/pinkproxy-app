@@ -18,6 +18,7 @@ export default {
         active: "#F5F8F9",
         tertiary: "#E7EDEE",
         deepRed: "#5C0845",
+        borderColor: "#DBE3E6",
       },
       maxWidth: { container: "1060px" },
     },

@@ -1,4 +1,4 @@
-import Button from "@/components/Buuton";
+import Button from "@/components/Button";
 import Text from "@/components/Text";
 import Custom from "public/icons/custom.svg";
 
