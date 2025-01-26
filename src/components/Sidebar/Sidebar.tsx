@@ -19,11 +19,11 @@ const Sidebar = () => {
   return (
     <div
       className={cn(
-        "px-5 bg-white w-full h-[calc(100vh_-_77px)] flex flex-col transition-all duration-300 py-5",
+        "px-5 bg-white w-full transition-all duration-300 py-5",
         collapsed ? "max-w-20" : "max-w-[320px]"
       )}
     >
-      <ul className="flex-grow">
+      <ul className="flex-grow flex flex-col">
         {SIDEBAR_ITEMS.map((item) => {
           const isActive =
             item.href.length > 1

@@ -1,3 +1,4 @@
+import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
@@ -62,6 +63,7 @@ const RotatingResidential = () => {
 
       <div className="grid grid-cols-2 gap-5">
         <EnterprisePlan />
+        <CustomPlan />
       </div>
     </div>
   );
