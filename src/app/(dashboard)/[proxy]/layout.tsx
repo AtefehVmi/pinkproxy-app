@@ -16,7 +16,7 @@ const ProxyLayout: React.FC<{ children?: React.ReactNode }> = ({
 
   return (
     <div>
-      <div className="p-[30px]">
+      <div className="">
         <ProxyAccordion />
         <div className="mt-[30px]">{children}</div>
       </div>
