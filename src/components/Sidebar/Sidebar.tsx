@@ -8,6 +8,7 @@ import Link from "next/link";
 import ChevronIcon from "public/icons/chevron-down 1.svg";
 
 const Sidebar = () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [collapsed, setCollapsed] = useState(false);
   const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
   const pathname = usePathname();
