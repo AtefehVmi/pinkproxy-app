@@ -9,11 +9,11 @@ import ChevronIcon from "public/icons/chevron-down 1.svg";
 
 const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(false);
-  const [isProductsMenuOpen, setIsProductsMenuOpen] = useState(false);
+  const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const toggleProductsMenu = () => {
-    setIsProductsMenuOpen((open) => !open);
+  const toggleProxiesMenu = () => {
+    setIsProxiesMenuOpen((open) => !open);
   };
 
   return (
@@ -41,7 +41,7 @@ const Sidebar = () => {
               )}
             >
               <div
-                onClick={toggleProductsMenu}
+                onClick={!hasChildren ? undefined : toggleProxiesMenu} // Only toggle menu if the item has children
                 className={cn(
                   "flex items-center justify-between px-5 py-4 cursor-pointer",
                   hasChildren && "hover:bg-active/50"
@@ -49,6 +49,7 @@ const Sidebar = () => {
               >
                 <Link
                   href={item.href}
+                  onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
                   className={cn(
                     `flex items-center gap-4`,
                     isActive && !hasChildren ? "text-black" : "text-grey"
@@ -73,13 +74,13 @@ const Sidebar = () => {
                     className={cn(
                       "transition-transform duration-300",
                       isActive ? "text-primary" : "text-grey",
-                      isProductsMenuOpen && "rotate-180"
+                      isProxiesMenuOpen && "rotate-180"
                     )}
                   />
                 )}
               </div>
               {/* Render children if the item has them */}
-              {hasChildren && !collapsed && isProductsMenuOpen && (
+              {hasChildren && !collapsed && isProxiesMenuOpen && (
                 <ul className="transition-transform duration-300">
                   {item.children.map((child) => {
                     const isChildActive = pathname.includes(child.href);
@@ -87,6 +88,7 @@ const Sidebar = () => {
                       <li key={child.name}>
                         <Link
                           href={child.href}
+                          onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
                           className={cn(
                             "flex items-center pl-10 gap-[14px] py-[17px]",
                             isChildActive
