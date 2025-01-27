@@ -1,0 +1,177 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import HomeIcon from "public/icons/dashboard.svg";
+import ProxiesIcon from "public/icons/proxies.svg";
+import SettingsIcon from "public/icons/settings.svg";
+import WalletIcon from "public/icons/wallet.svg";
+import ReferralsIcon from "public/icons/referral.svg";
+import RotatingIcon from "public/icons/rotating.svg";
+import BudgetIcon from "public/icons/budget.svg";
+import StaticIcon from "public/icons/static.svg";
+import DatacenterIcon from "public/icons/datacenter.svg";
+import MobileIcon from "public/icons/mobile.svg";
+import ChevronIcon from "public/icons/chevron-down 1.svg";
+import cn from "@/utils/cn";
+
+const SIDEBAR_ITEMS = [
+  { name: "Dashboard", icon: HomeIcon, href: "/" },
+  {
+    name: "Proxies",
+    icon: ProxiesIcon,
+    href: "/rotating-residential/plans",
+    children: [
+      {
+        name: "Rotating Residential",
+        icon: RotatingIcon,
+        href: "/rotating-residential/plans",
+      },
+      {
+        name: "Budget Residential",
+        icon: BudgetIcon,
+        href: "/budget-residential/plans",
+      },
+      {
+        name: "Static",
+        icon: StaticIcon,
+        href: "/static-residential/plans",
+      },
+      {
+        name: "Datacenter IPV4",
+        icon: DatacenterIcon,
+        href: "/datacenter-ipv4/plans",
+      },
+      {
+        name: "Datacenter IPV6",
+        icon: DatacenterIcon,
+        href: "/datacenter-ipv6/plans",
+      },
+      {
+        name: "24h LTE",
+        icon: MobileIcon,
+        href: "/lte/plans",
+      },
+    ],
+  },
+  {
+    name: "Wallet",
+    icon: WalletIcon,
+    href: "/profile",
+  },
+  {
+    name: "Referral",
+    icon: ReferralsIcon,
+    href: "/referrals",
+  },
+  {
+    name: "Settings",
+    icon: SettingsIcon,
+    href: "/settings",
+  },
+];
+
+export default function SidebarContent() {
+  const pathname = usePathname();
+
+  const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
+
+  const toggleProxiesMenu = () => {
+    setIsProxiesMenuOpen((open) => !open);
+  };
+
+  return (
+    <ul className="p-5 flex-grow flex flex-col">
+      {SIDEBAR_ITEMS.map((item) => {
+        const isActive =
+          item.href.length > 1
+            ? pathname.includes(item.href)
+            : item.href === pathname;
+
+        const hasChildren = !!item.children;
+
+        return (
+          <li
+            key={item.name}
+            className={cn(
+              !hasChildren && "hover:bg-active/50 rounded-lg",
+              isActive && !hasChildren && "bg-active"
+            )}
+          >
+            <div
+              onClick={!hasChildren ? undefined : toggleProxiesMenu} // Only toggle menu if the item has children
+              className={cn(
+                "flex items-center justify-between px-5 py-4 cursor-pointer",
+                hasChildren && "hover:bg-active/50"
+              )}
+            >
+              <Link
+                href={item.href}
+                onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
+                className={cn(
+                  `flex items-center gap-4`,
+                  isActive && !hasChildren ? "text-black" : "text-grey"
+                )}
+              >
+                <span
+                  className={cn(
+                    isActive && !hasChildren ? "text-primary" : "text-grey"
+                  )}
+                >
+                  <item.icon />
+                </span>
+                <span className="text-lg leading-[18px] font-medium">
+                  {item.name}
+                </span>
+              </Link>
+
+              {hasChildren && (
+                <ChevronIcon
+                  className={cn(
+                    "transition-transform duration-300",
+                    isActive ? "text-primary" : "text-grey",
+                    isProxiesMenuOpen && "rotate-180"
+                  )}
+                />
+              )}
+            </div>
+            {/* Render children if the item has them */}
+            {hasChildren && isProxiesMenuOpen && (
+              <ul className="transition-transform duration-300">
+                {item.children.map((child) => {
+                  const isChildActive = pathname.includes(child.href);
+                  return (
+                    <li key={child.name}>
+                      <Link
+                        href={child.href}
+                        onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
+                        className={cn(
+                          "flex items-center pl-10 gap-[14px] py-[17px]",
+                          isChildActive
+                            ? "text-black bg-active"
+                            : "text-grey hover:bg-active/50"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            isChildActive ? "text-primary" : "text-grey"
+                          )}
+                        >
+                          <child.icon />
+                        </span>
+                        <span className="text-lg leading-[18px] font-medium">
+                          {child.name}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

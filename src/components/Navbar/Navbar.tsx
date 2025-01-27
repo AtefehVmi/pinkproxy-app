@@ -8,9 +8,11 @@ import Wallet from "public/icons/wallet-3-fill.svg";
 
 const Navbar = () => {
   return (
-    <div className="flex py-6 px-7 bg-deepPurple">
+    <header className="flex py-6 px-7 bg-deepPurple">
       <div className="flex grow gap-5 items-center">
-        <Hamburger />
+        <button className="cursor-pointer" id="hamburger-button">
+          <Hamburger />
+        </button>
         <Logo />
       </div>
       <div className="flex gap-5 items-center">
@@ -23,7 +25,7 @@ const Navbar = () => {
         <Notification />
         <UserIcon />
       </div>
-    </div>
+    </header>
   );
 };
 

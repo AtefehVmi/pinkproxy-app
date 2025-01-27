@@ -1,19 +1,21 @@
 import React from "react";
 
 import Navbar from "@/components/Navbar/Navbar";
-import Sidebar from "@/components/Sidebar/Sidebar";
+import MobileSidebar from "@/components/Sidebar/MobileSidebar";
+import DesktopSidebar from "@/components/Sidebar/DesktopSidebar";
 
 const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
   children,
 }) => {
   return (
-    <div className={`w-screen h-screen overflow-x-hidden bg-background`}>
+    <div className="bg-[#F5F8F9] flex flex-col w-full min-h-screen">
       <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <div className="dashboard-layout__content grow p-[30px]">
+      <div className="flex-grow flex">
+        <MobileSidebar className="block md:hidden" />
+        <DesktopSidebar className="hidden md:block" />
+        <main className="grow p-5">
           {children}
-        </div>
+        </main>
       </div>
     </div>
   );

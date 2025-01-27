@@ -3,29 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --background: #f5f8f9;
+  --background: #F5F8F9;
   --foreground: #000000;
-  --sidebar-width: 320px;
-  --content-width-desktop: calc(100vw - var(--sidebar-width) - 32px);
+  --max-width: 90rem;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer components {
-  .dashboard-layout__sidebar {
-    @apply w-[--sidebar-width] min-w-[--sidebar-width] max-w-[--sidebar-width];
-  }
-  .dashboard-layout__content {
-    @apply overflow-y-auto w-[--content-width-desktop] min-w-[--content-width-desktop] max-w-[--content-width-desktop];
-  }
-  .modal-overlay {
-    background-color: #0000004d;
-    display: grid;
-    place-items: center;
-    z-index: 100;
-  }
+  max-width: var(--max-width);
+  margin: auto;
+  font-family: var(--font-dmsans);
 }
