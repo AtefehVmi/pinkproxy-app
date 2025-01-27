@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@/components/Button";
 import Wallet from "public/icons/wallet.svg";
 import AddIcon from "public/icons/add-circle-line.svg";
@@ -5,6 +7,8 @@ import Link from "next/link";
 import TextSmall from "@/components/TextSmall";
 import ChevronRight from "public/icons/chevron-right.svg";
 import ChevronDown from "public/icons/chevron-down 1.svg";
+import useDisclosure from "@/hooks/useDisclosure";
+import DepositModal from "@/components/DepositModal";
 
 const balanceHistory = [
   {
@@ -46,6 +50,7 @@ const balanceHistory = [
 ];
 
 const Profile = () => {
+  const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
   return (
     <div className="flex flex-col gap-10">
       <div className="grid grid-cols-[410px_calc(100%-410px)] gap-5">
@@ -63,9 +68,18 @@ const Profile = () => {
               variant="secondary"
               className="!py-3 !px-[18px]"
               Icon={AddIcon}
+              onClick={onOpen}
             >
               Deposit
             </Button>
+
+            {isOpen && (
+              <DepositModal
+                open={isOpen}
+                onClose={onClose}
+                setOpen={setIsOpen}
+              />
+            )}
           </div>
 
           <div className="h-[1px] w-full bg-borderColor mt-10"></div>

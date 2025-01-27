@@ -22,4 +22,10 @@ body {
   .dashboard-layout__content {
     @apply overflow-y-auto w-[--content-width-desktop] min-w-[--content-width-desktop] max-w-[--content-width-desktop];
   }
+  .modal-overlay {
+    background-color: #0000004d;
+    display: grid;
+    place-items: center;
+    z-index: 100;
+  }
 }

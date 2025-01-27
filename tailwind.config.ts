@@ -21,6 +21,9 @@ export default {
         borderColor: "#DBE3E6",
       },
       maxWidth: { container: "1060px" },
+      boxShadow: {
+        modalShadow: "0px 0px 40px 0px #00000033",
+      },
     },
   },
   plugins: [],

@@ -29,7 +29,7 @@ const Button = ({
     variant === "tertiary" &&
       "bg-tertiary py-[14px] text-black hover:bg-tertiary/80",
     variant === "ghost" &&
-      "bg-transparent py-5 text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
+      "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
     variant === "outlined" &&
       "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
   );
