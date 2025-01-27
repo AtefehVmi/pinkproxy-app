@@ -229,11 +229,11 @@ const BuyMore = () => {
             </div>
           </div>
 
-          <div className="w-full">
+          <Link href={"/configurator/cart"} className="w-full">
             <Button variant="secondary" className="min-w-full">
               Continue
             </Button>
-          </div>
+          </Link>
         </div>
       </div>
     );

@@ -22,7 +22,7 @@ const Cart = () => {
   return (
     <div className="flex">
       <Link
-        href={""}
+        href={"/rotating-residential/overview/buy-more"}
         className="rotate-180 h-fit w-fit hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
       >
         <Chevron />
