@@ -17,7 +17,7 @@ const Navbar = () => {
       </div>
       <div className="flex gap-5 items-center">
         <div className="flex items-center">
-          <Wallet />
+          <Wallet className="text-white" />
           <p className="leading-4 text-base text-white font-medium ml-[10px]">
             100.00$
           </p>

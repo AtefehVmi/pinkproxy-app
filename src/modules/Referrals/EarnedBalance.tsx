@@ -1,0 +1,62 @@
+import Button from "@/components/Button";
+import TextSmall from "@/components/TextSmall";
+import WalletIcon from "public/icons/wallet-big.svg";
+import ChevronRight from "public/icons/chevron-right.svg";
+
+const EarnedBalance = () => {
+  return (
+    <div className="bg-white flex flex-col">
+      <p className="text-lg leading-[18px] font-medium pt-[30px] px-[30px]">
+        Earned balance
+      </p>
+
+      <div className="mt-[14px] flex items-center justify-between px-[30px]">
+        <div className="flex items-center gap-[10px]">
+          <WalletIcon />
+          <p className="text-[28px] leading-7 font-medium">162.3 $</p>
+        </div>
+
+        <Button variant="secondary" className="!px-[18px] !py-3">
+          Withdraw
+        </Button>
+      </div>
+
+      <div className="mx-[30px] mt-6 p-[14px] flex justify-between items-center bg-active">
+        <div className="flex gap-1">
+          <TextSmall>Referral level:</TextSmall>
+          <TextSmall className="text-grey">Basic</TextSmall>
+        </div>
+
+        <div className="flex gap-[10px] items-center cursor-pointer">
+          <TextSmall className="text-grey">Learn more</TextSmall>
+          <ChevronRight />
+        </div>
+      </div>
+
+      <div className="bg-borderColor mt-[30px] h-[1px] w-full"></div>
+
+      <div className="flex gap-[30px] items-center p-[30px]">
+        <div className="flex flex-col gap-[10px]">
+          <p className="text-[22px] leading-[22px] font-medium">400.30 $</p>
+          <TextSmall className="text-grey">Total Earned</TextSmall>
+        </div>
+
+        <div className="bg-borderColor w-[1px] h-full"></div>
+
+        <div className="flex flex-col gap-[10px]">
+          <p className="text-[22px] leading-[22px] font-medium">350</p>
+          <TextSmall className="text-grey">Clicked on link</TextSmall>
+        </div>
+
+        <div className="bg-borderColor w-[1px] h-full"></div>
+
+        <div className="flex flex-col gap-[10px]">
+          <p className="text-[22px] leading-[22px] font-medium">24</p>
+          <TextSmall className="text-grey">Referrals</TextSmall>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EarnedBalance;
