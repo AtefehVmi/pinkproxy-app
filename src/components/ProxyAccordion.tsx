@@ -12,7 +12,7 @@ const accordionItems = [
 ];
 
 const ProxyAccordion = () => {
-  const [isActive, setIsActive] = useState<number | null>(null);
+  const [isActive, setIsActive] = useState<number | null>(2);
   const router = useRouter();
   const pathname = usePathname();
 
