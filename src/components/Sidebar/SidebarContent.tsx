@@ -34,7 +34,7 @@ const SIDEBAR_ITEMS = [
         href: "/budget-residential/plans",
       },
       {
-        name: "Static",
+        name: "Static Residential",
         icon: StaticIcon,
         href: "/static-residential/plans",
       },
@@ -173,5 +173,5 @@ export default function SidebarContent() {
         );
       })}
     </ul>
-  )
+  );
 }
