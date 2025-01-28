@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: #F5F8F9;
+  --background: #f5f8f9;
   --foreground: #000000;
   --max-width: 90rem;
 }
@@ -12,4 +12,13 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-dmsans);
+}
+
+@layer components {
+  .modal-overlay {
+    background-color: #0000004d;
+    display: grid;
+    place-items: center;
+    z-index: 100;
+  }
 }
