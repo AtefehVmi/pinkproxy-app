@@ -23,9 +23,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
   onClose,
 }) => {
   const [isActive, setIsActive] = useState<number | null>(0);
-  const [isChecked, setIsChecked] = useState(false);
 
-  const toggleCheckbox = () => setIsChecked((isChecked) => !isChecked);
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
