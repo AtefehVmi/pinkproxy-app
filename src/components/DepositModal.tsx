@@ -23,6 +23,9 @@ const DepositModal: React.FC<DepositModalProps> = ({
   onClose,
 }) => {
   const [isActive, setIsActive] = useState<number | null>(0);
+  const [isChecked, setIsChecked] = useState(false);
+
+  const toggleCheckbox = () => setIsChecked((isChecked) => !isChecked);
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
@@ -92,6 +95,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
           </div>
 
           <div className="mt-[50px] flex items-center gap-2">
+            <input type="checkbox" className="w-5 h-5 accent-primary" />
             <p className="text-sm leading-[14px] font-medium text-grey">
               I agree documents for deposit
             </p>
