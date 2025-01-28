@@ -1,5 +1,6 @@
 import EarnedBalance from "@/modules/Referrals/EarnedBalance";
 import HowItWorks from "@/modules/Referrals/HowItWorks";
+import ReferralsHistory from "@/modules/Referrals/ReferralsHistory";
 import TransactionsHistory from "@/modules/Referrals/TransactionsHistory";
 
 const Referrals = () => {
@@ -16,6 +17,8 @@ const Referrals = () => {
       </div>
 
       <div className="py-5"></div>
+
+      <ReferralsHistory />
     </div>
   );
 };
