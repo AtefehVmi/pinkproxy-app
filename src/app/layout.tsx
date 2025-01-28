@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-
 import "./globals.css";
+import "react-toastify/dist/ReactToastify.css";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ThemeProvider } from "@/contexts/themeProvider";
 import { DM_Sans } from "next/font/google";
 import { ReactQueryClientProvider } from "./providers";
+import { ToastContainer } from "react-toastify";
 import cn from "@/utils/cn";
 
 const dmsans = DM_Sans({
@@ -27,6 +28,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={cn(dmsans.variable, "antialiased")}>
+        <ToastContainer
+          theme="dark"
+          position="top-right"
+          toastStyle={{
+            borderRadius: "5px",
+          }}
+          className={"toast-container"}
+        />
         <ThemeProvider>
           <Suspense>
             <ReactQueryClientProvider>
