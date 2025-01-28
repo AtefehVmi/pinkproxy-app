@@ -33,7 +33,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
               Balance deposit
             </h3>
             <button onClick={onClose}>
-              <Cross />
+              <Cross className="text-grey" />
             </button>
           </div>
 

@@ -1,9 +1,15 @@
+"use client";
+
 import Button from "@/components/Button";
 import TextSmall from "@/components/TextSmall";
 import WalletIcon from "public/icons/wallet-big.svg";
 import ChevronRight from "public/icons/chevron-right.svg";
+import useDisclosure from "@/hooks/useDisclosure";
+import WithdrawModal from "@/components/WithdrawModal";
 
 const EarnedBalance = () => {
+  const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
+
   return (
     <div className="bg-white flex flex-col">
       <p className="text-lg leading-[18px] font-medium pt-[30px] px-[30px]">
@@ -16,9 +22,17 @@ const EarnedBalance = () => {
           <p className="text-[28px] leading-7 font-medium">162.3 $</p>
         </div>
 
-        <Button variant="secondary" className="!px-[18px] !py-3">
+        <Button
+          onClick={onOpen}
+          variant="secondary"
+          className="!px-[18px] !py-3"
+        >
           Withdraw
         </Button>
+
+        {isOpen && (
+          <WithdrawModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
+        )}
       </div>
 
       <div className="mx-[30px] mt-6 p-[14px] flex justify-between items-center bg-active">
