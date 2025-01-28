@@ -22,6 +22,7 @@ export default {
         tertiary: "#E7EDEE",
         deepRed: "#5C0845",
         borderColor: "#DBE3E6",
+        hero: "#FFE7F8",
       },
       maxWidth: { container: "1060px" },
       boxShadow: {

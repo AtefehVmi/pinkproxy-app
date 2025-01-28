@@ -1,7 +1,12 @@
+import Hero from "@/modules/Dashboard/Hero";
 import React from "react";
 
 const Dashboard = () => {
-  return <div>Dashboard</div>;
+  return (
+    <div>
+      <Hero />
+    </div>
+  );
 };
 
 export default Dashboard;
