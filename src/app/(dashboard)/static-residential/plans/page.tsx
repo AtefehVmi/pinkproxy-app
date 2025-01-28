@@ -5,7 +5,7 @@ import Features from "@/modules/Plans/Features";
 import Pricing from "@/modules/Plans/Pricing";
 import RotatingIcon from "public/icons/rotating-big.svg";
 
-const BudgetResidential = () => {
+const StaticResidential = () => {
   return (
     <div className="flex flex-col gap-20">
       <div className="grid grid-cols-2 gap-5">
@@ -68,4 +68,4 @@ const BudgetResidential = () => {
     </div>
   );
 };
-export default BudgetResidential;
+export default StaticResidential;
