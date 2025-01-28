@@ -17,8 +17,11 @@ import { login } from "@/services/Api";
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
-  captcha: z.string().nonempty("Captcha is required"),
+  // challenge: z.string().nonempty("Captcha is required"),
+  remember: z.boolean(),
+  code: z.string()
 });
+
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -42,7 +45,7 @@ const LoginPage: React.FC = () => {
   const router = useRouter();
 
   // const updateCaptcha = (token: string) => {
-  //   setValue("captcha", token, { shouldValidate: true });
+  //   setValue("challenge", token, { shouldValidate: true });
   // };
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
@@ -104,7 +107,7 @@ const LoginPage: React.FC = () => {
 
         {/* <div className="flex justify-center w-full">
           <Turnstile
-            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY!}
+            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY!}
             options={{
               theme: "light",
             }}
@@ -112,8 +115,10 @@ const LoginPage: React.FC = () => {
           />
         </div> */}
         <div className="flex flex-col gap-2">
-          <Button variant="secondary" className="w-full !py-3.5">Login</Button>
-          <Button variant="outlined" className="w-full !py-3.5">Create account</Button>
+          <Button type="submit" variant="secondary" className="w-full !py-3.5">Login</Button>
+          <Link href="/sign-up" className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]">
+            Create account
+          </Link>
         </div>
       </form>
 

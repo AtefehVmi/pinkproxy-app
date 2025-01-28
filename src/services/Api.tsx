@@ -3,8 +3,6 @@ import { clientStorage } from "@/utils/clientStorage";
 import { isServer } from "@/utils/isServer";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
-import { UserProfile } from "./ApiModels";
-
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
@@ -15,7 +13,7 @@ instance.interceptors.request.use(
   async function (config) {
     if (isServer()) {
       if (process.env.NODE_ENV === "development") {
-        config.headers.Authorization = `Token ${process.env.TOKEN}`;
+        config.headers.Authorization = `Bearer ${process.env.TOKEN}`;
       }
       // see: https://github.com/vercel/next.js/issues/49757
       const cookies = await import("next/headers");
@@ -25,7 +23,7 @@ instance.interceptors.request.use(
       if (process.env.NODE_ENV === "development") {
         const token = clientStorage.getToken();
         if (token) {
-          config.headers.Authorization = `Token ${token}`;
+          config.headers.Authorization = `Bearer ${token}`;
         }
       }
     }
@@ -37,23 +35,9 @@ instance.interceptors.request.use(
   }
 );
 
+
 instance.interceptors.response.use(
   function (response) {
-    if (
-      response.config.url === "/users/register/" ||
-      response.config.url === "/users/login/"
-    ) {
-      if (response.status === 200 || response.status === 201) {
-        const {
-          data: { email, email_verified },
-        } = response;
-        if (!email_verified) {
-          sessionStorage.setItem("email", email);
-          location.replace("/activation");
-        }
-      }
-    }
-
     if (response.status === 401) {
       localStorage.removeItem("token");
       location.replace("/login");
@@ -70,67 +54,44 @@ instance.interceptors.response.use(
   }
 );
 
-export async function sendActivation(email: string): Promise<any> {
-  const { data } = await instance.post("/users/send-activation/", { email });
+
+export async function login(payload: {
+  email: string;
+  password: string;
+  challenge: string | null;
+  remember: boolean;
+}): Promise<any> {
+  const { data } = await instance.post(`/auth/login`, payload);
   return data;
 }
 
-export async function activateEmail(access: string, token: string): Promise<any> {
-  const { data } = await instance.post("/users/profile/activate/", {
-    access,
-    token,
-  });
-
+export async function forgotPassword(payload: { email: string; challenge: string | null }): Promise<any> {
+  const { data } = await instance.post(`/auth/recovery/send`, payload);
   return data;
 }
 
-export async function getProfile(): Promise<UserProfile> {
-  const resp = await instance.get("/users/profile/");
-  return resp.data;
-}
-
-export async function login(email: string, password: string, captcha: string): Promise<any> {
-  const { data } = await instance.post(`/users/login/`, {
-    email: email,
-    password: password,
-    captcha: captcha,
-  });
-  return data;
-}
-
-export async function forgotPassword(email: string, captcha: string): Promise<any> {
-  const { data } = await instance.post(`/users/forgot-password/`, {
-    email: email,
-    token: captcha,
-  });
-  return data;
-}
-
-export async function resetPassword(password: string, token: string, captcha: string): Promise<any> {
-  const { data } = await instance.post(`/users/recover-password/`, {
-    password,
-    token,
-    captcha,
-  });
+export async function resetPassword(payload: {
+  password: string;
+  code: string;
+  challenge: string | null;
+}): Promise<any> {
+  const { data } = await instance.post(`/auth/recovery/set`, payload);
   return data;
 }
 
 export async function logout(): Promise<any> {
-  const { data } = await instance.post("/users/logout/");
+  const { data } = await instance.post("/auth/logout");
   return data;
-}
+};
 
-export async function registerUser(params: any): Promise<any> {
-  const { data } = await instance.post(`/users/register/`, {
-    email: params?.email,
-    password: params?.password,
-    captcha: params?.captcha,
-    referrer: params?.referrer,
-  });
+export async function registerUser(payload: {
+  firstName: string;
+  lastName: string;
+  password: string;
+  email: string;
+  challenge: string | null;
+  referral: string | null;
+}): Promise<any> {
+  const { data } = await instance.post(`/auth/register`, payload);
   return data;
-}
-
-export async function updateProfile(payload: any): Promise<any> {
-  const resp = await instance.patch("/users/profile/", payload);
-  return resp;
-}
+};

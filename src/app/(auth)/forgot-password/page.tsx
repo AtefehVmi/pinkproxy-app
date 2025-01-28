@@ -14,7 +14,7 @@ import { forgotPassword } from "@/services/Api";
 
 const forgotPasswordSchema = z.object({
   email: z.string().email("Invalid email address"),
-  captcha: z.string().nonempty("Captcha is required"),
+  // challenge: z.string().nonempty("Challenge is required"),
 });
 
 type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
@@ -39,7 +39,7 @@ const ForgotPasswordPage: React.FC = () => {
   const router = useRouter();
 
   // const updateCaptcha = (token: string) => {
-  //   setValue("captcha", token, { shouldValidate: true });
+  //   setValue("challenge", token, { shouldValidate: true });
   // };
 
   const onSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
@@ -78,14 +78,14 @@ const ForgotPasswordPage: React.FC = () => {
 
         {/* <div className="flex justify-center w-full">
           <Turnstile
-            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY!}
+            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY!}
             options={{
               theme: "light",
             }}
             onSuccess={updateCaptcha}
           />
         </div> */}
-        <Button variant="secondary" className="w-full !py-3.5">Continue</Button>
+        <Button type="submit" variant="secondary" className="w-full !py-3.5">Continue</Button>
       </form>
 
     </div>

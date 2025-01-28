@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import InputText from "@/components/InputText";
@@ -11,13 +12,18 @@ import { z } from "zod";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
 import { registerUser } from "@/services/Api";
+import Cookies from "js-cookie";
 // import { Turnstile } from "@marsidev/react-turnstile";
 
 const registerSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
   confirmPassword: z.string().min(6),
-  captcha: z.string().nonempty("Captcha is required"),
+  // challenge: z.string().nonempty("Captcha is required"),
+  referral: z.string().nullable(),
+
 }).refine((val) => val.password === val.confirmPassword, {
   message: "Passwords must match",
   path: ["confirmPassword"],
@@ -36,6 +42,13 @@ const RegisterPage: React.FC = () => {
     resolver: zodResolver(registerSchema),
   });
 
+  useEffect(() => {
+    const referrer = Cookies.get("referrer");
+    if (referrer) {
+      setValue("referral", referrer);
+    }
+  }, []);
+
   const {
     fetch: registerFetch,
   } = useFetch(registerUser, false, {
@@ -45,7 +58,7 @@ const RegisterPage: React.FC = () => {
   const router = useRouter();
 
   // const updateCaptcha = (token: string) => {
-  //   setValue("captcha", token, { shouldValidate: true });
+  //   setValue("challenge", token, { shouldValidate: true });
   // };
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
@@ -71,6 +84,39 @@ const RegisterPage: React.FC = () => {
         className="w-full flex flex-col gap-6"
       >
         <div>
+
+          <div className="flex gap-4 justify-center items-center">
+            <InputText
+              error={!!errors.firstName?.message}
+              description={errors.firstName?.message}
+              allocateSpaceForDescription
+              fullWidth
+              label="First Name"
+              name="firstName"
+              placeholder="first name"
+              value={values.firstName}
+              onChange={({ target: { value } }) => {
+                setValue("firstName", value);
+                trigger("firstName")
+              }}
+            />
+
+            <InputText
+              error={!!errors.lastName?.message}
+              description={errors.lastName?.message}
+              allocateSpaceForDescription
+              fullWidth
+              label="Last Name"
+              name="lastName"
+              placeholder="last name"
+              value={values.lastName}
+              onChange={({ target: { value } }) => {
+                setValue("lastName", value);
+                trigger("lastName")
+              }}
+            />
+          </div>
+
           <InputText
             error={!!errors.email?.message}
             description={errors.email?.message}
@@ -119,7 +165,7 @@ const RegisterPage: React.FC = () => {
 
         {/* <div className="flex justify-center w-full">
           <Turnstile
-            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY!}
+            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY!}
             options={{
               theme: "light",
             }}
@@ -127,8 +173,10 @@ const RegisterPage: React.FC = () => {
           />
         </div> */}
         <div className="flex flex-col gap-2">
-          <Button variant="secondary" className="w-full !py-3.5">Continue</Button>
-          <Button variant="outlined" className="w-full !py-3.5">Have an account? Sign in</Button>
+          <Button type="submit" variant="secondary" className="w-full !py-3.5">Continue</Button>
+          <Link href="/sign-in" className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]">
+            Have an account? Sign in
+          </Link>
         </div>
       </form>
 
