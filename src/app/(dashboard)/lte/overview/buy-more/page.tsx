@@ -1,13 +1,10 @@
-"use client";
-
 import Text from "@/components/Text";
 import Rotating from "public/icons/rotating-bg.svg";
-import { useState } from "react";
-import { Range } from "react-range";
 import Checkbox from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
 import Chevron from "public/icons/chevron-right.svg";
 import Link from "next/link";
+import Slider from "@/components/Slider";
 
 const features = [
   "Precise Geo-Targeting",
@@ -20,12 +17,6 @@ const features = [
 ];
 
 const BuyMore = () => {
-  const [gigRange, setGigRange] = useState([1]);
-
-  function onChangeGig(values: number[]) {
-    setGigRange(values);
-  }
-
   return (
     <div className="flex items-start justify-center">
       <Link
@@ -63,41 +54,7 @@ const BuyMore = () => {
             </div>
 
             <div className="flex flex-col flex-grow items-center gap-2 mt-[30px]">
-              <div className="w-full h-auto">
-                <Range
-                  onChange={onChangeGig}
-                  values={gigRange}
-                  min={1}
-                  max={100}
-                  renderTrack={({ props, children }) => {
-                    const percentage = ((gigRange[0] - 1) / (100 - 1)) * 100; // Calculate the percentage of the filled track
-                    return (
-                      <div
-                        {...props}
-                        className="relative h-[4px] w-full rounded-[20px]"
-                        style={props.style}
-                      >
-                        <div
-                          className="absolute h-full bg-primary rounded-[20px]"
-                          style={{ width: `${percentage}%` }}
-                        />
-                        <div
-                          className="absolute h-full bg-primary/10 right-0 rounded-[20px]"
-                          style={{ width: `${100 - percentage}%` }}
-                        />
-                        {children}
-                      </div>
-                    );
-                  }}
-                  renderThumb={({ props }) => (
-                    <div
-                      {...props}
-                      key={props.key}
-                      className="relative w-4 h-4 rounded-full bg-primary outline-none"
-                    ></div>
-                  )}
-                />
-              </div>
+              <Slider />
 
               <div className="flex w-full items-center justify-between">
                 <p className="text-sm leading-[14px] font-medium text-primary">
