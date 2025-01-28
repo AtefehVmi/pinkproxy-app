@@ -27,7 +27,7 @@ const ordersHistory = [
 const LastOrders = () => {
   return (
     <div className="flex flex-col gap-[14px]">
-      <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white">
+      <div className="flex flex-col gap-5 px-5 py-6 bg-white">
         <h3 className="text-lg leading-[18px] font-medium">Last orders</h3>
 
         <div className="flex justify-between">
