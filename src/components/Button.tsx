@@ -7,9 +7,10 @@ type CustomProps = {
   Icon?: React.ElementType;
   children?: React.ReactNode;
   onClick?: () => void;
-}
+};
 
-type PropsType = CustomProps & Omit<React.ComponentProps<"button">, keyof CustomProps>
+type PropsType = CustomProps &
+  Omit<React.ComponentProps<"button">, keyof CustomProps>;
 
 const Button = ({
   variant = "primary",
@@ -25,15 +26,13 @@ const Button = ({
   );
   const variantStyle = cn(
     variant === "primary" &&
-    "bg-buttonPrimary py-[14px] lg:py-5 w-1/2 sm:w-fit text-white hover:bg-buttonPrimary/80",
-    variant === "secondary" &&
-    "bg-deepRed text-white py-[14px] lg:py-5 hover:bg-deepRed/80 border-[1px] border-borderColor",
+      "bg-deepRed text-white py-[14px] lg:py-5 hover:bg-deepRed/80 border-[1px] border-borderColor",
     variant === "tertiary" &&
-    "bg-tertiary py-[14px] text-black hover:bg-tertiary/80",
+      "bg-tertiary py-[14px] text-black hover:bg-tertiary/80",
     variant === "ghost" &&
-    "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
+      "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
     variant === "outlined" &&
-    "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
+      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
   );
 
   return (

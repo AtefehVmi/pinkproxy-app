@@ -22,11 +22,7 @@ const EarnedBalance = () => {
           <p className="text-[28px] leading-7 font-medium">162.3 $</p>
         </div>
 
-        <Button
-          onClick={onOpen}
-          variant="secondary"
-          className="!px-[18px] !py-3"
-        >
+        <Button onClick={onOpen} variant="primary" className="!px-[18px] !py-3">
           Withdraw
         </Button>
 

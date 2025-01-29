@@ -152,7 +152,7 @@ const BuyMore = () => {
         </div>
 
         <Link href={"/configurator/cart"} className="w-full">
-          <Button variant="secondary" className="min-w-full">
+          <Button variant="primary" className="min-w-full">
             Continue
           </Button>
         </Link>

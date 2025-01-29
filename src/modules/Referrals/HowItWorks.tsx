@@ -40,7 +40,7 @@ const HowItWorks = () => {
         </div>
 
         <Button
-          variant="secondary"
+          variant="primary"
           className="flex items-center justify-center !py-3 !px-[18px] !gap-[6px]"
           Icon={CopyIcon}
         >

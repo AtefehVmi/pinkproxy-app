@@ -12,15 +12,16 @@ import useFetch from "@/hooks/useFetch";
 import { resetPassword } from "@/services/Api";
 // import { Turnstile } from "@marsidev/react-turnstile";
 
-const registerSchema = z.object({
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  confirmPassword: z.string().min(6),
-  challenge: z.string().nonempty("Challenge is required"),
-}).refine((val) => val.password === val.confirmPassword, {
-  message: "Passwords must match",
-  path: ["confirmPassword"],
-});
-
+const registerSchema = z
+  .object({
+    password: z.string().min(6, "Password must be at least 6 characters"),
+    confirmPassword: z.string().min(6),
+    challenge: z.string().nonempty("Challenge is required"),
+  })
+  .refine((val) => val.password === val.confirmPassword, {
+    message: "Passwords must match",
+    path: ["confirmPassword"],
+  });
 
 type RegisterFormData = z.infer<typeof registerSchema>;
 
@@ -37,9 +38,7 @@ const RegisterPage: React.FC = () => {
     resolver: zodResolver(registerSchema),
   });
 
-  const {
-    fetch: resetPasswordFetch,
-  } = useFetch(resetPassword, false, {
+  const { fetch: resetPasswordFetch } = useFetch(resetPassword, false, {
     toastOnError: true,
   });
 
@@ -63,11 +62,10 @@ const RegisterPage: React.FC = () => {
   return (
     <div className="w-full">
       <h1 className="mb-3 text-2xl font-semibold">Password recovery</h1>
-      <p className="mb-8 font-medium text-sm text-grey">Recover your password if you&apos;ve forgotten it</p>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="w-full"
-      >
+      <p className="mb-8 font-medium text-sm text-grey">
+        Recover your password if you&apos;ve forgotten it
+      </p>
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full">
         <div>
           <InputText
             allocateSpaceForDescription
@@ -81,7 +79,7 @@ const RegisterPage: React.FC = () => {
             value={values.password}
             onChange={({ target: { value } }) => {
               setValue("password", value);
-              trigger("password")
+              trigger("password");
             }}
           />
           <InputText
@@ -96,7 +94,7 @@ const RegisterPage: React.FC = () => {
             value={values.confirmPassword}
             onChange={({ target: { value } }) => {
               setValue("confirmPassword", value);
-              trigger("confirmPassword")
+              trigger("confirmPassword");
             }}
           />
         </div>
@@ -110,9 +108,10 @@ const RegisterPage: React.FC = () => {
             onSuccess={updateCaptcha}
           />
         </div> */}
-        <Button type="submit" variant="secondary" className="w-full !py-3.5">Confirm</Button>
+        <Button type="submit" variant="primary" className="w-full !py-3.5">
+          Confirm
+        </Button>
       </form>
-
     </div>
   );
 };

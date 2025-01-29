@@ -19,9 +19,8 @@ const loginSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
   // challenge: z.string().nonempty("Captcha is required"),
   remember: z.boolean(),
-  code: z.string()
+  code: z.string(),
 });
-
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -36,9 +35,7 @@ const LoginPage: React.FC = () => {
     resolver: zodResolver(loginSchema),
   });
 
-  const {
-    fetch: loginFetch,
-  } = useFetch(login, false, {
+  const { fetch: loginFetch } = useFetch(login, false, {
     toastOnError: true,
   });
 
@@ -78,7 +75,7 @@ const LoginPage: React.FC = () => {
             value={values.email}
             onChange={({ target: { value } }) => {
               setValue("email", value);
-              trigger("email")
+              trigger("email");
             }}
           />
           <InputText
@@ -93,14 +90,16 @@ const LoginPage: React.FC = () => {
             value={values.email}
             onChange={({ target: { value } }) => {
               setValue("password", value);
-              trigger("password")
+              trigger("password");
             }}
           />
         </div>
 
         <div className="w-full flex justify-between items-center">
           <InputCheckbox label="Remember me" />
-          <Link href="/" className="text-sm font-medium text-grey">Forgot password?</Link>
+          <Link href="/" className="text-sm font-medium text-grey">
+            Forgot password?
+          </Link>
         </div>
 
         <div className="w-full bg-borderColor h-[1px]" />
@@ -115,13 +114,17 @@ const LoginPage: React.FC = () => {
           />
         </div> */}
         <div className="flex flex-col gap-2">
-          <Button type="submit" variant="secondary" className="w-full !py-3.5">Login</Button>
-          <Link href="/sign-up" className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]">
+          <Button type="submit" variant="primary" className="w-full !py-3.5">
+            Login
+          </Button>
+          <Link
+            href="/sign-up"
+            className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]"
+          >
             Create account
           </Link>
         </div>
       </form>
-
     </div>
   );
 };

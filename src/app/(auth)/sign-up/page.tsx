@@ -15,19 +15,20 @@ import { registerUser } from "@/services/Api";
 import Cookies from "js-cookie";
 // import { Turnstile } from "@marsidev/react-turnstile";
 
-const registerSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  confirmPassword: z.string().min(6),
-  // challenge: z.string().nonempty("Captcha is required"),
-  referral: z.string().nullable(),
-
-}).refine((val) => val.password === val.confirmPassword, {
-  message: "Passwords must match",
-  path: ["confirmPassword"],
-});
+const registerSchema = z
+  .object({
+    firstName: z.string(),
+    lastName: z.string(),
+    email: z.string().email("Invalid email address"),
+    password: z.string().min(6, "Password must be at least 6 characters"),
+    confirmPassword: z.string().min(6),
+    // challenge: z.string().nonempty("Captcha is required"),
+    referral: z.string().nullable(),
+  })
+  .refine((val) => val.password === val.confirmPassword, {
+    message: "Passwords must match",
+    path: ["confirmPassword"],
+  });
 
 type RegisterFormData = z.infer<typeof registerSchema>;
 
@@ -49,9 +50,7 @@ const RegisterPage: React.FC = () => {
     }
   }, []);
 
-  const {
-    fetch: registerFetch,
-  } = useFetch(registerUser, false, {
+  const { fetch: registerFetch } = useFetch(registerUser, false, {
     toastOnError: true,
   });
 
@@ -84,7 +83,6 @@ const RegisterPage: React.FC = () => {
         className="w-full flex flex-col gap-6"
       >
         <div>
-
           <div className="flex gap-4 justify-center items-center">
             <InputText
               error={!!errors.firstName?.message}
@@ -97,7 +95,7 @@ const RegisterPage: React.FC = () => {
               value={values.firstName}
               onChange={({ target: { value } }) => {
                 setValue("firstName", value);
-                trigger("firstName")
+                trigger("firstName");
               }}
             />
 
@@ -112,7 +110,7 @@ const RegisterPage: React.FC = () => {
               value={values.lastName}
               onChange={({ target: { value } }) => {
                 setValue("lastName", value);
-                trigger("lastName")
+                trigger("lastName");
               }}
             />
           </div>
@@ -128,7 +126,7 @@ const RegisterPage: React.FC = () => {
             value={values.email}
             onChange={({ target: { value } }) => {
               setValue("email", value);
-              trigger("email")
+              trigger("email");
             }}
           />
           <InputText
@@ -143,7 +141,7 @@ const RegisterPage: React.FC = () => {
             value={values.password}
             onChange={({ target: { value } }) => {
               setValue("password", value);
-              trigger("password")
+              trigger("password");
             }}
           />
           <InputText
@@ -158,7 +156,7 @@ const RegisterPage: React.FC = () => {
             value={values.confirmPassword}
             onChange={({ target: { value } }) => {
               setValue("confirmPassword", value);
-              trigger("confirmPassword")
+              trigger("confirmPassword");
             }}
           />
         </div>
@@ -173,13 +171,17 @@ const RegisterPage: React.FC = () => {
           />
         </div> */}
         <div className="flex flex-col gap-2">
-          <Button type="submit" variant="secondary" className="w-full !py-3.5">Continue</Button>
-          <Link href="/sign-in" className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]">
+          <Button type="submit" variant="primary" className="w-full !py-3.5">
+            Continue
+          </Button>
+          <Link
+            href="/sign-in"
+            className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]"
+          >
             Have an account? Sign in
           </Link>
         </div>
       </form>
-
     </div>
   );
 };

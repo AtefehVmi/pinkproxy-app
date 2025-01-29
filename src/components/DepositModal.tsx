@@ -100,7 +100,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-[14px] mt-5">
-            <Button className="!py-3 !px-[18px]" variant="secondary">
+            <Button className="!py-3 !px-[18px]" variant="primary">
               Continue
             </Button>
             <Button

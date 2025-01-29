@@ -30,9 +30,7 @@ const ForgotPasswordPage: React.FC = () => {
     resolver: zodResolver(forgotPasswordSchema),
   });
 
-  const {
-    fetch: forgotPasswordFetch,
-  } = useFetch(forgotPassword, false, {
+  const { fetch: forgotPasswordFetch } = useFetch(forgotPassword, false, {
     toastOnError: true,
   });
 
@@ -56,11 +54,10 @@ const ForgotPasswordPage: React.FC = () => {
   return (
     <div className="w-full">
       <h1 className="mb-3 text-2xl font-semibold">Password recovery</h1>
-      <p className="mb-8 font-medium text-sm text-grey">Recover your password if you&apos;ve forgotten it</p>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="w-full"
-      >
+      <p className="mb-8 font-medium text-sm text-grey">
+        Recover your password if you&apos;ve forgotten it
+      </p>
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full">
         <InputText
           error={!!errors.email?.message}
           description={errors.email?.message}
@@ -72,7 +69,7 @@ const ForgotPasswordPage: React.FC = () => {
           value={values.email}
           onChange={({ target: { value } }) => {
             setValue("email", value);
-            trigger("email")
+            trigger("email");
           }}
         />
 
@@ -85,9 +82,10 @@ const ForgotPasswordPage: React.FC = () => {
             onSuccess={updateCaptcha}
           />
         </div> */}
-        <Button type="submit" variant="secondary" className="w-full !py-3.5">Continue</Button>
+        <Button type="submit" variant="primary" className="w-full !py-3.5">
+          Continue
+        </Button>
       </form>
-
     </div>
   );
 };

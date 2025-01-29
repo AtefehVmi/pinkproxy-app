@@ -47,7 +47,7 @@ const Cart = () => {
               <div className="flex gap-[10px] min-w-full">
                 <Button
                   className="!px-[18px] !py-[14px] w-1/2"
-                  variant="secondary"
+                  variant="primary"
                   Icon={Balance}
                 >
                   Balance
@@ -157,7 +157,7 @@ const Cart = () => {
                 <p className="text-[28px] leading-7 font-medium">$200.79</p>
               </div>
 
-              <Button variant="secondary">Purchase</Button>
+              <Button variant="primary">Purchase</Button>
             </div>
           </div>
         </div>

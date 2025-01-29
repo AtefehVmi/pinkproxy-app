@@ -38,9 +38,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <Suspense>
-            <ReactQueryClientProvider>
-              {children}
-            </ReactQueryClientProvider>
+            <ReactQueryClientProvider>{children}</ReactQueryClientProvider>
           </Suspense>
         </ThemeProvider>
       </body>

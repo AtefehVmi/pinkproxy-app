@@ -23,7 +23,7 @@ const WalletBalanceCart = () => {
         </div>
 
         <Button
-          variant="secondary"
+          variant="primary"
           className="!py-3 !px-[18px]"
           Icon={AddIcon}
           onClick={onOpen}
