@@ -1,3 +1,4 @@
+import AutoTopup from "./AutoTopup";
 import ProxyAccess, { GeneratorSearchParams } from "./ProxyAccess";
 import ProxyList from "./ProxyList";
 
@@ -8,6 +9,7 @@ export default async function Generator({ searchParams }: { searchParams: Promis
   return (
     <>
       <ProxyAccess />
+      <AutoTopup className="mt-10" />
       <ProxyList className="mt-10"  {...searchparams} />
     </>
   )

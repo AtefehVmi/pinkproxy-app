@@ -1,0 +1,56 @@
+"use client";
+
+// import { useState } from "react";
+import cn from "@/utils/cn";
+import InputText from "@/components/InputText";
+import Button from "@/components/Button";
+
+type PropsType = {
+  className?: string;
+};
+
+export default function AutoTopup(props: PropsType) {
+
+  const {
+    className
+  } = props;
+
+
+
+  return (
+    <div className={cn("bg-white p-5 flex justify-center items-stretch flex-col md:flex-row gap-8", className)}>
+      <div className="w-full flex flex-col gap-6">
+        <p className="font-medium text-lg">Auto Top-up</p>
+        <InputText
+          fullWidth
+          label="When to add"
+          placeholder="Enter value"
+          endAdornment={<span className="text-grey font-medium text-base">GB</span>}
+        />
+        <InputText
+          fullWidth
+          label="Amount to add"
+          placeholder="Enter value"
+          endAdornment={<span className="text-grey font-medium text-base">GB</span>}
+        />
+      </div>
+      <div className="w-full flex flex-col justify-between">
+        <div className="bg-active p-5 flex flex-col gap-5">
+          <p className="font-medium text-lg">Rotating Residential</p>
+          <div className="flex justify-between items-center font-medium">
+            <div className="flex justify-center items-center">
+              <span className="text-3xl">$20</span>
+              <span className="text-grey mx-2">/</span>
+              <span className="text-lg text-grey">200 GB</span>
+            </div>
+            <div className="text-sm font-medium text-grey bg-tertiary p-2">
+              Save: 20% ($10)
+            </div>
+          </div>
+          <p className="font-medium text-sm text-grey">Example description for Top Up price block </p>
+        </div>
+        <Button variant="primary" className="!py-3 mt-4 w-full">Enable auto top-up</Button>
+      </div>
+    </div>
+  )
+}
