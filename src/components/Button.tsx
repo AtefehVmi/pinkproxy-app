@@ -1,9 +1,11 @@
-import cn from "@/utils/cn";
 import React from "react";
+import Loader from "./Loader";
+import cn from "@/utils/cn";
 
 type CustomProps = {
   variant?: "primary" | "secondary" | "tertiary" | "ghost" | "outlined";
   className?: string;
+  loading?: boolean;
   Icon?: React.ElementType;
   children?: React.ReactNode;
   onClick?: () => void;
@@ -17,6 +19,7 @@ const Button = ({
   className,
   Icon,
   children,
+  loading,
   onClick,
   ...props
 }: PropsType) => {
@@ -26,13 +29,13 @@ const Button = ({
   );
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-deepRed text-white py-[14px] lg:py-5 hover:bg-deepRed/80 border-[1px] border-borderColor",
+    "bg-deepRed text-white py-[14px] lg:py-5 hover:bg-deepRed/80 border-[1px] border-borderColor",
     variant === "tertiary" &&
-      "bg-tertiary py-[14px] text-black hover:bg-tertiary/80",
+    "bg-tertiary py-[14px] text-black hover:bg-tertiary/80",
     variant === "ghost" &&
-      "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
+    "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
     variant === "outlined" &&
-      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
+    "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
   );
 
   return (
@@ -43,6 +46,7 @@ const Button = ({
     >
       {Icon && <Icon />}
       {children}
+      {loading && <Loader />}
     </button>
   );
 };

@@ -6,7 +6,7 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
-import InputCheckbox from "@/components/Checkbox";
+import InputCheckbox from "@/components/InputCheckbox";
 import { ROUTES } from "@/constants/routes";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

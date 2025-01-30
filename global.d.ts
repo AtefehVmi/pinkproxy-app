@@ -8,6 +8,8 @@ declare global {
     icon?: React.ReactNode;
     extra?: B;
   };
+
+  type Nullable<T> = { [K in keyof T]: T[K] | null };
 }
 
 export { };

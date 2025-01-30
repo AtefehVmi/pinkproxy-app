@@ -1,6 +1,6 @@
 import Button from "@/components/Button";
 import TextSmall from "@/components/TextSmall";
-import ChevronDown from "public/icons/chevron-down 1.svg";
+import ChevronDown from "public/icons/chevron-down.svg";
 import WalletBalanceCart from "@/components/WalletBalanceCart";
 import TransactionsHistory from "@/modules/Wallet/TransactionsHistory";
 

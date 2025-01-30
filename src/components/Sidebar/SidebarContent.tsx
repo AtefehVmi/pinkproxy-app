@@ -13,7 +13,7 @@ import BudgetIcon from "public/icons/budget.svg";
 import StaticIcon from "public/icons/static.svg";
 import DatacenterIcon from "public/icons/datacenter.svg";
 import MobileIcon from "public/icons/mobile.svg";
-import ChevronIcon from "public/icons/chevron-down 1.svg";
+import ChevronIcon from "public/icons/chevron-down.svg";
 import cn from "@/utils/cn";
 
 const SIDEBAR_ITEMS = [

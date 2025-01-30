@@ -1,41 +1,35 @@
 "use client";
 
-import cn from "@/utils/cn";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useId } from "react";
+import cn from "@/utils/cn";
 
 const accordionItems = [
-  { name: "Overview", slug: "/overview" },
-  { name: "Generator", slug: "/" },
-  { name: "Plans", slug: "/plans" },
-  { name: "Documentaion", slug: "/" },
+  { name: "Overview", href: "/rotating-residential/overview" },
+  { name: "Generator", href: "/rotating-residential/generator" },
+  { name: "Plans", href: "/rotating-residential/plans" },
+  { name: "Documentation", href: "/rotating-residential/documentation" },
 ];
 
 const ProxyAccordion = () => {
-  const [isActive, setIsActive] = useState<number | null>(2);
+  const id = useId();
   const router = useRouter();
   const pathname = usePathname();
 
-  const proxy = pathname.split("/")[1];
-
   return (
     <div className="flex gap-2">
-      {accordionItems.map((item, index) => {
-        const href = `/${proxy}/${item.slug}`; // Construct dynamic URL
-
+      {accordionItems.map((item, i) => {
+        const isActive = pathname.includes(item.href);
         return (
           <div
-            onClick={() => {
-              setIsActive(index);
-              router.push(href); // Navigate to the dynamic URL
-            }}
+            onClick={() => router.push(item.href)}
             className={cn(
               "px-[18px] py-[14px] cursor-pointer rounded-[4px] text-base leading-4 font-semibold",
-              isActive === index
+              isActive
                 ? "text-white bg-deepRed"
                 : "bg-white text-grey"
             )}
-            key={index}
+            key={`${id}-${i}`}
           >
             {item.name}
           </div>

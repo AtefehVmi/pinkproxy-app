@@ -5,7 +5,7 @@ import Text from "./Text";
 import Cross from "public/icons/cross.svg";
 import Info from "public/icons/information-fill.svg";
 import TextSmall from "./TextSmall";
-import ChevronDown from "public/icons/chevron-down 1.svg";
+import ChevronDown from "public/icons/chevron-down.svg";
 
 interface WithdrawModalProps {
   open?: boolean;

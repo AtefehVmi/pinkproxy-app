@@ -1,8 +1,16 @@
-export interface UserProfile {
-  email: string;
-  balance: number;
-  is_staff: boolean;
-  total_spent: number;
-  total_deposits: number;
-  email_verified: boolean;
-}
+export type City = {
+  name: string;
+  code: string;
+};
+
+export type State = {
+  name: string;
+  code: string;
+  cities: City[];
+};
+
+export type Country = {
+  name: string;
+  code: string;
+  states: State[];
+};

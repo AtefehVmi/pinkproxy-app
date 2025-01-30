@@ -3,6 +3,7 @@ import { clientStorage } from "@/utils/clientStorage";
 import { isServer } from "@/utils/isServer";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
+import { Country } from "./ApiModels";
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
@@ -54,6 +55,8 @@ instance.interceptors.response.use(
   }
 );
 
+// Auth -----------------------------------------------------------------------------------------
+
 
 export async function login(payload: {
   email: string;
@@ -93,5 +96,23 @@ export async function registerUser(payload: {
   referral: string | null;
 }): Promise<any> {
   const { data } = await instance.post(`/auth/register`, payload);
+  return data;
+};
+
+//-----------------------------------------------------------------------------------------
+
+export async function getPremiumResidentialCountries(): Promise<Country[]> {
+  const { data } = await instance.get(`/products/premium-resi/countries`);
+  return data;
+};
+
+export async function generatedPremiumResidential(payload: {
+  port: string;
+  rotation: string;
+  format: string;
+  location: string;
+  count: number;
+}): Promise<any> {
+  const { data } = await instance.post(`/products/premium-resi/generate`, payload);
   return data;
 };
