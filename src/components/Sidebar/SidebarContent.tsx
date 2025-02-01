@@ -68,7 +68,7 @@ const SIDEBAR_ITEMS = [
   {
     name: "Settings",
     icon: SettingsIcon,
-    href: "/settings",
+    href: "/settings/general",
   },
 ];
 

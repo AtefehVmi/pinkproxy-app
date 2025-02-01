@@ -4,6 +4,13 @@ import { usePathname } from "next/navigation";
 import ProxyAccordion from "@/components/ProxyAccordion";
 import React from "react";
 
+const accordionItems = [
+  { name: "Overview", href: "/rotating-residential/overview" },
+  { name: "Generator", href: "/rotating-residential/generator" },
+  { name: "Plans", href: "/rotating-residential/plans" },
+  { name: "Documentation", href: "/rotating-residential/documentation" },
+];
+
 const ProxyLayout: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
@@ -17,7 +24,7 @@ const ProxyLayout: React.FC<{ children?: React.ReactNode }> = ({
   return (
     <div>
       <div className="">
-        <ProxyAccordion />
+        <ProxyAccordion accordionItems={accordionItems} />
         <div className="mt-[30px]">{children}</div>
       </div>
     </div>
