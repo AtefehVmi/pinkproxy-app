@@ -1,27 +1,23 @@
-"use client";
-
-import ProxyAccordion from "@/components/ProxyAccordion";
+import NavTabs from "@/components/NavTabs";
 import React from "react";
 
-const accordionItems = [
-  { name: "General", href: "/settings/general" },
-  { name: "Security", href: "/settings/security" },
-  { name: "Notifications", href: "/settings/notifications" },
-  { name: "Auto renewal", href: "/settings/auto-renewal" },
-  { name: "API", href: "/settings/api" },
-  { name: "Documentation", href: "/settings/documentation" },
+const options = [
+  { label: "General", value: "/settings/general" },
+  { label: "Security", value: "/settings/security" },
+  { label: "Notifications", value: "/settings/notifications" },
+  { label: "Auto renewal", value: "/settings/auto-renewal" },
+  { label: "API", value: "/settings/api" },
+  { label: "Documentation", value: "/settings/documentation" },
 ];
 
 const SettingsLayout: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
   return (
-    <div>
-      <div className="">
-        <ProxyAccordion accordionItems={accordionItems} />
-        <div className="mt-[30px]">{children}</div>
-      </div>
-    </div>
+    <>
+      <NavTabs options={options} />
+      <div className="mt-7">{children}</div>
+    </>
   );
 };
 

@@ -3,7 +3,7 @@ import { clientStorage } from "@/utils/clientStorage";
 import { isServer } from "@/utils/isServer";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
-import { Country } from "./ApiModels";
+import { Country, RotatingResidentialPackage } from "./ApiModels";
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
@@ -114,5 +114,10 @@ export async function generatedPremiumResidential(payload: {
   count: number;
 }): Promise<any> {
   const { data } = await instance.post(`/products/premium-resi/generate`, payload);
+  return data;
+};
+
+export async function getRotatingResidentialPackages(): Promise<RotatingResidentialPackage[]> {
+  const { data } = await instance.get(`/products/residential/packages`);
   return data;
 };

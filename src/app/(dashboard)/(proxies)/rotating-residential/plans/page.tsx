@@ -4,8 +4,11 @@ import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import Pricing from "@/modules/Plans/Pricing";
 import RotatingIcon from "public/icons/rotating-big.svg";
+import { getRotatingResidentialPackages } from "@/services/Api";
 
-const RotatingResidential = () => {
+export default async function RotatingResidential() {
+  const packages = await getRotatingResidentialPackages();
+  console.log(packages)
   return (
     <div className="flex flex-col gap-20">
       <div className="grid grid-cols-2 gap-5">
@@ -68,4 +71,3 @@ const RotatingResidential = () => {
     </div>
   );
 };
-export default RotatingResidential;

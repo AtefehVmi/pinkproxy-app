@@ -14,3 +14,8 @@ export type Country = {
   code: string;
   states: State[];
 };
+
+export type RotatingResidentialPackage = {
+  amount: number;
+  price: number;
+}
