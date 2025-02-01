@@ -2,10 +2,10 @@ import React from "react";
 import NavTabs from "@/components/NavTabs";
 
 const options = [
-  { label: "Overview", value: "/rotating-residential/overview" },
-  { label: "Generator", value: "/rotating-residential/generator" },
-  { label: "Plans", value: "/rotating-residential/plans" },
-  { label: "Documentation", value: "/rotating-residential/documentation" },
+  { label: "Overview", value: "overview" },
+  { label: "Generator", value: "generator" },
+  { label: "Plans", value: "plans" },
+  { label: "Documentation", value: "documentation" },
 ];
 
 const ProxiesLayout: React.FC<{ children?: React.ReactNode }> = ({

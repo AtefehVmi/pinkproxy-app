@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useId } from "react";
+import extractParamsFromPathname from "@/utils/extractParamsFromPathname";
 import cn from "@/utils/cn";
 
 type PropsType = {
@@ -13,16 +14,18 @@ type PropsType = {
 const NavTabs = ({ options, className }: PropsType) => {
   const id = useId();
   const pathname = usePathname();
+  const params = extractParamsFromPathname<{ base: string; tab: string }>(pathname, "/:base/:tab");
 
   return (
     <nav className={cn("overflow-x-scroll max-w-[90vw] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}>
       <ul className="flex flex-nowrap justify-start items-center gap-2">
         {options.map((item, i) => {
-          const isActive = pathname.includes(item.value);
+          const itemPathname = `/${params?.base}/${item.value}`;
+          const isActive = pathname === itemPathname;
           return (
             <li key={`${id}-${i}`}>
               <Link
-                href={item.value}
+                href={itemPathname}
                 className={cn(
                   "inline-block px-4 py-3 cursor-pointer rounded-[4px] text-base leading-4 font-semibold",
                   isActive ? "text-white bg-deepRed" : "bg-white text-grey"
