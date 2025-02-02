@@ -56,7 +56,7 @@ const InputText = (props: InputTextProps) => {
       className
     ),
     label: cn(
-      "text-sm font-medium",
+      "text-sm font-medium"
       // error && "text-others-o10",
       // success && "text-others-o9"
     ),
@@ -67,7 +67,7 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex justify-center items-center py-5 rounded-[4px] border border-solid border-borderColor",
+      "relative flex justify-center items-center py-5 rounded-[4px] border border-solid border-borderColor"
       // focus && "border-white"
     ),
     input: cn(
@@ -78,7 +78,7 @@ const InputText = (props: InputTextProps) => {
     ),
     startAdornment: "absolute left-3",
     endAdornment: cn(
-      "absolute right-2",
+      "absolute right-2"
       // error && "text-others-o10",
       // success && "text-others-o9"
     ),
