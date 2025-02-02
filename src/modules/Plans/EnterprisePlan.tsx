@@ -1,6 +1,7 @@
-import Button from "@/components/Button";
+import Link from "next/link";
 import Text from "@/components/Text";
 import Enterprise from "public/icons/enterprise (2).svg";
+import { ROUTES } from "@/constants/routes";
 
 const EnterprisePlan = () => {
   return (
@@ -16,7 +17,12 @@ const EnterprisePlan = () => {
         </div>
       </div>
 
-      <Button variant="tertiary">Get custom solution</Button>
+
+      <Link
+        href={ROUTES.ROTATING_RESIDENTIAL_CONFIGURATOR}
+        className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
+        Get custom solution
+      </Link>
     </div>
   );
 };

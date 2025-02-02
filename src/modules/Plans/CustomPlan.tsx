@@ -19,7 +19,7 @@ const CustomPlan = () => {
 
       <Link
         href={ROUTES.ROTATING_RESIDENTIAL_CONFIGURATOR}
-        className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-3 text-black hover:bg-tertiary/80" >
+        className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
         Open configurator
       </Link>
     </div>

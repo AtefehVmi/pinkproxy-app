@@ -1,9 +1,9 @@
 import axios from "axios";
 import { clientStorage } from "@/utils/clientStorage";
 import { isServer } from "@/utils/isServer";
+import { Country } from "./ApiModels";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
-import { AvailableServer, Country, RotatingResidentialPackage } from "./ApiModels";
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
@@ -117,13 +117,73 @@ export async function generatedPremiumResidential(payload: {
   return data;
 };
 
-export async function getRotatingResidentialPackages(): Promise<RotatingResidentialPackage[]> {
+export async function getRotatingResidentialPackages(): Promise<{
+  amount: number;
+  price: number;
+}[]> {
   const { data } = await instance.get(`/products/residential/packages`);
   return data;
 };
 
-export async function getAvailableServers(): Promise<AvailableServer[]> {
+export async function getAvailableServers(): Promise<{
+  default_autorenewal: boolean;
+  hide: number;
+  id: number;
+  locations: Array<{
+    id: number;
+    name: string;
+    alpha3: string;
+  }>;
+  name: string;
+  plans: Array<{
+    id: string;
+    hide: number;
+    min_quantity: number;
+    name: string;
+    price: {
+      for: string;
+      final: string;
+    };
+  }>;
+}[]> {
   const { data } = await instance.get(`/products/servers/available`);
   return data;
 };
 
+
+export async function purchase(payload: {
+  plan?: {
+    id: number | string;
+    quantity?: number;
+    location?: number | string;
+  };
+  product?: {
+    id: number | string;
+    amount?: number;
+  };
+  promocode?: string;
+}): Promise<any> {
+  const { data } = await instance.post(`/payments/purchase`, payload);
+  return data;
+};
+
+export async function estimatePrice(payload: {
+  plan?: {
+    id: number | string;
+    quantity?: number;
+    location?: number;
+  };
+  product?: {
+    id: number | string;
+    amount?: number;
+  };
+  promocode?: string;
+}): Promise<{
+  final: number;
+  original: number;
+  enough: boolean;
+  need: number;
+}> {
+  const { data } = await instance.post(`/products/price`, payload);
+  return data;
+};

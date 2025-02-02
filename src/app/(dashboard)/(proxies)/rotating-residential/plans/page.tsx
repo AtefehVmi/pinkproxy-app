@@ -1,10 +1,12 @@
-import Button from "@/components/Button";
+import Link from "next/link";
 import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
 import { getRotatingResidentialPackages } from "@/services/Api";
+import { ROUTES } from "@/constants/routes";
+import { ProductIdEnum } from "@/constants/enums";
 import cn from "@/utils/cn";
 
 export default async function RotatingResidential() {
@@ -12,28 +14,28 @@ export default async function RotatingResidential() {
 
   let items = [
     {
-      name: "Plan 1GB",
+      amount: 0,
       desc: "Reliable for low-volume, limited data tasks.",
       price: 0,
       tag: "Most Popular",
       unit: "GB",
     },
     {
-      name: "Plan 8GB",
+      amount: 0,
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: 0,
       tag: "Save 14%",
       unit: "GB",
     },
     {
-      name: "Plan 25GB",
+      amount: 0,
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: 0,
       tag: "Save 14%",
       unit: "GB",
     },
     {
-      name: "Plan 100GB",
+      amount: 0,
       desc: "Robust solution for intensive, high-volume data scaling",
       price: 0,
       tag: "Save 14%",
@@ -45,7 +47,7 @@ export default async function RotatingResidential() {
   if (packages?.length) {
     items = items.map((item, i) => ({
       ...item,
-      name: `Plan ${packages?.[i]?.amount ?? 0}GB`,
+      amount: packages?.[i]?.amount ?? 0,
       price: packages?.[i]?.price ?? 0,
     }))
   }
@@ -92,7 +94,7 @@ export default async function RotatingResidential() {
 
               <div className="flex flex-col gap-[10px]">
                 <p className="text-xl leading-5 font-semibold">
-                  {item.name}
+                  {`Plan ${item.amount}GB`}
                 </p>
                 <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
                   {item.desc}
@@ -110,7 +112,18 @@ export default async function RotatingResidential() {
                 </p>
               </div>
 
-              <Button variant="tertiary">Buy now</Button>
+
+              <Link
+                href={{
+                  pathname: ROUTES.CART,
+                  query: {
+                    productId: ProductIdEnum.ROTATING_RESIDENTIAL,
+                    productAmount: item.amount
+                  }
+                }}
+                className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
+                Buy now
+              </Link>
             </div>
           </li>
         ))}

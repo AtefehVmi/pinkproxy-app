@@ -1,16 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import useFetch from "@/hooks/useFetch";
 import Button from "@/components/Button";
+import Text from "@/components/Text";
+import TabMenu from "@/components/TabMenu";
+import TextSmall from "@/components/TextSmall";
 import Settings from "public/icons/settings-4-fill.svg";
 import BalanceIcon from "public/icons/wallet-3-fill.svg";
 import CryptoIcon from "public/icons/crypto.svg";
-import Text from "@/components/Text";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
-import TextSmall from "@/components/TextSmall";
-import Link from "next/link";
 import Chevron from "public/icons/chevron-right.svg";
-import { useState } from "react";
-import TabMenu from "@/components/TabMenu";
+import { estimatePrice as estimatePriceAPI } from "@/services/Api";
+import Loader from "@/components/Loader";
 
 const features = [
   "Precise Geo-Targeting",
@@ -37,7 +41,43 @@ const paymentOptions: Option<number>[] = [
 
 
 const Cart = () => {
-  const [paymentMethod, setPaymentMethod] = useState(paymentOptions[0].value);
+  const searchparams = useSearchParams();
+
+  const promocode = searchparams.get("promocode");
+  const planId = searchparams.get("planId");
+  const productId = searchparams.get("productId");
+
+  const paymentMethod = searchparams.has("paymentMethod") && parseInt(searchparams.get("paymentMethod")!) || 1;
+  const quantity = searchparams.has("quantity") && parseInt(searchparams.get("quantity")!) || undefined;
+  const location = searchparams.has("location") && parseInt(searchparams.get("location")!) || undefined;
+  const productAmount = searchparams.has("productAmount") && parseInt(searchparams.get("productAmount")!) || undefined;
+
+  //-------------------------------------------------------------------------------
+
+  const {
+    data: estimatePrice,
+    loading: estimateLoading,
+    fetch: fetchEstimate,
+  } = useFetch(estimatePriceAPI, false);
+
+  useEffect(() => {
+    fetchEstimate({
+      plan: {
+        id: planId,
+        quantity,
+        location
+      },
+      product: {
+        id: productId,
+        amount: productAmount
+      },
+      promocode
+    });
+  }, []);
+
+  //-------------------------------------------------------------------------------
+
+
   return (
     <div className="flex justify-center items-stretch">
       <Link
@@ -68,7 +108,7 @@ const Cart = () => {
                 colorVariant="primary"
                 variant="fill"
                 value={paymentMethod}
-                onChange={({ value }) => setPaymentMethod(value)}
+                onChange={() => { }}
                 options={paymentOptions} />
             </div>
 
@@ -163,7 +203,9 @@ const Cart = () => {
           <div className="flex flex-col gap-5">
             <div className="flex gap-2 items-end justify-between">
               <TextSmall className="text-grey">Final price</TextSmall>
-              <p className="text-[28px] leading-7 font-medium">$200.79</p>
+              {estimateLoading ? <Loader /> : (
+                <p className="text-[28px] leading-7 font-medium">{`$${estimatePrice?.final ?? 0}`}</p>
+              )}
             </div>
 
             <Button className="py-4" variant="primary">Purchase</Button>
@@ -173,4 +215,5 @@ const Cart = () => {
     </div>
   );
 };
+
 export default Cart;
