@@ -35,7 +35,7 @@ const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A
     root: cn("flex flex-col justify-start items-start gap-3", fullWidth && "w-full", className),
     label: "font-medium text-sm text-grey",
     list: "w-full flex justify-center items-stretch gap-2",
-    listItem: "w-full flex justify-center items-center rounded-md py-2 font-semibold text-base text-deepRed border border-solid border-borderColor",
+    listItem: "w-full flex gap-2 justify-center items-center rounded-md py-2 font-semibold text-base text-deepRed border border-solid border-borderColor",
     activeItem: "text-white bg-deepRed border-none"
   };
 
@@ -57,6 +57,7 @@ const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A
           return (
             <li className="w-full" key={`${id}-${i}`}>
               <button className={cn(classes.listItem, isActive && classes.activeItem)} onClick={() => onChange({ value: item.value, option: item })}>
+                {item.icon && item.icon}
                 {item.label}
               </button>
             </li>

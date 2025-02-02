@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { useState } from "react";
 import Text from "@/components/Text";
 import Rotating from "public/icons/rotating-bg.svg";
-import { useState } from "react";
 import { Range } from "react-range";
 import Checkbox from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
 import Chevron from "public/icons/chevron-right.svg";
-import Link from "next/link";
+import { ROUTES } from "@/constants/routes";
 
 const features = [
   "Precise Geo-Targeting",
@@ -19,7 +20,7 @@ const features = [
   "24/7 support",
 ];
 
-const BuyMore = () => {
+const Configurator = () => {
   const [gigRange, setGigRange] = useState([1]);
 
   function onChangeGig(values: number[]) {
@@ -29,18 +30,18 @@ const BuyMore = () => {
   return (
     <div className="flex items-start justify-center">
       <Link
-        href={""}
-        className="rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
+        href={ROUTES.ROTATING_RESIDENTIAL_PLANS}
+        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
       >
         <Chevron />
       </Link>
-      <div className="flex flex-col gap-10 max-w-[620px]">
-        <div className="bg-white min-w-[620px] p-[30px]">
+      <div className="md:max-w-[620px] flex flex-col gap-10 ">
+        <div className="bg-white p-8">
           <div className="flex gap-[14px] items-center">
             <Rotating />
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-[18px]">
-                Budget Residential
+                Rotating Residential
               </h3>
               <p className="text-sm leading-[14px] text-grey">
                 Creating new order
@@ -114,7 +115,7 @@ const BuyMore = () => {
           </div>
         </div>
 
-        <div className="min-w-[620px] grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-white p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-[18px] font-medium">
@@ -160,4 +161,4 @@ const BuyMore = () => {
     </div>
   );
 };
-export default BuyMore;
+export default Configurator;

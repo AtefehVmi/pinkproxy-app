@@ -1,17 +1,93 @@
+import Button from "@/components/Button";
 import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
-import Pricing from "@/modules/Plans/Pricing";
-import DatacenterIcon from "public/icons/datacenter (2).svg";
+import RotatingIcon from "public/icons/rotating-big.svg";
+import { getAvailableServers } from "@/services/Api";
+import { ProductIdEnum } from "@/constants/enums";
+import cn from "@/utils/cn";
 
-const DatacenterIPV4 = () => {
+export default async function DatacenterIPV4() {
+  const servers = await getAvailableServers();
+
+  let items = [
+    {
+      name: "Plan 0 Month",
+      desc: "Reliable for low-volume, limited data tasks.",
+      price: "0",
+      tag: "Most Popular",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Reliable access for low-mid volume, limited data tasks",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Efficient scaling for moderate, mid-sized data operations",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Reliable access for low-mid volume, limited data tasks",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Reliable access for low-mid volume, limited data tasks",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Efficient scaling for moderate, mid-sized data operations",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Efficient scaling for moderate, mid-sized data operations",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+    {
+      name: "Plan 0 Month",
+      desc: "Efficient scaling for moderate, mid-sized data operations",
+      price: "0",
+      tag: "Save 14%",
+      unit: "PCS",
+    },
+  ];
+
+
+  if (servers?.length) {
+    const data = servers?.find(item => item.id === ProductIdEnum.DATACENTER);
+    if (data?.plans) {
+      items = items.map((item, i) => ({
+        ...item,
+        name: `Plan ${data.plans?.[i]?.name ?? 0}`,
+        price: data.plans?.[i]?.price.final ?? 0,
+      }))
+    }
+  }
+
   return (
     <div className="flex flex-col gap-20">
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
-          Icon={DatacenterIcon}
-          title={"Datacenter IPv4 pricing"}
+          Icon={RotatingIcon}
+          title={"Rotating Residential pricing"}
           desc={
             "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
           }
@@ -28,58 +104,54 @@ const DatacenterIPV4 = () => {
           ]}
         />
       </div>
-      <Pricing
-        products={[
-          {
-            name: "Plan 1 Month",
-            desc: "Reliable for low-volume, limited data tasks.",
-            price: 5.0,
-            tag: "Most Popular",
-            unit: "PCS",
-          },
-          {
-            name: "Plan 2 Month",
-            desc: "Reliable access for low-mid volume, limited data tasks",
-            price: 10.0,
-            tag: "Save 14%",
-            unit: "PCS",
-          },
-          {
-            name: "Plan 3 Month",
-            desc: "Efficient scaling for moderate, mid-sized data operations",
-            price: 15.0,
-            tag: "Save 14%",
-            unit: "PCS",
-          },
-          {
-            name: "Plan 6 Month",
-            desc: "Reliable access for low-mid volume, limited data tasks",
-            price: 30,
-            tag: "Save 14%",
-            unit: "PCS",
-          },
-          {
-            name: "Plan 9 Month",
-            desc: "Reliable access for low-mid volume, limited data tasks",
-            price: 45,
-            tag: "Save 14%",
-            unit: "PCS",
-          },
-          {
-            name: "Plan 12 Month",
-            desc: "Efficient scaling for moderate, mid-sized data operations",
-            price: 60,
-            tag: "Save 14%",
-            unit: "PCS",
-          },
-        ]}
-      />
 
-      <div className="grid grid-cols-2 gap-5">
+
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {items?.map((item, i) => (
+          <li
+            className="flex bg-white flex-col gap-[30px] p-6 justify-between"
+            key={`rotating-residential-plan-${i}`}
+          >
+            <div className="flex flex-col gap-5 items-start">
+              <div
+                className={cn(
+                  `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
+                  i === 0 ? "bg-black" : "bg-primary"
+                )}
+              >
+                {item.tag}
+              </div>
+
+              <div className="flex flex-col gap-[10px]">
+                <p className="text-xl leading-5 font-semibold">
+                  {item.name}
+                </p>
+                <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-[30px]">
+              <div className="flex items-end">
+                <p className="text-black text-end text-[28px] leading-[28px] font-medium">
+                  ${item.price}
+                </p>
+                <p className="font-semibold pl-1 text-end text-grey text-lg leading-[18px]">
+                  /{item.unit}
+                </p>
+              </div>
+
+              <Button variant="tertiary">Buy now</Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
         <CustomPlan />
       </div>
     </div>
   );
 };
-export default DatacenterIPV4;
