@@ -14,7 +14,7 @@ const ModalTrigger = forwardRef<
   React.HTMLProps<HTMLElement> & ModalTriggerProps
 >(function DialogTrigger({ children, asChild = false, ...props }, propRef) {
   const context = useModalContext();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const childrenRef = (children as any).ref;
   const ref = useMergeRefs([context.refs.setReference, propRef, childrenRef]);
 
