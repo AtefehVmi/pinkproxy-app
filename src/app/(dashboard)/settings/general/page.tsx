@@ -25,7 +25,7 @@ const General = () => {
     timeFormatOptions[0].value
   );
   return (
-    <div className="bg-white flex items-center max-w-[880px] mx-auto justify-center">
+    <div className="bg-white flex items-center max-w-880 mx-auto justify-center">
       <div className="flex flex-col p-[30px] w-full">
         <h2 className="text-lg leading-[18px] font-medium">General settings</h2>
 
