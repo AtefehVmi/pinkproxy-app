@@ -7,9 +7,16 @@ const Notifications = () => {
   return (
     <div className="flex items-start justify-center bg-white max-w-880 mx-auto">
       <div className="flex flex-col w-full p-[30px]">
-        <h2 className="text-lg leading-[18px] font-medium">
-          Notifications settings
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg leading-[18px] font-medium">
+            Notifications settings
+          </h2>
+
+          <div className="flex items-center gap-10">
+            <p className="text-sm leading-[14px] text-grey">Dashboard</p>
+            <p className="text-sm leading-[14px] text-grey">Email</p>
+          </div>
+        </div>
 
         <div className="flex flex-col gap-[30px] mt-[30px]">
           <div className="flex items-center justify-between">
