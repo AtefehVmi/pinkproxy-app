@@ -14,3 +14,25 @@ export type Country = {
   code: string;
   states: State[];
 };
+
+export type ProxyData = {
+  default_autorenewal: boolean;
+  hide: number;
+  id: number;
+  locations: Array<{
+    id: number;
+    name: string;
+    alpha3: string;
+  }>;
+  name: string;
+  plans: Array<{
+    id: string;
+    hide: number;
+    min_quantity: number;
+    name: string;
+    price: {
+      for: string;
+      final: string;
+    };
+  }>;
+}

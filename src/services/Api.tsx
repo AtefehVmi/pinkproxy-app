@@ -1,7 +1,7 @@
 import axios from "axios";
 import { clientStorage } from "@/utils/clientStorage";
 import { isServer } from "@/utils/isServer";
-import { Country } from "./ApiModels";
+import { Country, ProxyData } from "./ApiModels";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
 
@@ -125,27 +125,7 @@ export async function getRotatingResidentialPackages(): Promise<{
   return data;
 };
 
-export async function getAvailableServers(): Promise<{
-  default_autorenewal: boolean;
-  hide: number;
-  id: number;
-  locations: Array<{
-    id: number;
-    name: string;
-    alpha3: string;
-  }>;
-  name: string;
-  plans: Array<{
-    id: string;
-    hide: number;
-    min_quantity: number;
-    name: string;
-    price: {
-      for: string;
-      final: string;
-    };
-  }>;
-}[]> {
+export async function getProxiesData(): Promise<ProxyData[]> {
   const { data } = await instance.get(`/products/servers/available`);
   return data;
 };
@@ -183,6 +163,13 @@ export async function estimatePrice(payload: {
   original: number;
   enough: boolean;
   need: number;
+  promocode?: {
+    name: string;
+    discount: {
+      type: string;
+      value: number;
+    }
+  }
 }> {
   const { data } = await instance.post(`/products/price`, payload);
   return data;

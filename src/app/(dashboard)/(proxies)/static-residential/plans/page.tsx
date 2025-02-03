@@ -1,18 +1,20 @@
-import Button from "@/components/Button";
+import Link from "next/link";
 import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
-import { getAvailableServers } from "@/services/Api";
+import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
+import { ROUTES } from "@/constants/routes";
 import cn from "@/utils/cn";
 
 export default async function StaticResidential() {
-  const servers = await getAvailableServers();
+  const servers = await getProxiesData();
 
   let items = [
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable for low-volume, limited data tasks.",
       price: "0",
@@ -20,6 +22,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
@@ -27,6 +30,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -34,6 +38,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
@@ -41,6 +46,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
@@ -48,6 +54,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -55,6 +62,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -62,6 +70,7 @@ export default async function StaticResidential() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -76,6 +85,7 @@ export default async function StaticResidential() {
     if (data?.plans) {
       items = items.map((item, i) => ({
         ...item,
+        id: data.plans?.[i]?.id,
         name: `Plan ${data.plans?.[i]?.name ?? 0}`,
         price: data.plans?.[i]?.price.final ?? 0,
       }))
@@ -142,7 +152,20 @@ export default async function StaticResidential() {
                 </p>
               </div>
 
-              <Button variant="tertiary">Buy now</Button>
+              <Link
+                href={{
+                  pathname: ROUTES.STATIC_RESIDENTIAL_CONFIGURATOR,
+                  query: {
+                    productId: ProductIdEnum.STATIC_RESIDENTIAL,
+                    planId: item.id,
+                    quantity: 1
+                  }
+                }}
+                className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
+                Buy now
+              </Link>
+
+
             </div>
           </li>
         ))}

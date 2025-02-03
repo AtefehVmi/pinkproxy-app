@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useFetch from "@/hooks/useFetch";
 import Button from "@/components/Button";
 import Text from "@/components/Text";
+import Loader from "@/components/Loader";
+import InputText from "@/components/InputText";
 import TabMenu from "@/components/TabMenu";
 import TextSmall from "@/components/TextSmall";
 import Settings from "public/icons/settings-4-fill.svg";
@@ -13,8 +15,9 @@ import BalanceIcon from "public/icons/wallet-3-fill.svg";
 import CryptoIcon from "public/icons/crypto.svg";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Chevron from "public/icons/chevron-right.svg";
+import { useDebounce } from "use-debounce";
 import { estimatePrice as estimatePriceAPI } from "@/services/Api";
-import Loader from "@/components/Loader";
+import { ProductIdEnum } from "@/constants/enums";
 
 const features = [
   "Precise Geo-Targeting",
@@ -41,16 +44,33 @@ const paymentOptions: Option<number>[] = [
 
 
 const Cart = () => {
+
+  const [promocode, setPromocode] = useState("");
+  const [debouncedPromoCode] = useDebounce(promocode, 500);
+
+  const [paymentMethod, setPaymentMethod] = useState(2);
+
+  //------------------------------------------------------------------------------
+
   const searchparams = useSearchParams();
 
-  const promocode = searchparams.get("promocode");
-  const planId = searchparams.get("planId");
-  const productId = searchparams.get("productId");
+  const productId = searchparams.has("productId") && parseInt(searchparams.get("productId")!);
+  const productAmount = searchparams.has("productAmount") && parseInt(searchparams.get("productAmount")!);
 
-  const paymentMethod = searchparams.has("paymentMethod") && parseInt(searchparams.get("paymentMethod")!) || 1;
-  const quantity = searchparams.has("quantity") && parseInt(searchparams.get("quantity")!) || undefined;
-  const location = searchparams.has("location") && parseInt(searchparams.get("location")!) || undefined;
-  const productAmount = searchparams.has("productAmount") && parseInt(searchparams.get("productAmount")!) || undefined;
+  const product = productId ? ({
+    id: productId,
+    amount: productAmount || 1
+  }) : undefined;
+
+  const planId = searchparams.get("planId");
+  const quantity = searchparams.has("quantity") && parseInt(searchparams.get("quantity")!);
+  const location = searchparams.has("location") && parseInt(searchparams.get("location")!);
+
+  const plan = planId ? ({
+    id: planId,
+    quantity: quantity || 1,
+    location: location || undefined
+  }) : undefined;
 
   //-------------------------------------------------------------------------------
 
@@ -60,23 +80,29 @@ const Cart = () => {
     fetch: fetchEstimate,
   } = useFetch(estimatePriceAPI, false);
 
+  console.log(estimatePrice)
+
   useEffect(() => {
     fetchEstimate({
-      plan: {
-        id: planId,
-        quantity,
-        location
-      },
-      product: {
-        id: productId,
-        amount: productAmount
-      },
-      promocode
+      plan,
+      product,
+      promocode: debouncedPromoCode
     });
-  }, []);
+  }, [debouncedPromoCode]);
 
   //-------------------------------------------------------------------------------
 
+  const discount = (estimatePrice?.final ?? 0) - (estimatePrice?.original ?? 0);
+  let productName = ""
+
+  switch (productId) {
+    case ProductIdEnum.ROTATING_RESIDENTIAL: productName = "Rotating Residential"
+
+      break;
+
+    default:
+      break;
+  }
 
   return (
     <div className="flex justify-center items-stretch">
@@ -108,7 +134,7 @@ const Cart = () => {
                 colorVariant="primary"
                 variant="fill"
                 value={paymentMethod}
-                onChange={() => { }}
+                onChange={({ value }) => setPaymentMethod(value)}
                 options={paymentOptions} />
             </div>
 
@@ -116,7 +142,7 @@ const Cart = () => {
               <div className="bg-white p-[30px] flex flex-col gap-[36px]">
                 <div className="flex flex-col gap-5">
                   <h4 className="text-lg leading-[18px] font-medium">
-                    Rotating Residential
+                    {productName}
                   </h4>
                   <div className="flex items-end">
                     <p className="text-[28px] leading-7 font-medium">$2.79</p>
@@ -168,12 +194,12 @@ const Cart = () => {
 
                 <div className="flex items-center justify-between">
                   <TextSmall>Amount</TextSmall>
-                  <TextSmall className="text-grey">50 GB</TextSmall>
+                  <TextSmall className="text-grey">{productAmount ?? 0} GB</TextSmall>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <TextSmall>Price</TextSmall>
-                  <TextSmall className="text-grey">20 $</TextSmall>
+                  <TextSmall className="text-grey">{estimatePrice?.original?.toFixed(2) ?? 0} $</TextSmall>
                 </div>
               </div>
             </div>
@@ -181,21 +207,17 @@ const Cart = () => {
             <div className="h-[1px] w-full bg-borderColor"></div>
 
             <div className="flex flex-col gap-5">
-              <input
-                type="text"
+              <InputText
+                fullWidth
                 placeholder="Promocode"
-                className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4"
+                value={promocode}
+                onChange={({ target: { value } }) => setPromocode(value)}
               />
 
               <div className="flex flex-col gap-5">
                 <div className="flex items-center justify-between">
                   <TextSmall>Discount</TextSmall>
-                  <TextSmall className="text-grey">-5$ (20%)</TextSmall>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <TextSmall>Amount</TextSmall>
-                  <TextSmall className="text-grey">10$ (3%)</TextSmall>
+                  <TextSmall className="text-grey">{`${discount?.toFixed(2)}$ (${estimatePrice?.promocode?.discount?.value ?? 0}%)`}</TextSmall>
                 </div>
               </div>
             </div>
@@ -204,7 +226,7 @@ const Cart = () => {
             <div className="flex gap-2 items-end justify-between">
               <TextSmall className="text-grey">Final price</TextSmall>
               {estimateLoading ? <Loader /> : (
-                <p className="text-[28px] leading-7 font-medium">{`$${estimatePrice?.final ?? 0}`}</p>
+                <p className="text-[28px] leading-7 font-medium">{`$${estimatePrice?.final?.toFixed(2) ?? 0}`}</p>
               )}
             </div>
 

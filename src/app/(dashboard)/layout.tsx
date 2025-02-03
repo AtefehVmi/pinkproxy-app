@@ -1,5 +1,5 @@
 import React from "react";
-
+import { ProxiesDataProvider } from "@/contexts/proxiesData";
 import Navbar from "@/components/Navbar/Navbar";
 import MobileSidebar from "@/components/Sidebar/MobileSidebar";
 import DesktopSidebar from "@/components/Sidebar/DesktopSidebar";
@@ -14,7 +14,9 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
         <MobileSidebar className="block md:hidden" />
         <DesktopSidebar className="hidden md:block" />
         <main className="grow p-5">
-          {children}
+          <ProxiesDataProvider>
+            {children}
+          </ProxiesDataProvider>
         </main>
       </div>
     </div>

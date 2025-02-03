@@ -4,12 +4,12 @@ import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
-import { getAvailableServers } from "@/services/Api";
+import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import cn from "@/utils/cn";
 
 export default async function BudgetResidential() {
-  const servers = await getAvailableServers();
+  const servers = await getProxiesData();
 
   let items = [
     {

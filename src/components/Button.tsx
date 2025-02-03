@@ -1,6 +1,10 @@
+import Link, { LinkProps } from "next/link";
 import React from "react";
 import Loader from "./Loader";
+import { UrlObject } from "url";
 import cn from "@/utils/cn";
+
+type Url = string | UrlObject;
 
 type CustomProps = {
   variant?: "primary" | "secondary" | "tertiary" | "ghost" | "outlined";
@@ -8,41 +12,61 @@ type CustomProps = {
   loading?: boolean;
   Icon?: React.ElementType;
   children?: React.ReactNode;
-  onClick?: () => void;
 };
 
-type PropsType = CustomProps &
-  Omit<React.ComponentProps<"button">, keyof CustomProps>;
+// Define the props for the anchor tag
+type AnchorProps = CustomProps & Omit<LinkProps, keyof CustomProps | "href">;
+
+// Define the props for the button tag
+type ButtonProps = CustomProps & Omit<React.ComponentProps<"button">, keyof CustomProps>;
+
+// Define the conditional props type
+type PropsType =
+  | ({ href: Url } & AnchorProps) // If href is provided, only AnchorProps are allowed
+  | ({ href?: undefined } & ButtonProps); // If href is undefined, only ButtonProps are allowed
+
 
 const Button = ({
+  href,
   variant = "primary",
   className,
   Icon,
   children,
   loading,
-  onClick,
   ...props
 }: PropsType) => {
   const baseStyle = cn(
-    "rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold",
+    "text-center rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold",
     Icon && "flex items-center gap-[10px]"
   );
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-deepRed text-white py-3 hover:bg-deepRed/80 border-[1px] border-borderColor",
+    "bg-deepRed text-white py-3 hover:bg-deepRed/80 border-[1px] border-borderColor",
     variant === "tertiary" &&
-      "bg-tertiary py-3 text-black hover:bg-tertiary/80",
+    "bg-tertiary py-3 text-black hover:bg-tertiary/80",
     variant === "ghost" &&
-      "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
+    "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
     variant === "outlined" &&
-      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
+    "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
   );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={cn(baseStyle, variantStyle, className)}
+        {...props as AnchorProps}
+      >
+        {Icon && <Icon />}
+        {children}
+      </Link>
+    );
+  }
 
   return (
     <button
-      onClick={onClick}
-      {...props}
       className={cn(baseStyle, variantStyle, className)}
+      {...props as ButtonProps}
     >
       {Icon && <Icon />}
       {children}
