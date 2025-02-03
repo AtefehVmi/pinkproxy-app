@@ -5,7 +5,7 @@ import ToggleBox from "@/components/ToggleBox";
 
 const Notifications = () => {
   return (
-    <div className="flex items-start justify-center bg-white max-w-880 mx-auto">
+    <div className="bg-white max-w-880 mx-auto">
       <div className="flex flex-col w-full p-[30px]">
         <div className="flex items-center justify-between">
           <h2 className="text-lg leading-[18px] font-medium">

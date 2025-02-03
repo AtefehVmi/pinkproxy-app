@@ -24,7 +24,7 @@ const Security = () => {
   };
 
   return (
-    <div className="bg-white max-w-880 mx-auto flex items-start justify-center">
+    <div className="bg-white max-w-880 mx-auto">
       <div className="flex flex-col p-[30px] w-full">
         <h2 className="text-lg leading-[18px] font-medium">
           Security settings
