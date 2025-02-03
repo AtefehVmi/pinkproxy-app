@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Button from "@/components/Button";
 import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
@@ -112,8 +112,7 @@ export default async function RotatingResidential() {
                 </p>
               </div>
 
-
-              <Link
+              <Button
                 href={{
                   pathname: ROUTES.CART,
                   query: {
@@ -121,9 +120,10 @@ export default async function RotatingResidential() {
                     productAmount: item.amount
                   }
                 }}
-                className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
+                variant="tertiary"
+                className="w-full">
                 Buy now
-              </Link>
+              </Button>
             </div>
           </li>
         ))}

@@ -136,6 +136,7 @@ export async function purchase(payload: {
     id: number | string;
     quantity?: number;
     location?: number | string;
+    port?: string;
   };
   product?: {
     id: number | string;
@@ -152,6 +153,7 @@ export async function estimatePrice(payload: {
     id: number | string;
     quantity?: number;
     location?: number;
+    port?: string;
   };
   product?: {
     id: number | string;

@@ -6,6 +6,7 @@ import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
 import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
+import { ROUTES } from "@/constants/routes";
 import cn from "@/utils/cn";
 
 export default async function DatacenterIPV6() {
@@ -13,6 +14,7 @@ export default async function DatacenterIPV6() {
 
   let items = [
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable for low-volume, limited data tasks.",
       price: "0",
@@ -20,6 +22,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
@@ -27,6 +30,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -34,6 +38,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
@@ -41,6 +46,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
@@ -48,6 +54,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -55,6 +62,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -62,6 +70,7 @@ export default async function DatacenterIPV6() {
       unit: "PCS",
     },
     {
+      id: "",
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
@@ -76,6 +85,7 @@ export default async function DatacenterIPV6() {
     if (data?.plans) {
       items = items.map((item, i) => ({
         ...item,
+        id: data.plans?.[i]?.id,
         name: `Plan ${data.plans?.[i]?.name ?? 0}`,
         price: data.plans?.[i]?.price.final ?? 0,
       }))
@@ -142,7 +152,20 @@ export default async function DatacenterIPV6() {
                 </p>
               </div>
 
-              <Button variant="tertiary">Buy now</Button>
+              <Button
+                href={{
+                  pathname: ROUTES.IPV6_DATACENTER_CONFIGURATOR,
+                  query: {
+                    productId: ProductIdEnum.IPV6_DATACENTER,
+                    planId: item.id,
+                    quantity: 10,
+                    protocol: "HTTPS"
+                  }
+                }}
+                variant="tertiary"
+                className="w-full">
+                Buy now
+              </Button>
             </div>
           </li>
         ))}

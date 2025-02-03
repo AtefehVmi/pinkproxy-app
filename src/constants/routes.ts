@@ -10,5 +10,7 @@ export const ROUTES = {
   STATIC_RESIDENTIAL_PLANS: "/static-residential/plans",
   ROTATING_RESIDENTIAL_CONFIGURATOR: "/rotating-residential/configurator",
   STATIC_RESIDENTIAL_CONFIGURATOR: "/static-residential/configurator",
+  DATACENTER_CONFIGURATOR: "/datacenter-ipv4/configurator",
+  IPV6_DATACENTER_CONFIGURATOR: "/datacenter-ipv6/configurator",
   CART: "/cart",
 };

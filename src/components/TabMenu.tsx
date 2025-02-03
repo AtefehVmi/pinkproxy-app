@@ -56,7 +56,10 @@ const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A
           const isActive = item.value === value;
           return (
             <li className="w-full" key={`${id}-${i}`}>
-              <button className={cn(classes.listItem, isActive && classes.activeItem)} onClick={() => onChange({ value: item.value, option: item })}>
+              <button
+                type="button"
+                className={cn(classes.listItem, isActive && classes.activeItem)}
+                onClick={() => onChange({ value: item.value, option: item })}>
                 {item.icon && item.icon}
                 {item.label}
               </button>

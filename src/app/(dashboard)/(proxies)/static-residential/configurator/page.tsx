@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useProxiesData } from "@/contexts/proxiesData";
 import Autocomplete from "@/components/Autocomplete";
@@ -11,7 +12,6 @@ import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
 import ChevronIcon from "public/icons/chevron-right.svg";
 import { ROUTES } from "@/constants/routes";
-import { useState } from "react";
 
 const features = [
   "Precise Geo-Targeting",
@@ -49,6 +49,8 @@ const Configurator = () => {
     router.replace(`${ROUTES.STATIC_RESIDENTIAL_CONFIGURATOR}?${query.toString()}`);
   };
 
+  //-------------------------------------------------------------------------------------------------
+
   const handleButtonClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!location) {
       e.preventDefault();
@@ -68,8 +70,8 @@ const Configurator = () => {
         <ChevronIcon />
       </Link>
       <div className="md:max-w-[620px] flex flex-col gap-10 ">
-        <div className="bg-white p-8 flex flex-col gap-11">
-          <div className="flex gap-[14px] items-center">
+        <div className="bg-white p-8">
+          <div className="mb-7 flex gap-[14px] items-center">
             <Rotating />
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-[18px]">

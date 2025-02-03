@@ -63,13 +63,15 @@ const Cart = () => {
   }) : undefined;
 
   const planId = searchparams.get("planId");
+  const protocol = searchparams.get("protocol");
   const quantity = searchparams.has("quantity") && parseInt(searchparams.get("quantity")!);
   const location = searchparams.has("location") && parseInt(searchparams.get("location")!);
 
   const plan = planId ? ({
     id: planId,
     quantity: quantity || 1,
-    location: location || undefined
+    location: location || undefined,
+    ...(protocol !== null && { port: protocol })
   }) : undefined;
 
   //-------------------------------------------------------------------------------
@@ -79,8 +81,6 @@ const Cart = () => {
     loading: estimateLoading,
     fetch: fetchEstimate,
   } = useFetch(estimatePriceAPI, false);
-
-  console.log(estimatePrice)
 
   useEffect(() => {
     fetchEstimate({
@@ -93,13 +93,20 @@ const Cart = () => {
   //-------------------------------------------------------------------------------
 
   const discount = (estimatePrice?.final ?? 0) - (estimatePrice?.original ?? 0);
+
   let productName = ""
 
   switch (productId) {
     case ProductIdEnum.ROTATING_RESIDENTIAL: productName = "Rotating Residential"
-
       break;
-
+    case ProductIdEnum.STATIC_RESIDENTIAL: productName = "Static Residential"
+      break;
+    case ProductIdEnum.DATACENTER: productName = "IPv4 Datacenter"
+      break;
+    case ProductIdEnum.IPV6_DATACENTER: productName = "IPv6 Datacenter"
+      break;
+    case ProductIdEnum.LTE_MOBILE: productName = "LTE Mobile"
+      break;
     default:
       break;
   }
@@ -188,7 +195,7 @@ const Cart = () => {
                 <div className="flex gap-2 text-right items-center justify-between">
                   <TextSmall>Product</TextSmall>
                   <TextSmall className="text-grey">
-                    Rotating Residential
+                    {productName}
                   </TextSmall>
                 </div>
 

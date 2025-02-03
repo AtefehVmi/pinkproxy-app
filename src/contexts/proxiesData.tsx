@@ -5,6 +5,18 @@ import { getProxiesData } from '@/services/Api';
 import { ProxyData } from '@/services/ApiModels';
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
+export const PORT_OPTIONS = [
+  {
+    label: "HTTP | HTTPS",
+    value: "HTTPS",
+  },
+  {
+    label: "SOCKS5",
+    value: "SOCKS5",
+  },
+];
+
+
 type ProxiesData = {
   staticResidential: {
     countries: Option<number>[];
