@@ -1,46 +1,21 @@
 import TextSmall from "@/components/TextSmall";
 import AddIcon from "public/icons/add-circle-line.svg";
+import React from "react";
 
-const balanceHistory = [
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-];
+interface TransactionHistory {
+  type: string;
+  time: string;
+  status: string;
+  amount: number;
+}
 
-const TransactionsHistory = () => {
+interface TransactionsHistoryProps {
+  balanceHistory: TransactionHistory[];
+}
+
+const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
+  balanceHistory,
+}) => {
   return (
     <div className="flex flex-col gap-[14px]">
       <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white">

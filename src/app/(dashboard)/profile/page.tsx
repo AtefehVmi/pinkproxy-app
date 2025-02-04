@@ -1,6 +1,5 @@
 import WalletBalanceCart from "@/components/WalletBalanceCart";
 import FiltersCard from "@/modules/Wallet/FiltersCard";
-import TransactionsHistory from "@/modules/Wallet/TransactionsHistory";
 
 const Profile = () => {
   return (
@@ -12,15 +11,7 @@ const Profile = () => {
 
         <div className="bg-white col-span-3"></div>
       </div>
-      <div className="grid grid-cols-7 gap-5">
-        <div className="col-span-5 flex flex-col gap-[14px]">
-          <TransactionsHistory />
-        </div>
-
-        <div className="col-span-2">
-          <FiltersCard />
-        </div>
-      </div>
+      <FiltersCard />
     </div>
   );
 };

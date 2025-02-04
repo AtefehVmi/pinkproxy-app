@@ -78,7 +78,6 @@ const FiltersCard = () => {
       );
 
     setFilteredOrders(filterData);
-    console.log("filter applied");
   };
 
   const handleClearAll = () => {
