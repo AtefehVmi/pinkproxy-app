@@ -29,8 +29,6 @@ const LoginPage: React.FC = () => {
     watch,
     handleSubmit,
     register,
-    trigger,
-    setValue,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
