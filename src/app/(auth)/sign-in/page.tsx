@@ -16,10 +16,10 @@ import { login } from "@/services/Api";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().nonempty("Password is Required!"),
   // challenge: z.string().nonempty("Captcha is required"),
-  remember: z.boolean(),
-  code: z.string(),
+  remember: z.boolean().default(false),
+  code: z.string().optional(),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -28,6 +28,7 @@ const LoginPage: React.FC = () => {
   const {
     watch,
     handleSubmit,
+    register,
     trigger,
     setValue,
     formState: { errors },
@@ -70,13 +71,9 @@ const LoginPage: React.FC = () => {
             allocateSpaceForDescription
             fullWidth
             label="Email"
-            name="email"
             placeholder="Enter your email address"
             value={values.email}
-            onChange={({ target: { value } }) => {
-              setValue("email", value);
-              trigger("email");
-            }}
+            {...register("email")}
           />
           <InputText
             allocateSpaceForDescription
@@ -86,12 +83,8 @@ const LoginPage: React.FC = () => {
             label="Password"
             placeholder="Enter your password"
             type="password"
-            name="password"
-            value={values.email}
-            onChange={({ target: { value } }) => {
-              setValue("password", value);
-              trigger("password");
-            }}
+            value={values.password}
+            {...register("password")}
           />
         </div>
 
