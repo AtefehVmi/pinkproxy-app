@@ -1,0 +1,35 @@
+import Button from "@/components/Button";
+import ProgressBar from "@/components/ProgressBar";
+import TextSmall from "@/components/TextSmall";
+import ChevronRightIcon from "public/icons/chevron-right.svg";
+
+const TrafficLeftCard = () => {
+  return (
+    <div className="bg-white p-6 flex flex-col justify-between">
+      <h3 className="text-lg leading-[18px] font-medium">Traffic left</h3>
+
+      <div className="mt-[22px] flex items-center justify-between">
+        <div className="flex items-baseline">
+          <p className="text-[28px] leading-7 font-medium">200.4 GB</p>
+          <p className="text-lg leading-[18px] font-medium text-grey">
+            / 320 GB
+          </p>
+        </div>
+        <TextSmall className="text-grey">70%</TextSmall>
+      </div>
+
+      <ProgressBar className="mt-[30px]" progress={70} />
+
+      <div className="bg-active p-3.5 mt-5 flex justify-between items-center">
+        <TextSmall>Auto renewal</TextSmall>
+        <div className="flex gap-[10px]">
+          <TextSmall className="text-grey">24 $ / Month</TextSmall>
+          <ChevronRightIcon />
+        </div>
+      </div>
+
+      <Button variant="tertiary">Buy more</Button>
+    </div>
+  );
+};
+export default TrafficLeftCard;
