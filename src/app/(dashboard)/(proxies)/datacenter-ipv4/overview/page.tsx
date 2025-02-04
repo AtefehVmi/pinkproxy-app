@@ -1,5 +1,21 @@
+import TrafficUsageCard from "@/modules/Overview/TrafficUsageCard";
+import RequestsCard from "@/modules/Shared/RequestsCard";
+
 const Overview = () => {
-  return <div>overview</div>;
+  return (
+    <div>
+      <div className="grid grid-cols-5 gap-5">
+        <div className="col-span-2">
+          <TrafficUsageCard />
+        </div>
+        <div className="col-span-3">
+          <RequestsCard />
+        </div>
+      </div>
+
+      <div className="mt-10"></div>
+    </div>
+  );
 };
 
 export default Overview;
