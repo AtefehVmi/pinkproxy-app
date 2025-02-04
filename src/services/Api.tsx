@@ -14,7 +14,7 @@ instance.interceptors.request.use(
   async function (config) {
     if (isServer()) {
       if (process.env.NODE_ENV === "development") {
-        config.headers.Authorization = `Bearer ${process.env.TOKEN}`;
+        config.headers.Authorization = `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`;
       }
       // see: https://github.com/vercel/next.js/issues/49757
       const cookies = await import("next/headers");
@@ -22,7 +22,7 @@ instance.interceptors.request.use(
       config.headers.Cookie = headers.get("Cookie");
     } else {
       if (process.env.NODE_ENV === "development") {
-        const token = clientStorage.getToken();
+        const token = process.env.NEXT_PUBLIC_TOKEN;
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
@@ -35,7 +35,6 @@ instance.interceptors.request.use(
     return Promise.reject(error);
   }
 );
-
 
 instance.interceptors.response.use(
   function (response) {
@@ -57,7 +56,6 @@ instance.interceptors.response.use(
 
 // Auth -----------------------------------------------------------------------------------------
 
-
 export async function login(payload: {
   email: string;
   password: string;
@@ -68,7 +66,10 @@ export async function login(payload: {
   return data;
 }
 
-export async function forgotPassword(payload: { email: string; challenge: string | null }): Promise<any> {
+export async function forgotPassword(payload: {
+  email: string;
+  challenge: string | null;
+}): Promise<any> {
   const { data } = await instance.post(`/auth/recovery/send`, payload);
   return data;
 }
@@ -85,7 +86,7 @@ export async function resetPassword(payload: {
 export async function logout(): Promise<any> {
   const { data } = await instance.post("/auth/logout");
   return data;
-};
+}
 
 export async function registerUser(payload: {
   firstName: string;
@@ -97,14 +98,14 @@ export async function registerUser(payload: {
 }): Promise<any> {
   const { data } = await instance.post(`/auth/register`, payload);
   return data;
-};
+}
 
 //-----------------------------------------------------------------------------------------
 
 export async function getPremiumResidentialCountries(): Promise<Country[]> {
   const { data } = await instance.get(`/products/premium-resi/countries`);
   return data;
-};
+}
 
 export async function generatedPremiumResidential(payload: {
   port: string;
@@ -113,23 +114,27 @@ export async function generatedPremiumResidential(payload: {
   location: string;
   count: number;
 }): Promise<any> {
-  const { data } = await instance.post(`/products/premium-resi/generate`, payload);
+  const { data } = await instance.post(
+    `/products/premium-resi/generate`,
+    payload
+  );
   return data;
-};
+}
 
-export async function getRotatingResidentialPackages(): Promise<{
-  amount: number;
-  price: number;
-}[]> {
+export async function getRotatingResidentialPackages(): Promise<
+  {
+    amount: number;
+    price: number;
+  }[]
+> {
   const { data } = await instance.get(`/products/residential/packages`);
   return data;
-};
+}
 
 export async function getProxiesData(): Promise<ProxyData[]> {
   const { data } = await instance.get(`/products/servers/available`);
   return data;
-};
-
+}
 
 export async function purchase(payload: {
   plan?: {
@@ -146,7 +151,7 @@ export async function purchase(payload: {
 }): Promise<any> {
   const { data } = await instance.post(`/payments/purchase`, payload);
   return data;
-};
+}
 
 export async function estimatePrice(payload: {
   plan?: {
@@ -170,9 +175,9 @@ export async function estimatePrice(payload: {
     discount: {
       type: string;
       value: number;
-    }
-  }
+    };
+  };
 }> {
   const { data } = await instance.post(`/products/price`, payload);
   return data;
-};
+}
