@@ -1,5 +1,6 @@
 import WalletBalanceCart from "@/components/WalletBalanceCart";
 import FiltersCard from "@/modules/Wallet/FiltersCard";
+import SpentCard from "@/modules/Wallet/SpentCard";
 
 const Profile = () => {
   return (
@@ -9,7 +10,9 @@ const Profile = () => {
           <WalletBalanceCart />
         </div>
 
-        <div className="bg-white col-span-3"></div>
+        <div className="col-span-3">
+          <SpentCard />
+        </div>
       </div>
       <FiltersCard />
     </div>
