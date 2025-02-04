@@ -1,5 +1,6 @@
 import FiltersCard from "@/modules/Overview/FiltersCard";
 import TrafficLeftCard from "@/modules/Overview/TrafficLeftCard";
+import TrafficUsage from "@/modules/Overview/TrafficUsage";
 
 const Overview = () => {
   return (
@@ -8,7 +9,9 @@ const Overview = () => {
         <div className="col-span-2">
           <TrafficLeftCard />
         </div>
-        <div className="col-span-3"></div>
+        <div className="col-span-3">
+          <TrafficUsage />
+        </div>
       </div>
 
       <div className="mt-10">

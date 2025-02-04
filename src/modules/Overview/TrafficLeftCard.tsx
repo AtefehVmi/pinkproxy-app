@@ -5,7 +5,7 @@ import ChevronRightIcon from "public/icons/chevron-right.svg";
 
 const TrafficLeftCard = () => {
   return (
-    <div className="bg-white p-6 flex flex-col justify-between">
+    <div className="bg-white p-6 flex flex-col">
       <h3 className="text-lg leading-[18px] font-medium">Traffic left</h3>
 
       <div className="mt-[22px] flex items-center justify-between">
@@ -28,7 +28,9 @@ const TrafficLeftCard = () => {
         </div>
       </div>
 
-      <Button variant="tertiary">Buy more</Button>
+      <Button variant="tertiary" className="mt-[52px]">
+        Buy more
+      </Button>
     </div>
   );
 };
