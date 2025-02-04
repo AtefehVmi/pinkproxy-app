@@ -1,9 +1,13 @@
 import Link from "next/link";
 import Text from "@/components/Text";
 import Custom from "public/icons/custom.svg";
-import { ROUTES } from "@/constants/routes";
+import { UrlObject } from "url";
 
-const CustomPlan = () => {
+type PropsType = {
+  url: string | UrlObject;
+}
+
+const CustomPlan = (props: PropsType) => {
   return (
     <div className="bg-white flex flex-col p-6 gap-10">
       <div className="flex items-center gap-5">
@@ -18,7 +22,7 @@ const CustomPlan = () => {
       </div>
 
       <Link
-        href={ROUTES.ROTATING_RESIDENTIAL_CONFIGURATOR}
+        href={props.url}
         className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
         Open configurator
       </Link>

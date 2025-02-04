@@ -1,6 +1,6 @@
 import axios from "axios";
 import { isServer } from "@/utils/isServer";
-import { Country, ProxyData } from "./ApiModels";
+import { Country, LTEProxyOption, ProxyData } from "./ApiModels";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
 
@@ -180,3 +180,14 @@ export async function estimatePrice(payload: {
   const { data } = await instance.post(`/products/price`, payload);
   return data;
 }
+
+
+export async function getLTEProxyCountries(): Promise<string[]> {
+  const { data } = await instance.get(`/products/lte/available`);
+  return data;
+};
+
+export async function getLTEProxyOptionsByCountry(country: string): Promise<LTEProxyOption[]> {
+  const { data } = await instance.get(`/products/lte/available?country=${country}`);
+  return data;
+};

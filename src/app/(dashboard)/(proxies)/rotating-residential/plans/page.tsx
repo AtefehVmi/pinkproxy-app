@@ -6,7 +6,6 @@ import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
 import { getRotatingResidentialPackages } from "@/services/Api";
 import { ROUTES } from "@/constants/routes";
-import { ProductIdEnum } from "@/constants/enums";
 import cn from "@/utils/cn";
 
 export default async function RotatingResidential() {
@@ -116,7 +115,6 @@ export default async function RotatingResidential() {
                 href={{
                   pathname: ROUTES.CART,
                   query: {
-                    productId: ProductIdEnum.ROTATING_RESIDENTIAL,
                     productAmount: item.amount
                   }
                 }}
@@ -131,7 +129,7 @@ export default async function RotatingResidential() {
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
-        <CustomPlan />
+        <CustomPlan url={ROUTES.ROTATING_RESIDENTIAL_CONFIGURATOR} />
       </div>
     </div>
   );

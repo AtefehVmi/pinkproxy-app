@@ -156,10 +156,7 @@ export default async function DatacenterIPV6() {
                 href={{
                   pathname: ROUTES.IPV6_DATACENTER_CONFIGURATOR,
                   query: {
-                    productId: ProductIdEnum.IPV6_DATACENTER,
-                    planId: item.id,
-                    quantity: 10,
-                    protocol: "HTTPS"
+                    planId: item.id
                   }
                 }}
                 variant="tertiary"
@@ -173,7 +170,12 @@ export default async function DatacenterIPV6() {
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
-        <CustomPlan />
+        <CustomPlan url={{
+          pathname: ROUTES.IPV6_DATACENTER_CONFIGURATOR,
+          query: {
+            planId: items[0].id
+          }
+        }} />
       </div>
     </div>
   );

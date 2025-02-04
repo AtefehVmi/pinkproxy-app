@@ -22,3 +22,10 @@ body {
     z-index: 100;
   }
 }
+
+
+@layer utilities {
+  .beautifulScrollbar {
+    scrollbar-width: thin;
+  }
+}

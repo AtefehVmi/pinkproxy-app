@@ -8,9 +8,13 @@ export const ROUTES = {
   GENERATOR: "/rotating-residential/generator",
   ROTATING_RESIDENTIAL_PLANS: "/rotating-residential/plans",
   STATIC_RESIDENTIAL_PLANS: "/static-residential/plans",
+  LTE_MOBILE_PLANS: "/lte/plans",
+  LTE_MOBILE_OVERVIEW: "/lte/overview",
   ROTATING_RESIDENTIAL_CONFIGURATOR: "/rotating-residential/configurator",
   STATIC_RESIDENTIAL_CONFIGURATOR: "/static-residential/configurator",
   DATACENTER_CONFIGURATOR: "/datacenter-ipv4/configurator",
   IPV6_DATACENTER_CONFIGURATOR: "/datacenter-ipv6/configurator",
+  IPV6_DATACENTER_PLANS: "/datacenter-ipv6/plans",
+  DATACENTER_PLANS: "/datacenter-ipv4/plans",
   CART: "/cart",
 };

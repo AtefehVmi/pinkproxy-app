@@ -1,157 +1,251 @@
+"use client";
+
+import Link from "next/link";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, SubmitHandler } from "react-hook-form";
+import { useSearchParams, useRouter } from "next/navigation";
+import { PORT_OPTIONS } from "@/contexts/proxiesData";
+import useFetch from "@/hooks/useFetch";
+import Autocomplete from "@/components/Autocomplete";
+import TabMenu from "@/components/TabMenu";
+import Text from "@/components/Text";
+import Rotating from "public/icons/rotating-bg.svg";
+import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
-import CustomPlan from "@/modules/Plans/CustomPlan";
-import Description from "@/modules/Plans/Description";
-import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
-import Features from "@/modules/Plans/Features";
-import RotatingIcon from "public/icons/rotating-big.svg";
-import { getProxiesData } from "@/services/Api";
+import ChevronIcon from "public/icons/chevron-right.svg";
 import { ProductIdEnum } from "@/constants/enums";
-import cn from "@/utils/cn";
+import { ROUTES } from "@/constants/routes";
+import { getLTEProxyCountries, getLTEProxyOptionsByCountry } from "@/services/Api";
 
-export default async function Lte() {
-  const servers = await getProxiesData();
+const features = [
+  "Precise Geo-Targeting",
+  "Multi-Protocol Compatibility",
+  "Dynamic Proxy Rotation",
+  "Unlimited Scalability",
+  "24/7 Expert Support",
+  "Lightning-Fast Performance",
+  "24/7 support",
+];
 
-  let items = [
-    {
-      name: "Plan 0 Month",
-      desc: "Reliable for low-volume, limited data tasks.",
-      price: "0",
-      tag: "Most Popular",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Reliable access for low-mid volume, limited data tasks",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Reliable access for low-mid volume, limited data tasks",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Reliable access for low-mid volume, limited data tasks",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-  ];
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
+const schema = z.object({
+  location: z.string({ required_error: "required!" }),
+  city: z.string({ required_error: "required!" }),
+  protocol: z.string({ required_error: "required!" }),
+  planId: z.string({ required_error: "required!" }),
+});
 
-  if (servers?.length) {
-    const data = servers?.find(item => item.id === ProductIdEnum.LTE_MOBILE);
-    if (data?.plans) {
-      items = items.map((item, i) => ({
-        ...item,
-        name: `Plan ${data.plans?.[i]?.name ?? 0}`,
-        price: data.plans?.[i]?.price.final ?? 0,
-      }))
+type SchemaType = z.infer<typeof schema>;
+
+const Configurator = () => {
+
+  const router = useRouter();
+  const searchparams = useSearchParams();
+
+  //--------------------------------------------------------------------------------------------
+
+  const {
+    setValue,
+    handleSubmit,
+    watch,
+    trigger,
+    formState: { errors }
+  } = useForm<SchemaType>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      protocol: PORT_OPTIONS[0].value
+    }
+  });
+
+  const values = watch();
+
+  //--------------------------------------------------------------------------------------------
+
+  const {
+    data: locations,
+    loading: locationsLoading,
+  } = useFetch(getLTEProxyCountries, true);
+
+  let countryOptions: Option<string>[] = [];
+
+  if (locations?.length) {
+    countryOptions = locations.map(country => ({
+      label: regionNames.of(country) || "Unknown Country",
+      value: country
+    }))
+  }
+
+  const {
+    data: availableLTE,
+    loading: availableLTELoading,
+    fetch: fetchAvailableLTE,
+  } = useFetch(getLTEProxyOptionsByCountry, false);
+
+  let citiesOptions: Option<string>[] = [];
+  let planOptions: Option<string>[] = [];
+
+  if (availableLTE?.length) {
+    citiesOptions = Array.from(new Set(availableLTE.map(item => item.city))).map(city => ({
+      label: city,
+      value: city
+    }))
+
+    if (values.city) {
+      planOptions = availableLTE.filter(option => option.city.toLowerCase() === values.city.toLowerCase() && option.type.toLowerCase().includes(values.protocol.toLowerCase())).map(option => ({
+        label: `IP: ${option?.ip} (${option?.type}) ISP: ${option.isp}`,
+        value: `${option.id}`,
+      }));
     }
   }
 
+  //-------------------------------------------------------------------------------------------------
+
+  const onSubmit: SubmitHandler<SchemaType> = (data) => {
+    const query = new URLSearchParams(searchparams.toString());
+
+    query.set("planId", `${data.planId}`);
+    query.set("productId", `${ProductIdEnum.LTE_MOBILE}`);
+
+    router.push(`${ROUTES.CART}?${query.toString()}`);
+  };
+
   return (
-    <div className="flex flex-col gap-20">
-      <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
-        <Description
-          Icon={RotatingIcon}
-          title={"Rotating Residential pricing"}
-          desc={
-            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
-          }
-        />
-        <Features
-          features={[
-            "Precise Geo-Targeting",
-            "Multi-Protocol Compatibility",
-            "Dynamic Proxy Rotation",
-            "Unlimited Scalability",
-            "24/7 Expert Support",
-            "Lightning-Fast Performance",
-            "24/7 support",
-          ]}
-        />
-      </div>
-
-
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {items?.map((item, i) => (
-          <li
-            className="flex bg-white flex-col gap-[30px] p-6 justify-between"
-            key={`rotating-residential-plan-${i}`}
-          >
-            <div className="flex flex-col gap-5 items-start">
-              <div
-                className={cn(
-                  `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
-                  i === 0 ? "bg-black" : "bg-primary"
-                )}
-              >
-                {item.tag}
-              </div>
-
-              <div className="flex flex-col gap-[10px]">
-                <p className="text-xl leading-5 font-semibold">
-                  {item.name}
-                </p>
-                <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
-                  {item.desc}
-                </p>
-              </div>
+    <div className="flex items-start justify-center">
+      <Link
+        href={ROUTES.LTE_MOBILE_OVERVIEW}
+        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
+      >
+        <ChevronIcon />
+      </Link>
+      <form onSubmit={handleSubmit(onSubmit)} className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10 ">
+        <div className="bg-white p-8">
+          <div className="mb-7 flex gap-[14px] items-center">
+            <Rotating />
+            <div className="flex flex-col gap-2">
+              <h3 className="font-medium text-lg leading-[18px]">
+                LTE Mobile
+              </h3>
+              <p className="text-sm leading-[14px] text-grey">
+                Engineered for seamless performance across diverse use cases
+              </p>
             </div>
+          </div>
 
-            <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+            <Autocomplete
+              loading={locationsLoading}
+              allocateSpaceForDescription
+              error={!!errors.location}
+              description={errors.location?.message}
+              fullWidth
+              label="Country"
+              placeholder="Select proxy country"
+              value={values.location}
+              options={countryOptions}
+              onChange={({ value }) => {
+                setValue("location", value);
+                trigger("location");
+                fetchAvailableLTE(value);
+              }} />
+
+            <Autocomplete
+              error={!!errors.city?.message}
+              description={errors.city?.message}
+              allocateSpaceForDescription
+              fullWidth
+              options={citiesOptions}
+              loading={availableLTELoading}
+              value={values.city}
+              label="City"
+              placeholder="Select proxy city"
+              onChange={({ value }) => {
+                if (value) {
+                  setValue("city", value);
+                  trigger("city");
+                }
+              }} />
+
+          </div>
+
+
+          <Autocomplete
+            error={!!errors.planId?.message}
+            description={errors.planId?.message}
+            allocateSpaceForDescription
+            fullWidth
+            options={planOptions}
+            value={values.planId}
+            label="Plan"
+            placeholder="Select proxy plan"
+            onChange={({ value }) => {
+              if (value) {
+                setValue("planId", value);
+                trigger("planId");
+              }
+            }} />
+
+          <TabMenu
+            label="Select port"
+            fullWidth
+            colorVariant="tertiary"
+            variant="fill"
+            value={values.protocol}
+            onChange={({ value }) => {
+              setValue("protocol", value);
+              trigger("protocol");
+            }}
+            options={PORT_OPTIONS} />
+
+
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="bg-white p-[30px] flex flex-col gap-[36px]">
+            <div className="flex flex-col gap-5">
+              <h4 className="text-lg leading-[18px] font-medium">
+                Custom plan details
+              </h4>
               <div className="flex items-end">
-                <p className="text-black text-end text-[28px] leading-[28px] font-medium">
-                  ${item.price}
-                </p>
-                <p className="font-semibold pl-1 text-end text-grey text-lg leading-[18px]">
-                  /{item.unit}
+                <p className="text-[28px] leading-7 font-medium">$2.79</p>
+                <p className="text-lg leading-[18px] font-medium text-grey">
+                  /GB
                 </p>
               </div>
-
-              <Button variant="tertiary">Buy now</Button>
+              <p className="text-lg leading-[18px] font-medium text-grey">
+                $200.20 per 50 GB
+              </p>
             </div>
-          </li>
-        ))}
-      </ul>
+            <div className="flex flex-col gap-5">
+              <Text>
+                Reliable access for low-mid volume, limited data tasks
+              </Text>
 
-      <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
-        <EnterprisePlan />
-        <CustomPlan />
-      </div>
+              <div className="bg-tertiary p-[10px] text-sm leading-[14px] font-medium text-grey">
+                Save: 20% ($10)
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 gap-[14px] flex flex-col">
+            {features.map((item, index) => (
+              <div className="flex items-center gap-2" key={index}>
+                <CheckboxIcon />
+                <p className="text-sm leading-[14px] font-medium">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Button
+          type="submit"
+          variant="primary"
+          className="w-full">
+          Continue
+        </Button>
+      </form>
     </div>
   );
 };
+export default Configurator;

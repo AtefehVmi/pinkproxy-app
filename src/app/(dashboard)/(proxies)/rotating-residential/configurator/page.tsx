@@ -6,8 +6,10 @@ import Text from "@/components/Text";
 import Rotating from "public/icons/rotating-bg.svg";
 import { Range } from "react-range";
 import Checkbox from "public/icons/checkbox-circle-fill.svg";
+import InputNumber from "@/components/InputNumber";
 import Button from "@/components/Button";
 import Chevron from "public/icons/chevron-right.svg";
+import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
 
 const features = [
@@ -25,7 +27,9 @@ const Configurator = () => {
 
   function onChangeGig(values: number[]) {
     setGigRange(values);
-  }
+  };
+
+  const max = (gigRange[0] < 1000) ? 1000 : gigRange[0];
 
   return (
     <div className="flex items-start justify-center">
@@ -51,19 +55,21 @@ const Configurator = () => {
 
           <div className="mt-10 flex flex-grow flex-col gap-2">
             <p className="text-sm leading-[14px] font-medium text-grey">
-              When to add
+              Traffic
             </p>
 
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Enter value"
-                className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4 pr-12" // Added padding for the GB text
-              />
-              <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">
-                GB
-              </span>
-            </div>
+            <InputNumber
+              fullWidth
+              value={gigRange[0]}
+              placeholder="Enter value"
+              onChange={({ value }) => {
+                if (value) {
+                  setGigRange([value]);
+                }
+                else setGigRange([1]);
+              }}
+              endAdornment={<span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">GB</span>}
+            />
 
             <div className="flex flex-col flex-grow items-center gap-2 mt-[30px]">
               <div className="w-full h-auto">
@@ -71,9 +77,9 @@ const Configurator = () => {
                   onChange={onChangeGig}
                   values={gigRange}
                   min={1}
-                  max={100}
+                  max={max}
                   renderTrack={({ props, children }) => {
-                    const percentage = ((gigRange[0] - 1) / (100 - 1)) * 100; // Calculate the percentage of the filled track
+                    const percentage = ((gigRange[0] - 1) / (max - 1)) * 100; // Calculate the percentage of the filled track
                     return (
                       <div
                         {...props}
@@ -108,7 +114,7 @@ const Configurator = () => {
                 </p>
 
                 <p className="text-sm leading-[14px] font-medium text-primary">
-                  100 GB
+                  {`${max} GB`}
                 </p>
               </div>
             </div>
@@ -151,12 +157,18 @@ const Configurator = () => {
             ))}
           </div>
         </div>
-
-        <Link href={"/configurator/cart"} className="w-full">
-          <Button variant="primary" className="min-w-full">
-            Continue
-          </Button>
-        </Link>
+        <Button
+          href={{
+            pathname: ROUTES.CART,
+            query: {
+              productId: ProductIdEnum.ROTATING_RESIDENTIAL,
+              productAmount: gigRange[0]
+            }
+          }}
+          variant="primary"
+          className="min-w-full">
+          Continue
+        </Button>
       </div>
     </div>
   );
