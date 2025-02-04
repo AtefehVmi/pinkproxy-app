@@ -1,6 +1,6 @@
 import FiltersCard from "@/modules/Overview/FiltersCard";
 import TrafficLeftCard from "@/modules/Overview/TrafficLeftCard";
-import TrafficUsage from "@/modules/Overview/TrafficUsage";
+import TrafficUsage from "@/modules/Shared/TrafficUsage";
 
 const Overview = () => {
   return (

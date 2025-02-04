@@ -17,7 +17,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({ data }) => {
     <ResponsiveContainer height={"60%"} width={"98%"} className={""}>
       <AreaChart
         data={data}
-        margin={{ top: 30, right: 24, left: 0, bottom: 0 }}
+        margin={{ top: 30, right: 24, left: -15, bottom: 0 }}
       >
         <defs>
           <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">

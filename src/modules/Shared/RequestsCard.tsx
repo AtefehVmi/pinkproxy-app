@@ -1,54 +1,94 @@
 "use client";
 
-import AreaCharts from "@/components/AreaCharts";
+import BarCharts from "@/components/BarCharts";
 import cn from "@/utils/cn";
 import { useState } from "react";
 
 const data = [
   {
-    name: "01.12",
+    name: "1 Dec",
     uv: 50,
   },
   {
-    name: "5.12",
-    uv: 50,
-  },
-  {
-    name: "10.12",
-    uv: 100,
-  },
-  {
-    name: "15.12",
-    uv: 150,
-  },
-  {
-    name: "20.12",
-    uv: 150,
-  },
-  {
-    name: "25.12",
+    name: "",
     uv: 170,
   },
   {
-    name: "31.12",
+    name: "",
+    uv: 100,
+  },
+  {
+    name: "",
+    uv: 150,
+  },
+  {
+    name: "",
+    uv: 150,
+  },
+  {
+    name: "",
+    uv: 170,
+  },
+  {
+    name: "",
+    uv: 0,
+  },
+  {
+    name: "",
+    uv: 0,
+  },
+  {
+    name: "",
+    uv: 170,
+  },
+  {
+    name: "",
+    uv: 100,
+  },
+  {
+    name: "",
+    uv: 150,
+  },
+  {
+    name: "",
+    uv: 150,
+  },
+  {
+    name: "",
+    uv: 170,
+  },
+  {
+    name: "",
+    uv: 0,
+  },
+  {
+    name: "",
+    uv: 0,
+  },
+  {
+    name: "",
+    uv: 0,
+  },
+  {
+    name: "",
+    uv: 0,
+  },
+  {
+    name: "31 Dec",
     uv: 200,
   },
 ];
 
 const filterData = ["1D", "7D", "1M", "1Y", "All"];
 
-const TrafficUsage = () => {
-  const [activeFilter, setActiveFilter] = useState("All");
+const RequestsCard = () => {
+  const [activeFilter, setActiveFilter] = useState("1M");
   return (
-    <div className="w-full h-full bg-white">
+    <div className="w-full h-[19.375rem] bg-white">
       <div className="flex justify-between px-6">
         <div>
-          <h2 className="text-lg leading-[18px] font-medium pt-6">
-            Traffic usage
-          </h2>
-          <h3 className="text-[28px] leading-7 font-medium mt-[22px]">
-            200.4 GB
-          </h3>
+          <h2 className="text-lg leading-[18px] font-medium pt-6">Requests</h2>
+          <h3 className="text-[28px] leading-7 font-medium mt-[22px]">2,854</h3>
         </div>
 
         <div className="flex gap-2 pt-6 h-fit">
@@ -69,8 +109,8 @@ const TrafficUsage = () => {
         </div>
       </div>
 
-      <AreaCharts data={data} />
+      <BarCharts data={data} />
     </div>
   );
 };
-export default TrafficUsage;
+export default RequestsCard;
