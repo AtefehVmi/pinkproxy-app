@@ -8,9 +8,19 @@ import useDisclosure from "@/hooks/useDisclosure";
 import Button from "./Button";
 import Wallet from "public/icons/wallet.svg";
 import AddIcon from "public/icons/add-circle-line.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getProfile } from "@/services/user";
+import Loader from "./Loader";
 
 const WalletBalanceCart = () => {
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
+
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.PROFILE,
+    queryFn: () => getProfile(),
+  });
+
   return (
     <div className="bg-white py-[30px]">
       <h3 className="text-lg leading-[18px] font-medium pl-[30px]">
@@ -19,7 +29,9 @@ const WalletBalanceCart = () => {
       <div className="flex items-center justify-between mt-[14px] px-[30px]">
         <div className="flex items-center gap-[10px]">
           <Wallet className="text-primary" />
-          <p className="leading-7 text-[28px] font-medium">162.3 $</p>
+          <p className="leading-7 text-[28px] font-medium">
+            {isLoading ? <Loader /> : `$${data?.balance}`}
+          </p>
         </div>
 
         <Button
@@ -31,9 +43,7 @@ const WalletBalanceCart = () => {
           Deposit
         </Button>
 
-        {isOpen && (
-          <DepositModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
-        )}
+        <DepositModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
       </div>
 
       <div className="h-[1px] w-full bg-borderColor mt-10"></div>
