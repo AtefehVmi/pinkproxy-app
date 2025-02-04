@@ -21,37 +21,37 @@ const SIDEBAR_ITEMS = [
   {
     name: "Proxies",
     icon: ProxiesIcon,
-    href: "/rotating-residential/plans",
+    href: "/rotating-residential/overview",
     children: [
       {
         name: "Rotating Residential",
         icon: RotatingIcon,
-        href: "/rotating-residential/plans",
+        href: "/rotating-residential/overview",
       },
       {
         name: "Budget Residential",
         icon: BudgetIcon,
-        href: "/budget-residential/plans",
+        href: "/budget-residential/overview",
       },
       {
         name: "Static Residential",
         icon: StaticIcon,
-        href: "/static-residential/plans",
+        href: "/static-residential/overview",
       },
       {
         name: "Datacenter IPV4",
         icon: DatacenterIcon,
-        href: "/datacenter-ipv4/plans",
+        href: "/datacenter-ipv4/overview",
       },
       {
         name: "Datacenter IPV6",
         icon: DatacenterIcon,
-        href: "/datacenter-ipv6/plans",
+        href: "/datacenter-ipv6/overview",
       },
       {
         name: "24h LTE",
         icon: MobileIcon,
-        href: "/lte/plans",
+        href: "/lte/overview",
       },
     ],
   },
