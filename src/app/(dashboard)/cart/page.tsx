@@ -16,8 +16,9 @@ import CryptoIcon from "public/icons/crypto.svg";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Chevron from "public/icons/chevron-right.svg";
 import { useDebounce } from "use-debounce";
-import { estimatePrice as estimatePriceAPI } from "@/services/Api";
+import { estimatePrice as estimatePriceAPI, purchase as purchaseAPI } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
+import { toast } from "react-toastify";
 
 const features = [
   "Precise Geo-Targeting",
@@ -90,7 +91,26 @@ const Cart = () => {
     });
   }, [debouncedPromoCode]);
 
+
   //-------------------------------------------------------------------------------
+
+  const {
+    loading: purchaseLoading,
+    fetch: purchase,
+  } = useFetch(purchaseAPI, false);
+
+  const handlePurchase = () => {
+    purchase({
+      plan,
+      product,
+      promocode: debouncedPromoCode
+    }).then((res) => {
+      toast.success(res.message)
+    })
+  }
+
+  //-------------------------------------------------------------------------------
+
 
   const discount = (estimatePrice?.final ?? 0) - (estimatePrice?.original ?? 0);
 
@@ -237,7 +257,7 @@ const Cart = () => {
               )}
             </div>
 
-            <Button className="py-4" variant="primary">Purchase</Button>
+            <Button loading={purchaseLoading} onClick={handlePurchase} className="py-4" variant="primary">Purchase</Button>
           </div>
         </div>
       </div>

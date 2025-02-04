@@ -148,8 +148,7 @@ export async function purchase(payload: {
   };
   promocode?: string;
 }): Promise<any> {
-  const { data } = await instance.post(`/payments/purchase`, payload);
-  return data;
+  return await instance.post(`/payments/purchase`, payload);
 }
 
 export async function estimatePrice(payload: {
