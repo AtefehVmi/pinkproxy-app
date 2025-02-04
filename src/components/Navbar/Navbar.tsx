@@ -4,7 +4,8 @@ import Logo from "public/logo.svg";
 import Hamburger from "public/icons/menu-line.svg";
 import UserIcon from "public/icons/user-line.svg";
 import Notification from "public/icons/notification-3-line.svg";
-import Wallet from "public/icons/wallet-3-fill.svg";
+import Link from "next/link";
+import UserBalance from "@/modules/Dashboard/UserBalance";
 
 const Navbar = () => {
   return (
@@ -16,14 +17,12 @@ const Navbar = () => {
         <Logo />
       </div>
       <div className="flex gap-5 items-center">
-        <div className="flex items-center">
-          <Wallet className="text-white" />
-          <p className="leading-4 text-base text-white font-medium ml-[10px]">
-            100.00$
-          </p>
-        </div>
+        <UserBalance />
+
         <Notification />
-        <UserIcon />
+        <Link href={"/settings"}>
+          <UserIcon />
+        </Link>
       </div>
     </header>
   );

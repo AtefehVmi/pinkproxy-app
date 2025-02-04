@@ -22,7 +22,16 @@ const DepositModal: React.FC<DepositModalProps> = ({
   setOpen,
   onClose,
 }) => {
-  const [isActive, setIsActive] = useState<number | null>(0);
+  const [amount, setAmount] = useState<number>(5);
+  const [method, setMethod] = useState<string>("crypto");
+
+  const handleChangeAmount = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(+e.target.value);
+  };
+
+  const handleChangeMethod = (e: React.MouseEvent<HTMLButtonElement>) => {
+    setMethod(e.currentTarget.name);
+  };
 
   return (
     <Modal open={open} onOpenChange={setOpen}>
@@ -44,6 +53,8 @@ const DepositModal: React.FC<DepositModalProps> = ({
             <input
               type="text"
               placeholder="Enter amount"
+              value={amount}
+              onChange={handleChangeAmount}
               className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4"
             />
           </div>
@@ -52,12 +63,12 @@ const DepositModal: React.FC<DepositModalProps> = ({
             {prices.map((item, index) => (
               <p
                 onClick={() => {
-                  setIsActive(index);
+                  setAmount(item);
                 }}
                 key={index}
                 className={cn(
                   "text-base leading-4 font-semibold px-[18px] py-3 rounded-md text-center cursor-pointer",
-                  isActive === index
+                  item === amount
                     ? "bg-deepRed text-white"
                     : "bg-white border-[1px] border-borderColor text-deepRed"
                 )}
@@ -73,10 +84,20 @@ const DepositModal: React.FC<DepositModalProps> = ({
             </p>
 
             <div className="grid grid-cols-2 gap-[10px]">
-              <Button className="!py-3 !px-[18px]" variant="secondary">
+              <Button
+                className="!py-3 !px-[18px]"
+                variant={method === "crypto" ? "secondary" : "ghost"}
+                onClick={handleChangeMethod}
+                name="crypto"
+              >
                 Cryptocurrency
               </Button>
-              <Button className="!py-3 !px-[18px]" variant="ghost">
+              <Button
+                className="!py-3 !px-[18px]"
+                variant={method === "stripe" ? "secondary" : "ghost"}
+                onClick={handleChangeMethod}
+                name="stripe"
+              >
                 Stripe
               </Button>
             </div>
