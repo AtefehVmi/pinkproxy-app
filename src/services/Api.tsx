@@ -1,5 +1,4 @@
 import axios from "axios";
-import { clientStorage } from "@/utils/clientStorage";
 import { isServer } from "@/utils/isServer";
 import { Country, ProxyData } from "./ApiModels";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
