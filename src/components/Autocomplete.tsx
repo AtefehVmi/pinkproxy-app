@@ -29,6 +29,7 @@ type CustomProps<A, B> = {
   options: Option<A, B>[];
   value: A;
   onChange: ({ value, option }: { value: A; option?: Option<A, B> }) => void;
+  borderLess?: boolean;
 };
 
 export type AutocompleteProps<A, B> = CustomProps<A, B> &
@@ -56,6 +57,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     onChange,
     onFocus,
     onBlur,
+    borderLess = false,
     ...rest
   } = props;
 
@@ -65,25 +67,34 @@ const Autocomplete = <A extends string | number | null, B extends any>(
   const handleFocusChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(true);
     onFocus?.(event);
-  }
+  };
 
   const handleBlurChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(false);
     onBlur?.(event);
-  }
+  };
 
   const filteredOptions =
     query === ""
       ? options
       : options.filter((option) => {
-        return option.label.toLowerCase().includes(query.toLowerCase());
-      });
-
+          return option.label.toLowerCase().includes(query.toLowerCase());
+        });
 
   const classes = {
     root: cn("w-[32ch] flex flex-col gap-2", fullWidth && "w-full", className),
-    label: cn("font-medium text-sm text-grey", focus && "", error && "", success && ""),
-    description: cn("text-sm font-normal text-others-o6", error && "", success && "", description ? "visible" : "invisible"),
+    label: cn(
+      "font-medium text-sm text-grey",
+      focus && "",
+      error && "",
+      success && ""
+    ),
+    description: cn(
+      "text-sm font-normal text-others-o6",
+      error && "",
+      success && "",
+      description ? "visible" : "invisible"
+    ),
   };
 
   const selectedOption = filteredOptions.find(
@@ -109,7 +120,12 @@ const Autocomplete = <A extends string | number | null, B extends any>(
         onClose={() => setQuery("")}
         virtual={{ options: filteredOptions }}
       >
-        <div className={cn("relative flex justify-center items-center", focus && "")}>
+        <div
+          className={cn(
+            "relative flex justify-center items-center",
+            focus && ""
+          )}
+        >
           {startAdornment && (
             <span className="absolute left-3">{startAdornment}</span>
           )}
@@ -118,7 +134,9 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             autoComplete="off"
             aria-label="Assignee"
             className={cn(
-              "w-full rounded-t-[4px] border border-solid border-borderColor font-medium text-sm focus:outline-none px-2 py-2.5",
+              "w-full rounded-t-[4px] font-medium text-sm focus:outline-none px-2 py-2.5",
+              !borderLess && "border border-solid border-borderColor",
+              borderLess && "border-none focus:ring-0",
               focus && "",
               startAdornment && "pl-10",
               !searchable && "cursor-default caret-transparent"
@@ -147,16 +165,18 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           )}
         >
           {({ option }) => (
-            <ComboboxOption value={option} className="flex gap-2 justify-start items-center px-2 py-4 w-full cursor-pointer hover:bg-borderColor">
-              {option.icon && option.icon}{option.label}
+            <ComboboxOption
+              value={option}
+              className="flex gap-2 justify-start items-center px-2 py-4 w-full cursor-pointer hover:bg-borderColor"
+            >
+              {option.icon && option.icon}
+              {option.label}
             </ComboboxOption>
           )}
         </ComboboxOptions>
       </Combobox>
       {(allocateSpaceForDescription || description) && (
-        <Description
-          className={classes.description}
-        >
+        <Description className={classes.description}>
           {description ? description : "allocateSpaceForDescription"}
         </Description>
       )}
