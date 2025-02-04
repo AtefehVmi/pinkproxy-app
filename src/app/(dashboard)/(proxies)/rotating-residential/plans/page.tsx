@@ -7,6 +7,7 @@ import RotatingIcon from "public/icons/rotating-big.svg";
 import { getRotatingResidentialPackages } from "@/services/Api";
 import { ROUTES } from "@/constants/routes";
 import cn from "@/utils/cn";
+import { ProductIdEnum } from "@/constants/enums";
 
 export default async function RotatingResidential() {
   const packages = await getRotatingResidentialPackages();
@@ -115,7 +116,8 @@ export default async function RotatingResidential() {
                 href={{
                   pathname: ROUTES.CART,
                   query: {
-                    productAmount: item.amount
+                    productAmount: item.amount,
+                    productId: ProductIdEnum.ROTATING_RESIDENTIAL
                   }
                 }}
                 variant="tertiary"
