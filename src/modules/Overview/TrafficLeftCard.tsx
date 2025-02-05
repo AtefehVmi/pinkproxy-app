@@ -29,7 +29,7 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
               <p className="text-[28px] leading-7 font-medium">
                 {trafficData?.availableTraffic ?? 0} GB
               </p>
-              <p className="text-lg leading-[18px] font-medium text-grey">
+              <p className="text-lg leading-none font-medium text-grey">
                 / {trafficData?.usedTraffic ?? 0} GB
               </p>
             </>
