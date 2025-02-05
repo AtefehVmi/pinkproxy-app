@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { useSearchParams, useRouter } from "next/navigation";
 import { PORT_OPTIONS, useProxiesData } from "@/contexts/proxiesData";
 import Autocomplete from "@/components/Autocomplete";
@@ -12,6 +14,7 @@ import Rotating from "public/icons/rotating-bg.svg";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
 import ChevronIcon from "public/icons/chevron-right.svg";
+import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
 
 const features = [
@@ -24,62 +27,63 @@ const features = [
   "24/7 support",
 ];
 
+const schema = z.object({
+  location: z.number({ required_error: "required!" }),
+  quantity: z.number({ required_error: "required!" }).min(10, { message: "minimum quantity is 10" }),
+  protocol: z.string({ required_error: "required!" }),
+  planId: z.string({ required_error: "required!" }),
+});
+
+type SchemaType = z.infer<typeof schema>;
 
 const Configurator = () => {
-
-  const proxiesData = useProxiesData();
-
-  //-------------------------------------------------------------------------------------------------
-
-  const [errors, setErrors] = useState<{ location?: string }>({});
-
-  //-------------------------------------------------------------------------------------------------
 
   const router = useRouter();
   const searchparams = useSearchParams();
 
-  // const planId = searchparams.get("planId");
-  const protocol = searchparams.get("protocol") ?? PORT_OPTIONS[0].value;
-  const quantity = searchparams.has("quantity") && parseInt(searchparams.get("quantity")!);
-  const location = searchparams.has("location") && parseInt(searchparams.get("location")!);
+  //--------------------------------------------------------------------------------------------
 
-  const handleChange = (values: Nullable<Partial<{ location: number; quantity: number; protocol: string; }>>) => {
-    const query = new URLSearchParams(searchparams.toString());
+  const proxiesData = useProxiesData();
 
-    if (values.location) query.set("location", `${values.location}`);
-    if (values.quantity) query.set("quantity", `${values.quantity}`);
-    if (values.protocol) query.set("protocol", values.protocol);
-
-    router.replace(`${ROUTES.IPV6_DATACENTER_CONFIGURATOR}?${query.toString()}`);
-  };
-
-  useEffect(() => {
-    if (!searchparams.has("protocol")) {
-      handleChange({ protocol: PORT_OPTIONS[0].value })
+  const {
+    setValue,
+    handleSubmit,
+    watch,
+    trigger,
+    formState: { errors }
+  } = useForm<SchemaType>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      quantity: 10,
+      protocol: PORT_OPTIONS[0].value,
+      planId: searchparams.get("planId") ?? proxiesData.ipv6.plans?.[0]?.value
     }
-  }, []);
+  });
+
+  const values = watch();
 
   //-------------------------------------------------------------------------------------------------
 
-  const handleButtonClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!location) {
-      e.preventDefault();
-      setErrors({
-        location: "select"
-      })
-    }
+  const onSubmit: SubmitHandler<SchemaType> = (data) => {
+    const query = new URLSearchParams(searchparams.toString());
 
-  }
+    query.set("planId", `${data.planId}`);
+    query.set("location", `${data.location}`);
+    query.set("quantity", `${data.quantity}`);
+    query.set("productId", `${ProductIdEnum.IPV6_DATACENTER}`);
+
+    router.push(`${ROUTES.CART}?${query.toString()}`);
+  };
 
   return (
     <div className="flex items-start justify-center">
       <Link
-        href={ROUTES.IPV6_DATACENTER_CONFIGURATOR}
+        href={ROUTES.IPV6_DATACENTER_PLANS}
         className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
       >
         <ChevronIcon />
       </Link>
-      <div className="md:max-w-[620px] flex flex-col gap-10 ">
+      <form onSubmit={handleSubmit(onSubmit)} className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10 ">
         <div className="bg-white p-8">
           <div className="mb-7 flex gap-[14px] items-center">
             <Rotating />
@@ -97,30 +101,55 @@ const Configurator = () => {
             <Autocomplete
               allocateSpaceForDescription
               error={!!errors.location}
-              description={errors.location}
+              description={errors.location?.message}
               fullWidth
               label="Country"
-              value={location || null}
+              value={values.location}
               options={proxiesData.ipv6.countries}
-              onChange={({ value }) => handleChange({ location: value })} />
+              onChange={({ value }) => {
+                setValue("location", value);
+                trigger("location");
+              }} />
 
             <InputNumber
               allocateSpaceForDescription
+              error={!!errors.quantity}
+              description={errors.quantity?.message}
               fullWidth
               label="Quantity"
               placeholder="Quantity"
-              value={quantity || null}
-              onChange={({ value }) => handleChange({ quantity: value })} />
+              value={values.quantity}
+              onChange={({ value }) => {
+                if (value) setValue("quantity", value);
+                else setValue("quantity", 1);
+                trigger("quantity");
+              }} />
           </div>
 
           <TabMenu
             label="Select port"
             fullWidth
-            colorVariant="primary"
+            colorVariant="tertiary"
             variant="fill"
-            value={protocol}
-            onChange={({ value }) => handleChange({ protocol: value })}
+            value={values.protocol}
+            onChange={({ value }) => {
+              setValue("protocol", value);
+              trigger("protocol");
+            }}
             options={PORT_OPTIONS} />
+
+          <TabMenu
+            className="mt-8"
+            label="Select period"
+            fullWidth
+            colorVariant="tertiary"
+            variant="fill"
+            value={values.planId}
+            onChange={({ value }) => {
+              setValue("planId", value);
+              trigger("planId");
+            }}
+            options={proxiesData.ipv6.plans} />
 
         </div>
 
@@ -162,16 +191,12 @@ const Configurator = () => {
         </div>
 
         <Button
-          href={{
-            pathname: ROUTES.CART,
-            query: searchparams.toString()
-          }}
-          onClick={handleButtonClick}
+          type="submit"
           variant="primary"
           className="w-full">
           Continue
         </Button>
-      </div>
+      </form>
     </div>
   );
 };

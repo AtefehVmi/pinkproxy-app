@@ -10,7 +10,7 @@ export type TabMenuProps<A, B> = {
   disabled?: boolean;
   fullWidth?: boolean;
   variant: "fill";
-  colorVariant: "primary";
+  colorVariant: "primary" | "tertiary";
   options: Option<A, B>[];
   value: A;
   onChange: ({ value, option }: { value: A, option: Option<A, B> }) => void;
@@ -32,17 +32,28 @@ const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A
   const id = useId();
 
   const classes = {
-    root: cn("flex flex-col justify-start items-start gap-3", fullWidth && "w-full", className),
+    root: cn("flex flex-col justify-start items-start gap-2", fullWidth && "w-full", className),
     label: "font-medium text-sm text-grey",
-    list: "w-full flex justify-center items-stretch gap-2",
-    listItem: "w-full flex gap-2 justify-center items-center rounded-md py-2 font-semibold text-base text-deepRed border border-solid border-borderColor",
-    activeItem: "text-white bg-deepRed border-none"
+    list: "overflow-x-auto [scrollbar-width:none] md:beautifulScrollbar p-2 w-full flex justify-start items-stretch gap-2 rounded-md",
+    listItem: "whitespace-nowrap w-full flex gap-2 justify-center items-center rounded-md p-2 font-semibold text-base border border-solid",
+    activeItem: ""
   };
 
   if (colorVariant === "primary") {
     switch (variant) {
       case "fill":
-
+        classes.listItem = cn(classes.listItem, "text-deepRed border-borderColor");
+        classes.activeItem = cn(classes.activeItem, "text-white bg-deepRed");
+        break;
+      default:
+    }
+  }
+  else if (colorVariant === "tertiary") {
+    switch (variant) {
+      case "fill":
+        classes.list = cn(classes.list, "bg-active");
+        classes.listItem = cn(classes.listItem, "text-grey border-transparent");
+        classes.activeItem = cn(classes.activeItem, "text-black bg-white border-borderColor");
         break;
       default:
     }

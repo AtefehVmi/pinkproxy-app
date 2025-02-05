@@ -1,3 +1,4 @@
+import AdvancedFiltersCard from "@/modules/Overview/AdvancedFiltersCard";
 import TrafficUsageCard from "@/modules/Overview/TrafficUsageCard";
 import RequestsCard from "@/modules/Shared/RequestsCard";
 
@@ -13,7 +14,9 @@ const Overview = () => {
         </div>
       </div>
 
-      <div className="mt-10"></div>
+      <div className="mt-10">
+        <AdvancedFiltersCard />
+      </div>
     </div>
   );
 };

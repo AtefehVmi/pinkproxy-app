@@ -22,11 +22,11 @@ const NavTabs = ({ options, className }: PropsType) => {
   return (
     <nav
       className={cn(
-        "overflow-x-scroll max-w-[90vw] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "overflow-x-auto [scrollbar-width:none]",
         className
       )}
     >
-      <ul className="flex flex-nowrap whitespace-nowrap justify-start items-center gap-2">
+      <ul className="max-w-[90vw] flex flex-nowrap whitespace-nowrap justify-start items-center gap-2">
         {options.map((item, i) => {
           const itemPathname = `/${params?.base}/${item.value}`;
           const isActive = pathname === itemPathname;

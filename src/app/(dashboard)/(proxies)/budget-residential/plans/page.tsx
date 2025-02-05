@@ -4,7 +4,9 @@ import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
-import { getProxiesData } from "@/services/Api";
+import { getRotatingResidentialPackages } from "@/services/Api";
+import { ROUTES } from "@/constants/routes";
+import cn from "@/utils/cn";
 import { ProductIdEnum } from "@/constants/enums";
 import cn from "@/utils/cn";
 import { getBudgetResidentialPackages } from "@/services/residential";
@@ -16,30 +18,43 @@ export default async function BudgetResidential() {
   let items = [
     {
       amount: 0,
+      amount: 0,
       desc: "Reliable for low-volume, limited data tasks.",
+      price: 0,
       price: 0,
       tag: "Most Popular",
       unit: "GB",
-    },
-    {
-      amount: 0,
-      desc: "Reliable access for low-mid volume, limited data tasks",
-      price: 0,
-      tag: "Save 14%",
       unit: "GB",
     },
     {
       amount: 0,
-      desc: "Efficient scaling for moderate, mid-sized data operations",
+      amount: 0,
+      desc: "Reliable access for low-mid volume, limited data tasks",
+      price: 0,
       price: 0,
       tag: "Save 14%",
+      unit: "GB",
+      unit: "GB",
+    },
+    {
+      amount: 0,
+      amount: 0,
+      desc: "Efficient scaling for moderate, mid-sized data operations",
+      price: 0,
+      price: 0,
+      tag: "Save 14%",
+      unit: "GB",
       unit: "GB",
     },
     {
       amount: 0,
       desc: "Robust solution for intensive, high-volume data scaling",
       price: 0,
+      amount: 0,
+      desc: "Robust solution for intensive, high-volume data scaling",
+      price: 0,
       tag: "Save 14%",
+      unit: "GB",
       unit: "GB",
     },
   ];
@@ -82,7 +97,7 @@ export default async function BudgetResidential() {
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
-        <CustomPlan />
+        <CustomPlan url={ROUTES.BUDGET_RESIDENTIAL_CONFIGURATOR} />
       </div>
     </div>
   );
