@@ -55,9 +55,6 @@ const Button = ({
   if (href) {
     return (
       <Link
-        onClick={e => {
-          if (isDisabled) e.preventDefault();
-        }}
         href={href}
         className={cn(baseStyle, variantStyle, className)}
         {...(props as AnchorProps)}
