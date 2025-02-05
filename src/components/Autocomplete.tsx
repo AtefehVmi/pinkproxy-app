@@ -152,7 +152,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             {loading ? (
               <Loader />
             ) : (
-              <ArrowDownIcon className="transition-transform duration-300  group-data-[open]:text-white group-data-[open]:rotate-180" />
+              <ArrowDownIcon className="transition-transform duration-300 text-grey group-data-[open]:text-white group-data-[open]:rotate-180" />
             )}
           </ComboboxButton>
         </div>

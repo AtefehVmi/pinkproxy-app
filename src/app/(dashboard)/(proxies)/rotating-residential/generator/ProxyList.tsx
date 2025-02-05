@@ -7,8 +7,8 @@ import Button from "@/components/Button";
 import InputNumber from "@/components/InputNumber";
 import Loader from "@/components/Loader";
 import { generatedPremiumResidential } from "@/services/Api";
-import CopyIcon from "public/generator/copy.svg"
-import DownloadIcon from "public/icons/download-fill.svg"
+import CopyIcon from "public/generator/copy.svg";
+import DownloadIcon from "public/icons/download-fill.svg";
 import { GeneratorSearchParams } from "./ProxyAccess";
 import cn from "@/utils/cn";
 
@@ -36,24 +36,20 @@ type PropsType = {
 } & GeneratorSearchParams;
 
 export default function ProxyList(props: PropsType) {
-
-  const {
-    className,
-    protocol,
-    rotation,
-    city,
-    country,
-    state
-  } = props;
+  const { className, protocol, rotation, city, country, state } = props;
 
   const id = useId();
-  const [quantity, setQuantity] = useState<number | null>(1)
+  const [quantity, setQuantity] = useState<number | null>(1);
   const [format, setFormat] = useState(formatOptions[0].value);
 
   //---------------------------------------------------------------------------------------------------------------
 
-  const { data: proxies, loading, fetch } = useFetch(generatedPremiumResidential, false, {
-    toastOnError: true
+  const {
+    data: proxies,
+    loading,
+    fetch,
+  } = useFetch(generatedPremiumResidential, false, {
+    toastOnError: true,
   });
 
   useEffect(() => {
@@ -68,7 +64,6 @@ export default function ProxyList(props: PropsType) {
     });
   }, [quantity, format]);
 
-
   return (
     <div className={cn("bg-white p-5", className)}>
       <p className="font-medium text-lg">Proxy access</p>
@@ -79,35 +74,42 @@ export default function ProxyList(props: PropsType) {
             label="Format"
             value={format}
             options={formatOptions}
-            onChange={({ value }) => setFormat(value)} />
+            onChange={({ value }) => setFormat(value)}
+          />
 
           <InputNumber
             fullWidth
             label="Quantity"
             placeholder="Quantity"
             value={quantity}
-            onChange={({ value }) => setQuantity(value)} />
+            onChange={({ value }) => setQuantity(value)}
+          />
         </div>
-
 
         <ul className="py-3 px-4 border border-solid border-borderColor rounded flex flex-col gap-2 min-h-40">
           {loading ? (
             <Loader />
           ) : (
             <>
-              {proxies?.length > 0 && proxies.map((proxy: string, i: number) => (
-                <li className="text-base font-medium" key={`${id}-${i}`}>{proxy}</li>
-              ))}
+              {proxies?.length > 0 &&
+                proxies.map((proxy: string, i: number) => (
+                  <li className="text-base font-medium" key={`${id}-${i}`}>
+                    {proxy}
+                  </li>
+                ))}
             </>
           )}
-
         </ul>
 
         <div className="flex justify-start items-center gap-3">
-          <Button className="!py-3" variant="primary" Icon={DownloadIcon}>Download</Button>
-          <Button variant="tertiary" Icon={CopyIcon}>Copy</Button>
+          <Button className="!py-3" variant="primary" Icon={DownloadIcon}>
+            Download
+          </Button>
+          <Button variant="tertiary" Icon={CopyIcon}>
+            Copy
+          </Button>
         </div>
       </div>
     </div>
-  )
+  );
 }
