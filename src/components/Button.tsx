@@ -18,13 +18,13 @@ type CustomProps = {
 type AnchorProps = CustomProps & Omit<LinkProps, keyof CustomProps | "href">;
 
 // Define the props for the button tag
-type ButtonProps = CustomProps & Omit<React.ComponentProps<"button">, keyof CustomProps>;
+type ButtonProps = CustomProps &
+  Omit<React.ComponentProps<"button">, keyof CustomProps>;
 
 // Define the conditional props type
 type PropsType =
   | ({ href: Url } & AnchorProps) // If href is provided, only AnchorProps are allowed
   | ({ href?: undefined } & ButtonProps); // If href is undefined, only ButtonProps are allowed
-
 
 const Button = ({
   href,
@@ -37,17 +37,18 @@ const Button = ({
 }: PropsType) => {
   const baseStyle = cn(
     "text-center rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold",
-    Icon && "flex items-center gap-[10px]"
+    Icon && "flex items-center gap-2.5",
+    loading && "flex items-center"
   );
   const variantStyle = cn(
     variant === "primary" &&
-    "bg-deepRed text-white py-3 hover:bg-deepRed/80 border-[1px] border-borderColor",
+      "bg-deepRed text-white py-3 hover:bg-deepRed/80 border-[1px] border-borderColor",
     variant === "tertiary" &&
-    "bg-tertiary py-3 text-black hover:bg-tertiary/80",
+      "bg-tertiary py-3 text-black hover:bg-tertiary/80",
     variant === "ghost" &&
-    "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
+      "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
     variant === "outlined" &&
-    "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
+      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
   );
 
   if (href) {
@@ -55,7 +56,7 @@ const Button = ({
       <Link
         href={href}
         className={cn(baseStyle, variantStyle, className)}
-        {...props as AnchorProps}
+        {...(props as AnchorProps)}
       >
         {Icon && <Icon />}
         {children}
@@ -66,7 +67,7 @@ const Button = ({
   return (
     <button
       className={cn(baseStyle, variantStyle, className)}
-      {...props as ButtonProps}
+      {...(props as ButtonProps)}
     >
       {Icon && <Icon />}
       {children}

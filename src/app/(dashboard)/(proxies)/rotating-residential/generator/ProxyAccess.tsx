@@ -7,10 +7,13 @@ import TabMenu from "@/components/TabMenu";
 import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
-import { generatedPremiumResidential, getPremiumResidentialCountries } from "@/services/Api";
+import {
+  generatedPremiumResidential,
+  getPremiumResidentialCountries,
+} from "@/services/Api";
 import { Country, State, City } from "@/services/ApiModels";
-import { ROUTES } from "@/constants/routes";
 import cn from "@/utils/cn";
+import { toast } from "react-toastify";
 
 const protocolOptions: Option<string>[] = [
   {
@@ -67,13 +70,17 @@ export default function ProxyAccess({ className }: { className?: string }) {
     if (values.city) query.set("city", values.city);
     else if (values.city !== null && city) query.set("city", city);
 
-    router.replace(`${ROUTES.GENERATOR}?${query.toString()}`);
+    router.replace(`?${query.toString()}`);
   };
 
   //---------------------------------------------------------------------------------------------------------------
 
-  const { data: proxies, loading, fetch } = useFetch(generatedPremiumResidential, false, {
-    toastOnError: true
+  const {
+    data: proxies,
+    loading,
+    fetch,
+  } = useFetch(generatedPremiumResidential, false, {
+    toastOnError: true,
   });
 
   const handleGenerate = () => {
@@ -85,7 +92,16 @@ export default function ProxyAccess({ className }: { className?: string }) {
       country: country ?? "any",
       state: state ?? "any",
       city: city ?? "any",
-    });
+    })
+      .then((resp) => {
+        if (resp.error) {
+          return toast.error(resp.error);
+        }
+        console.log(resp);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   //------------------------------------------------------------------------------------------------
@@ -95,7 +111,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
     username: "",
     port: "",
     password: "",
-    curl: ""
+    curl: "",
   });
 
   useEffect(() => {
@@ -109,19 +125,25 @@ export default function ProxyAccess({ className }: { className?: string }) {
           username,
           port,
           password,
-          curl: `var handler = new HttpClientHandler { Proxy = new WebProxy("http://${hostname}:${port}", false, null, new NetworkCredential("${username}", "${password}")) };\nvar client = new HttpClient(handler);\nvar result = await client.GetStringAsync("${url}");\nConsole.WriteLine(result);`
-        })
+          curl: `var handler = new HttpClientHandler { Proxy = new WebProxy("http://${hostname}:${port}", false, null, new NetworkCredential("${username}", "${password}")) };\nvar client = new HttpClient(handler);\nvar result = await client.GetStringAsync("${url}");\nConsole.WriteLine(result);`,
+        });
       }
     }
   }, [loading]);
 
   //-------------------------------------------------------------------------------------------------
 
-  const [countryOptions, setCountryOptions] = useState<Option<string, Country>[]>([]);
+  const [countryOptions, setCountryOptions] = useState<
+    Option<string, Country>[]
+  >([]);
   const [stateOptions, setStateOptions] = useState<Option<string, State>[]>([]);
   const [cityOptions, setCityOptions] = useState<Option<string, City>[]>([]);
 
-  const { fetch: countriesFetch, loading: countriesLoading } = useFetch(getPremiumResidentialCountries, false, { toastOnError: true });
+  const { fetch: countriesFetch, loading: countriesLoading } = useFetch(
+    getPremiumResidentialCountries,
+    false,
+    { toastOnError: true }
+  );
 
   const handleCountriesFetch = () => {
     if (countryOptions.length === 0)
@@ -131,7 +153,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
             data.map((country: Country) => ({
               label: country.name,
               value: country.code,
-              extra: country
+              extra: country,
             }))
           );
         });
@@ -146,7 +168,6 @@ export default function ProxyAccess({ className }: { className?: string }) {
     option?: Option<string | null, Country>;
   }) => {
     if (value) {
-
       handleChange({ country: value, state: null, city: null });
       setStateOptions(() => []);
       setCityOptions(() => []);
@@ -187,12 +208,16 @@ export default function ProxyAccess({ className }: { className?: string }) {
     }
   };
 
-  const handleCityChange = ({ value }: { value: string | null; option?: Option<string | null, City> }) => {
+  const handleCityChange = ({
+    value,
+  }: {
+    value: string | null;
+    option?: Option<string | null, City>;
+  }) => {
     if (value) {
       handleChange({ city: value });
     }
   };
-
 
   return (
     <div className={cn("bg-white p-5", className)}>
@@ -207,7 +232,8 @@ export default function ProxyAccess({ className }: { className?: string }) {
             value={country}
             options={countryOptions}
             onChange={handleCountryChange}
-            onFocus={handleCountriesFetch} />
+            onFocus={handleCountriesFetch}
+          />
 
           <Autocomplete
             fullWidth
@@ -215,7 +241,8 @@ export default function ProxyAccess({ className }: { className?: string }) {
             placeholder="Select proxy State"
             value={state}
             onChange={handleStateChange}
-            options={stateOptions} />
+            options={stateOptions}
+          />
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
@@ -225,7 +252,8 @@ export default function ProxyAccess({ className }: { className?: string }) {
             placeholder="Select proxy City"
             value={city}
             onChange={handleCityChange}
-            options={cityOptions} />
+            options={cityOptions}
+          />
 
           {/* Input placeholder */}
           <div className="w-full" />
@@ -292,19 +320,13 @@ export default function ProxyAccess({ className }: { className?: string }) {
           />
         </div>
 
-        <InputText
-          readOnly
-          fullWidth
-          label="Basic curl"
-          placeholder="Basic curl"
-          defaultValue={proxy.curl}
-        />
-
         <div className="flex justify-start items-center gap-3">
-          <Button loading={loading} onClick={handleGenerate} variant="tertiary">Save settings</Button>
-          <Button variant="tertiary">Reset options</Button>
+          <Button loading={loading} onClick={handleGenerate} variant="tertiary">
+            Generate Proxies
+          </Button>
+          <Button variant="tertiary">Reset Options</Button>
         </div>
       </div>
     </div>
-  )
+  );
 }
