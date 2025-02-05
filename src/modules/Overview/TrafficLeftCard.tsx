@@ -1,5 +1,6 @@
 "use client";
 import Button from "@/components/Button";
+import Loader from "@/components/Loader";
 import ProgressBar from "@/components/ProgressBar";
 import TextSmall from "@/components/TextSmall";
 import { QUERY_KEYS } from "@/constants/keys";
@@ -21,12 +22,18 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
 
       <div className="mt-[22px] flex items-center justify-between">
         <div className="flex items-baseline">
-          <p className="text-[28px] leading-7 font-medium">
-            {trafficData?.availableTraffic ?? 0} GB
-          </p>
-          <p className="text-lg leading-[18px] font-medium text-grey">
-            / {trafficData?.usedTraffic ?? 0} GB
-          </p>
+          {isLoading ? (
+            <Loader />
+          ) : (
+            <>
+              <p className="text-[28px] leading-7 font-medium">
+                {trafficData?.availableTraffic ?? 0} GB
+              </p>
+              <p className="text-lg leading-[18px] font-medium text-grey">
+                / {trafficData?.usedTraffic ?? 0} GB
+              </p>
+            </>
+          )}
         </div>
         <TextSmall className="text-grey">70%</TextSmall>
       </div>
