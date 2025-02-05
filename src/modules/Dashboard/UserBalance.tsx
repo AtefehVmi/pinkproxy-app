@@ -15,7 +15,7 @@ const UserBalance = () => {
   return (
     <div className="flex items-center">
       <Wallet className="text-white" />
-      <p className="leading-4 text-base text-white font-medium ml-[10px]">
+      <p className="leading-4 text-base text-white font-medium ml-1.5 md:ml-2.5">
         {isLoading ? <Loader /> : `$${data?.balance}`}
       </p>
     </div>

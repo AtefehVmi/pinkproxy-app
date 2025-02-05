@@ -11,7 +11,7 @@ const Dashboard = () => {
     <div>
       <Hero />
 
-      <div className="grid grid-cols-2 gap-5 mt-10">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-10">
         <div className="col-span-1">
           <TrafficUsage />
         </div>
@@ -25,11 +25,11 @@ const Dashboard = () => {
 
       <div className="py-5"></div>
 
-      <div className="grid grid-cols-5 gap-5">
-        <div className="col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div className="col-span-1 lg:col-span-2">
           <WalletBalanceCart />
         </div>
-        <div className="col-span-3">
+        <div className="col-span-1 lg:col-span-3 overflow-auto">
           <LastOrders />
         </div>
       </div>

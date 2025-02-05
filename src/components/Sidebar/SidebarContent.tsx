@@ -140,7 +140,8 @@ export default function SidebarContent() {
             {hasChildren && isProxiesMenuOpen && (
               <ul className="transition-transform duration-300">
                 {item.children.map((child) => {
-                  const isChildActive = pathname.includes(child.href);
+                  const childHref = child.href.split("/")[1];
+                  const isChildActive = pathname.includes(childHref);
                   return (
                     <li key={child.name}>
                       <Link

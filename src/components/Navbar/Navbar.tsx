@@ -9,14 +9,17 @@ import UserBalance from "@/modules/Dashboard/UserBalance";
 
 const Navbar = () => {
   return (
-    <header className="flex py-6 px-7 bg-deepPurple">
+    <header className="flex py-6 px-[18px] md:px-7 bg-deepPurple">
       <div className="flex grow gap-5 items-center">
-        <button className="cursor-pointer" id="hamburger-button">
+        <button
+          className="cursor-pointer hidden md:block"
+          id="hamburger-button"
+        >
           <Hamburger />
         </button>
         <Logo />
       </div>
-      <div className="flex gap-5 items-center">
+      <div className="flex gap-3.5 md:gap-5 items-center">
         <UserBalance />
 
         <Notification />

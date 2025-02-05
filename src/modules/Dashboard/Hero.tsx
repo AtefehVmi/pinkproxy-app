@@ -4,24 +4,22 @@ import Image from "next/image";
 
 const Hero = () => {
   return (
-    <div className="bg-hero pt-[10px] px-[10px] flex justify-between">
-      <div className="py-[30px] px-5">
-        <h4 className="text-sm leading-[14px] font-semibold text-primary">
+    <div className="bg-hero relative pt-2.5 px-2.5 flex flex-col md:flex-row justify-between">
+      <div className="py-5 md:py-[30px] px-5">
+        <h4 className="text-sm leading-none font-semibold text-primary">
           GET NEW PRODUCTS
         </h4>
-        <h2 className="text-2xl leading-6 font-semibold text-deepRed mt-[14px]">
+        <h2 className="text-2xl leading-6 font-semibold text-deepRed mt-3.5">
           DigiProxy Powers the Highest Quality Proxies
         </h2>
       </div>
-      <div className="flex">
-        <Image
-          src={DashboardImage}
-          quality={100}
-          priority
-          alt="dashboard image"
-        />
-        <Cross className="text-deepRed/30 cursor-pointer" />
-      </div>
+      <Image
+        src={DashboardImage}
+        quality={100}
+        priority
+        alt="dashboard image"
+      />
+      <Cross className="text-deepRed/30 cursor-pointer absolute top-2.5 right-2.5" />
     </div>
   );
 };

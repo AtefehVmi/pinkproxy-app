@@ -14,9 +14,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
         <MobileSidebar className="block md:hidden" />
         <DesktopSidebar className="hidden md:block" />
         <main className="grow p-5">
-          <ProxiesDataProvider>
-            {children}
-          </ProxiesDataProvider>
+          <ProxiesDataProvider>{children}</ProxiesDataProvider>
         </main>
       </div>
     </div>

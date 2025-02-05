@@ -87,8 +87,12 @@ const RequestsCard = () => {
     <div className="w-full h-[19.375rem] bg-white">
       <div className="flex justify-between px-6">
         <div>
-          <h2 className="text-lg leading-[18px] font-medium pt-6">Requests</h2>
-          <h3 className="text-[28px] leading-7 font-medium mt-[22px]">2,854</h3>
+          <h2 className="text-base md:text-lg leading-none font-medium pt-6">
+            Requests
+          </h2>
+          <h3 className="text-2xl md:text-[28px] leading-none font-medium mt-3.5 md:mt-[22px]">
+            2,854
+          </h3>
         </div>
 
         <div className="flex gap-2 pt-6 h-fit">
@@ -97,7 +101,7 @@ const RequestsCard = () => {
               onClick={() => setActiveFilter(filter)}
               key={`${index}-${filter}`}
               className={cn(
-                "p-[10px] rounded cursor-pointer text-sm leading-[14px] font-semibold",
+                "p-2 md:p-2.5 rounded cursor-pointer text-xs md:text-sm leading-none font-semibold",
                 activeFilter === filter
                   ? "bg-deepRed text-white"
                   : "bg-active text-grey"

@@ -14,7 +14,7 @@ const LastOrders = () => {
   });
 
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-col gap-3.5 w-fit sm:w-full">
       <div className="flex flex-col gap-5 px-5 py-6 bg-white">
         <h3 className="text-lg leading-none font-medium">Latest orders</h3>
         <div className="grid grid-cols-12 text-sm leading-none font-medium text-grey">
