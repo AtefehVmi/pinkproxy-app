@@ -4,11 +4,8 @@ import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
-import { getRotatingResidentialPackages } from "@/services/Api";
 import { ROUTES } from "@/constants/routes";
-import cn from "@/utils/cn";
 import { ProductIdEnum } from "@/constants/enums";
-import cn from "@/utils/cn";
 import { getBudgetResidentialPackages } from "@/services/residential";
 import ResidentialPlans from "@/modules/Plans/ResidentialPlans";
 
@@ -18,43 +15,34 @@ export default async function BudgetResidential() {
   let items = [
     {
       amount: 0,
-      amount: 0,
       desc: "Reliable for low-volume, limited data tasks.",
-      price: 0,
       price: 0,
       tag: "Most Popular",
       unit: "GB",
-      unit: "GB",
     },
     {
       amount: 0,
-      amount: 0,
+
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: 0,
-      price: 0,
+
       tag: "Save 14%",
-      unit: "GB",
       unit: "GB",
     },
     {
       amount: 0,
-      amount: 0,
+
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: 0,
-      price: 0,
+
       tag: "Save 14%",
-      unit: "GB",
       unit: "GB",
     },
     {
       amount: 0,
       desc: "Robust solution for intensive, high-volume data scaling",
       price: 0,
-      amount: 0,
-      desc: "Robust solution for intensive, high-volume data scaling",
-      price: 0,
       tag: "Save 14%",
-      unit: "GB",
       unit: "GB",
     },
   ];
