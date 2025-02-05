@@ -6,9 +6,7 @@ import Features from "@/modules/Plans/Features";
 import RotatingIcon from "public/icons/rotating-big.svg";
 import { getRotatingResidentialPackages } from "@/services/Api";
 import { ROUTES } from "@/constants/routes";
-import cn from "@/utils/cn";
 import { ProductIdEnum } from "@/constants/enums";
-import cn from "@/utils/cn";
 import ResidentialPlans from "@/modules/Plans/ResidentialPlans";
 
 export default async function RotatingResidential() {
