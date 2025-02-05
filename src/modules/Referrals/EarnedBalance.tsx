@@ -6,9 +6,17 @@ import WalletIcon from "public/icons/wallet-big.svg";
 import ChevronRight from "public/icons/chevron-right.svg";
 import useDisclosure from "@/hooks/useDisclosure";
 import WithdrawModal from "@/components/WithdrawModal";
+import { useQuery } from "@tanstack/react-query";
+import { getReferralInfo } from "@/services/referrals";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const EarnedBalance = () => {
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
+
+  const { data: referrals } = useQuery({
+    queryKey: QUERY_KEYS.REFERRAL_INFO,
+    queryFn: () => getReferralInfo(),
+  });
 
   return (
     <div className="bg-white flex flex-col">
@@ -47,21 +55,27 @@ const EarnedBalance = () => {
 
       <div className="flex gap-[30px] items-center p-[30px]">
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[22px] leading-[22px] font-medium">400.30 $</p>
+          <p className="text-[22px] leading-[22px] font-medium">
+            {referrals?.purchases.amount || 0}$
+          </p>
           <TextSmall className="text-grey">Total Earned</TextSmall>
         </div>
 
         <div className="bg-borderColor w-[1px] h-full"></div>
 
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[22px] leading-[22px] font-medium">350</p>
-          <TextSmall className="text-grey">Clicked on link</TextSmall>
+          <p className="text-[22px] leading-[22px] font-medium">
+            {referrals?.purchases.first || 0}
+          </p>
+          <TextSmall className="text-grey">Unique Purchases</TextSmall>
         </div>
 
         <div className="bg-borderColor w-[1px] h-full"></div>
 
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[22px] leading-[22px] font-medium">24</p>
+          <p className="text-[22px] leading-[22px] font-medium">
+            {referrals?.registrations || 0}
+          </p>
           <TextSmall className="text-grey">Referrals</TextSmall>
         </div>
       </div>

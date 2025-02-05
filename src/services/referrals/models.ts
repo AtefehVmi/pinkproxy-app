@@ -1,0 +1,13 @@
+export type ReferralInfo = {
+  id: number;
+  link: string;
+  registrations: number;
+  balance: number;
+  percentage: number;
+  purchases: {
+    count: number;
+    first: number;
+    amount: number;
+  };
+  created: string;
+};
