@@ -1,16 +1,10 @@
 import TextSmall from "@/components/TextSmall";
+import { Transaction } from "@/services/user/models";
 import AddIcon from "public/icons/add-circle-line.svg";
 import React from "react";
 
-interface TransactionHistory {
-  type: string;
-  time: string;
-  status: string;
-  amount: number;
-}
-
 interface TransactionsHistoryProps {
-  balanceHistory: TransactionHistory[];
+  balanceHistory: Transaction[];
 }
 
 const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
@@ -41,18 +35,22 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
 
       <div className="flex flex-col gap-[14px]">
         {balanceHistory.map((item, index) => (
-          <div key={index} className="bg-white p-5 flex justify-between">
-            <div className="flex items-center gap-[30px]">
+          <div key={index} className="bg-white p-5 grid grid-cols-12">
+            <div className="flex items-center gap-[30px] col-span-10">
               <div className="flex items-center gap-[14px]">
                 <AddIcon className="text-primary" />
-                <TextSmall>{item.type}</TextSmall>
+                <TextSmall>Balance Deposit</TextSmall>
               </div>
-              <TextSmall className="text-grey">{item.time}</TextSmall>
+              <TextSmall className="text-grey">
+                {new Date(+item.created).toLocaleDateString()}
+              </TextSmall>
             </div>
 
-            <div className="flex items-center gap-[50px]">
-              <TextSmall className="text-primary">{item.status}</TextSmall>
-              <TextSmall>{item.amount}$</TextSmall>
+            <div className="flex items-center gap-[50px] col-span-2">
+              <TextSmall className="text-primary text-left grow">
+                {item.status === 1 ? "Completed" : "Pending"}
+              </TextSmall>
+              <TextSmall>{item.amount.final}$</TextSmall>
             </div>
           </div>
         ))}

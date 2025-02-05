@@ -1,4 +1,4 @@
-import AdvancedFiltersCard from "@/modules/Overview/AdvancedFiltersCard";
+import AdvancedFiltersCard from "@/modules/Overview/OrdersTable";
 import TrafficUsageCard from "@/modules/Overview/TrafficUsageCard";
 import RequestsCard from "@/modules/Shared/RequestsCard";
 

@@ -75,7 +75,6 @@ function useFetch<T>(
     if (shouldFetch) {
       fetch(...args);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldFetch, fetchFunction, ...args]);
 
   return { fetch, data, loading, error };

@@ -3,7 +3,7 @@
 import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import React, { useState } from "react";
-import OrdersTable from "./OrdersTable";
+import OrdersTable from "./ResidentialOrderTable";
 
 const dateOptions = [{ label: "10.08.24", value: "10.08.24" }];
 const periodOptions = [{ label: "1 month ago", value: "1 month" }];
@@ -60,7 +60,7 @@ const ordersHistory = [
   },
 ];
 
-const FiltersCard = () => {
+const TransactionsTable = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null);
@@ -144,4 +144,4 @@ const FiltersCard = () => {
     </div>
   );
 };
-export default FiltersCard;
+export default TransactionsTable;

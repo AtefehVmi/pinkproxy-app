@@ -40,6 +40,5 @@ export function useCombinedRefs<T>(...refs: OptionalRef<T>[]) {
         cleanup?.();
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, refs);
 }

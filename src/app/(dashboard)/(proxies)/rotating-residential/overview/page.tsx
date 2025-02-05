@@ -1,4 +1,4 @@
-import FiltersCard from "@/modules/Overview/FiltersCard";
+import TransactionsTable from "@/modules/Overview/TransactionsTable";
 import TrafficLeftCard from "@/modules/Overview/TrafficLeftCard";
 import TrafficUsage from "@/modules/Shared/TrafficUsage";
 
@@ -15,7 +15,7 @@ const Overview = () => {
       </div>
 
       <div className="mt-10">
-        <FiltersCard />
+        <TransactionsTable />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import WalletBalanceCart from "@/components/WalletBalanceCart";
-import FiltersCard from "@/modules/Wallet/FiltersCard";
+import TransactionsTable from "@/modules/Wallet/TransactionsTable";
 import SpentCard from "@/modules/Wallet/SpentCard";
 
 const Profile = () => {
@@ -14,7 +14,7 @@ const Profile = () => {
           <SpentCard />
         </div>
       </div>
-      <FiltersCard />
+      <TransactionsTable />
     </div>
   );
 };
