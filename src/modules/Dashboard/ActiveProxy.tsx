@@ -1,28 +1,46 @@
+"use client";
 import Button from "@/components/Button";
 import ProgressBar from "@/components/ProgressBar";
 import Text from "@/components/Text";
 import TextSmall from "@/components/TextSmall";
+import { QUERY_KEYS } from "@/constants/keys";
+import { useQuery } from "@tanstack/react-query";
 import RotatingIcon from "public/icons/rotating-bg.svg";
 import SettingsIcon from "public/icons/settings-4-fill.svg";
-
-const proxies = [
-  {
-    icon: RotatingIcon,
-    name: "Rotating\n Residential",
-    trafficLeft: 240,
-    orders: 24,
-    trafficUsage: 10,
-  },
-  {
-    icon: RotatingIcon,
-    name: "Rotating\n Residential",
-    trafficLeft: 240,
-    orders: 24,
-    trafficUsage: 10,
-  },
-];
+import Loader from "@/components/Loader";
+import { getResidentialDetails } from "@/services/residential";
 
 const ActiveProxy = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.RESIDENTIAL_DETAILS,
+    queryFn: () => getResidentialDetails(),
+  });
+
+  const proxies = [
+    {
+      icon: RotatingIcon,
+      name: "Rotating\n Residential",
+      trafficLeft: isLoading ? (
+        <Loader />
+      ) : (
+        data?.premium?.availableTraffic ?? 0
+      ),
+      orders: 24,
+      trafficUsage: 10,
+    },
+    {
+      icon: RotatingIcon,
+      name: "Budget\n Residential",
+      trafficLeft: isLoading ? (
+        <Loader />
+      ) : (
+        `${data?.budget?.availableTraffic ?? 0} GB`
+      ),
+      orders: 24,
+      trafficUsage: 10,
+    },
+  ];
+
   return (
     <div className="grid grid-cols-3 gap-[14px]">
       {proxies.map((item, index) => (

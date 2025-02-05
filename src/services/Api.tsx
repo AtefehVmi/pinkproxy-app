@@ -44,7 +44,7 @@ instance.interceptors.response.use(
     if (response.status === 500) {
       toast.error("Something unexpected happened");
     }
-    return response;
+    return response.data;
   },
   function (error) {
     error.appError = createAppErrorMessage(error);
@@ -61,16 +61,14 @@ export async function login(payload: {
   challenge: string | null;
   remember: boolean;
 }): Promise<any> {
-  const { data } = await instance.post(`/auth/login`, payload);
-  return data;
+  return await instance.post(`/auth/login`, payload);
 }
 
 export async function forgotPassword(payload: {
   email: string;
   challenge: string | null;
 }): Promise<any> {
-  const { data } = await instance.post(`/auth/recovery/send`, payload);
-  return data;
+  return await instance.post(`/auth/recovery/send`, payload);
 }
 
 export async function resetPassword(payload: {
@@ -78,13 +76,11 @@ export async function resetPassword(payload: {
   code: string;
   challenge: string | null;
 }): Promise<any> {
-  const { data } = await instance.post(`/auth/recovery/set`, payload);
-  return data;
+  return await instance.post(`/auth/recovery/set`, payload);
 }
 
 export async function logout(): Promise<any> {
-  const { data } = await instance.post("/auth/logout");
-  return data;
+  return await instance.post("/auth/logout");
 }
 
 export async function registerUser(payload: {
@@ -95,15 +91,13 @@ export async function registerUser(payload: {
   challenge: string | null;
   referral: string | null;
 }): Promise<any> {
-  const { data } = await instance.post(`/auth/register`, payload);
-  return data;
+  return await instance.post(`/auth/register`, payload);
 }
 
 //-----------------------------------------------------------------------------------------
 
 export async function getPremiumResidentialCountries(): Promise<Country[]> {
-  const { data } = await instance.get(`/products/premium-resi/countries`);
-  return data;
+  return await instance.get(`/products/premium-resi/countries`);
 }
 
 export async function generatedPremiumResidential(payload: {
@@ -113,11 +107,7 @@ export async function generatedPremiumResidential(payload: {
   location: string;
   count: number;
 }): Promise<any> {
-  const { data } = await instance.post(
-    `/products/premium-resi/generate`,
-    payload
-  );
-  return data;
+  return await instance.post(`/products/premium-resi/generate`, payload);
 }
 
 export async function getRotatingResidentialPackages(): Promise<
@@ -126,13 +116,11 @@ export async function getRotatingResidentialPackages(): Promise<
     price: number;
   }[]
 > {
-  const { data } = await instance.get(`/products/residential/packages`);
-  return data;
+  return await instance.get(`/products/residential/packages`);
 }
 
 export async function getProxiesData(): Promise<ProxyData[]> {
-  const { data } = await instance.get(`/products/servers/available`);
-  return data;
+  return await instance.get(`/products/servers/available`);
 }
 
 export async function purchase(payload: {
@@ -148,8 +136,7 @@ export async function purchase(payload: {
   };
   promocode?: string;
 }): Promise<any> {
-  const { data } = await instance.post(`/payments/purchase`, payload);
-  return data;
+  return await instance.post(`/payments/purchase`, payload);
 }
 
 export async function estimatePrice(payload: {
@@ -177,6 +164,5 @@ export async function estimatePrice(payload: {
     };
   };
 }> {
-  const { data } = await instance.post(`/products/price`, payload);
-  return data;
+  return await instance.post(`/products/price`, payload);
 }

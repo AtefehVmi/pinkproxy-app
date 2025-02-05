@@ -8,6 +8,7 @@ import { getRotatingResidentialPackages } from "@/services/Api";
 import { ROUTES } from "@/constants/routes";
 import { ProductIdEnum } from "@/constants/enums";
 import cn from "@/utils/cn";
+import ResidentialPlans from "@/modules/Plans/ResidentialPlans";
 
 export default async function RotatingResidential() {
   const packages = await getRotatingResidentialPackages();
@@ -43,13 +44,12 @@ export default async function RotatingResidential() {
     },
   ];
 
-
   if (packages?.length) {
     items = items.map((item, i) => ({
       ...item,
       amount: packages?.[i]?.amount ?? 0,
       price: packages?.[i]?.price ?? 0,
-    }))
+    }));
   }
 
   return (
@@ -75,59 +75,10 @@ export default async function RotatingResidential() {
         />
       </div>
 
-
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {items?.map((item, i) => (
-          <li
-            className="flex bg-white flex-col gap-[30px] p-6 justify-between"
-            key={`rotating-residential-plan-${i}`}
-          >
-            <div className="flex flex-col gap-5 items-start">
-              <div
-                className={cn(
-                  `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
-                  i === 0 ? "bg-black" : "bg-primary"
-                )}
-              >
-                {item.tag}
-              </div>
-
-              <div className="flex flex-col gap-[10px]">
-                <p className="text-xl leading-5 font-semibold">
-                  {`Plan ${item.amount}GB`}
-                </p>
-                <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-[30px]">
-              <div className="flex items-end">
-                <p className="text-black text-end text-[28px] leading-[28px] font-medium">
-                  ${item.price}
-                </p>
-                <p className="font-semibold pl-1 text-end text-grey text-lg leading-[18px]">
-                  /{item.unit}
-                </p>
-              </div>
-
-              <Button
-                href={{
-                  pathname: ROUTES.CART,
-                  query: {
-                    productId: ProductIdEnum.ROTATING_RESIDENTIAL,
-                    productAmount: item.amount
-                  }
-                }}
-                variant="tertiary"
-                className="w-full">
-                Buy now
-              </Button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ResidentialPlans
+        plans={items}
+        productID={ProductIdEnum.ROTATING_RESIDENTIAL}
+      />
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
@@ -135,4 +86,4 @@ export default async function RotatingResidential() {
       </div>
     </div>
   );
-};
+}

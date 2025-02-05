@@ -7,79 +7,49 @@ import RotatingIcon from "public/icons/rotating-big.svg";
 import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import cn from "@/utils/cn";
+import { getBudgetResidentialPackages } from "@/services/residential";
+import ResidentialPlans from "@/modules/Plans/ResidentialPlans";
 
 export default async function BudgetResidential() {
-  const servers = await getProxiesData();
+  const packages = await getBudgetResidentialPackages();
 
   let items = [
     {
-      name: "Plan 0 Month",
+      amount: 0,
       desc: "Reliable for low-volume, limited data tasks.",
-      price: "0",
+      price: 0,
       tag: "Most Popular",
-      unit: "PCS",
+      unit: "GB",
     },
     {
-      name: "Plan 0 Month",
+      amount: 0,
       desc: "Reliable access for low-mid volume, limited data tasks",
-      price: "0",
+      price: 0,
       tag: "Save 14%",
-      unit: "PCS",
+      unit: "GB",
     },
     {
-      name: "Plan 0 Month",
+      amount: 0,
       desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
+      price: 0,
       tag: "Save 14%",
-      unit: "PCS",
+      unit: "GB",
     },
     {
-      name: "Plan 0 Month",
-      desc: "Reliable access for low-mid volume, limited data tasks",
-      price: "0",
+      amount: 0,
+      desc: "Robust solution for intensive, high-volume data scaling",
+      price: 0,
       tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Reliable access for low-mid volume, limited data tasks",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
-    },
-    {
-      name: "Plan 0 Month",
-      desc: "Efficient scaling for moderate, mid-sized data operations",
-      price: "0",
-      tag: "Save 14%",
-      unit: "PCS",
+      unit: "GB",
     },
   ];
 
-
-  if (servers?.length) {
-    const data = servers?.find(item => item.id === ProductIdEnum.BUDGET_RESIDENTIAL);
-    if (data?.plans) {
-      items = items.map((item, i) => ({
-        ...item,
-        name: `Plan ${data.plans?.[i]?.name ?? 0}`,
-        price: data.plans?.[i]?.price.final ?? 0,
-      }))
-    }
+  if (packages?.length) {
+    items = items.map((item, i) => ({
+      ...item,
+      amount: packages?.[i]?.amount ?? 0,
+      price: packages?.[i]?.price ?? 0,
+    }));
   }
 
   return (
@@ -105,48 +75,10 @@ export default async function BudgetResidential() {
         />
       </div>
 
-
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {items?.map((item, i) => (
-          <li
-            className="flex bg-white flex-col gap-[30px] p-6 justify-between"
-            key={`rotating-residential-plan-${i}`}
-          >
-            <div className="flex flex-col gap-5 items-start">
-              <div
-                className={cn(
-                  `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
-                  i === 0 ? "bg-black" : "bg-primary"
-                )}
-              >
-                {item.tag}
-              </div>
-
-              <div className="flex flex-col gap-[10px]">
-                <p className="text-xl leading-5 font-semibold">
-                  {item.name}
-                </p>
-                <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-[30px]">
-              <div className="flex items-end">
-                <p className="text-black text-end text-[28px] leading-[28px] font-medium">
-                  ${item.price}
-                </p>
-                <p className="font-semibold pl-1 text-end text-grey text-lg leading-[18px]">
-                  /{item.unit}
-                </p>
-              </div>
-
-              <Button variant="tertiary">Buy now</Button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ResidentialPlans
+        plans={items}
+        productID={ProductIdEnum.BUDGET_RESIDENTIAL}
+      />
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
@@ -154,4 +86,4 @@ export default async function BudgetResidential() {
       </div>
     </div>
   );
-};
+}
