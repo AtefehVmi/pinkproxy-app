@@ -86,8 +86,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
       hostname: "",
       username: "",
       port: "",
-      password: "",
-      curl: "",
+      password: ""
     });
   }
 
@@ -124,12 +123,10 @@ export default function ProxyAccess({ className }: { className?: string }) {
     hostname: "",
     username: "",
     port: "",
-    password: "",
-    curl: "",
+    password: ""
   });
 
   useEffect(() => {
-    const url = "";
     if (proxies?.length) {
       const targetProxy = proxies[0].split(":");
       if (targetProxy.length === 4) {
@@ -138,8 +135,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
           hostname,
           username,
           port,
-          password,
-          curl: `var handler = new HttpClientHandler { Proxy = new WebProxy("http://${hostname}:${port}", false, null, new NetworkCredential("${username}", "${password}")) };\nvar client = new HttpClient(handler);\nvar result = await client.GetStringAsync("${url}");\nConsole.WriteLine(result);`,
+          password
         });
       }
     }

@@ -8,3 +8,17 @@ export type ResidentialDetails = {
     usedTraffic?: number;
   };
 };
+
+export type BudgetResidentialCity = {
+  prefix: string;
+  options: {
+    code: string;
+    name: string;
+  }[];
+};
+
+export type BudgetResidentialCountry = {
+  code: string;
+  name: string;
+  cities: BudgetResidentialCity;
+};

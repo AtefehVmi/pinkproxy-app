@@ -1,21 +1,17 @@
 "use client";
 
-// import { useState } from "react";
-import cn from "@/utils/cn";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
+import cn from "@/utils/cn";
 
 type PropsType = {
   className?: string;
 };
 
 export default function AutoTopup(props: PropsType) {
-
   const {
     className
   } = props;
-
-
 
   return (
     <div className={cn("bg-white p-5 flex justify-center items-stretch flex-col md:flex-row gap-8", className)}>

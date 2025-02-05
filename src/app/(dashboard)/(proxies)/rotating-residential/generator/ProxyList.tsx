@@ -85,7 +85,7 @@ export default function ProxyList(props: PropsType) {
 
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "TrustProxy-Proxies.txt";
+    a.download = "DigiProxy-Proxies.txt";
     a.click();
     a.remove();
   }

@@ -6,14 +6,12 @@ import useFetch from "@/hooks/useFetch";
 import TabMenu from "@/components/TabMenu";
 import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
+import InputNumber from "@/components/InputNumber";
 import Button from "@/components/Button";
-import {
-  generatedPremiumResidential,
-  getPremiumResidentialCountries,
-} from "@/services/Api";
-import { Country, State, City } from "@/services/ApiModels";
-import cn from "@/utils/cn";
 import { toast } from "react-toastify";
+import { generateBudgetResidential, getBudgetResidentialCountries } from "@/services/residential";
+import { BudgetResidentialCountry } from "@/services/residential/models";
+import cn from "@/utils/cn";
 
 const protocolOptions: Option<string>[] = [
   {
@@ -41,8 +39,8 @@ export type GeneratorSearchParams = {
   protocol: string;
   rotation: string;
   country?: string;
-  state?: string;
   city?: string;
+  lifetime?: string;
 };
 
 export default function ProxyAccess({ className }: { className?: string }) {
@@ -52,20 +50,18 @@ export default function ProxyAccess({ className }: { className?: string }) {
   const protocol = searchparams.get("protocol") ?? protocolOptions[0].value;
   const rotation = searchparams.get("rotation") ?? rotationOptions[0].value;
   const country = searchparams.get("country") ?? null;
-  const state = searchparams.get("state") ?? null;
   const city = searchparams.get("city") ?? null;
+  const lifetime = searchparams.has("lifetime") ? parseInt(searchparams.get("lifetime") ?? "1") : 1;
 
   const handleChange = (values: Nullable<Partial<GeneratorSearchParams>>) => {
     const query = new URLSearchParams();
 
     query.set("protocol", values.protocol ?? protocol);
     query.set("rotation", values.rotation ?? rotation);
+    query.set("lifetime", values.lifetime ?? `${lifetime}`);
 
     if (values.country) query.set("country", values.country);
     else if (values.country !== null && country) query.set("country", country);
-
-    if (values.state) query.set("state", values.state);
-    else if (values.state !== null && state) query.set("state", state);
 
     if (values.city) query.set("city", values.city);
     else if (values.city !== null && city) query.set("city", city);
@@ -73,13 +69,30 @@ export default function ProxyAccess({ className }: { className?: string }) {
     router.replace(`?${query.toString()}`);
   };
 
+  const handleReset = () => {
+    handleChange({
+      city: null,
+      country: null,
+      lifetime: "1",
+      protocol: protocolOptions[0].value,
+      rotation: rotationOptions[0].value
+    });
+
+    setProxy({
+      hostname: "",
+      username: "",
+      port: "",
+      password: ""
+    });
+  }
+
   //---------------------------------------------------------------------------------------------------------------
 
   const {
     data: proxies,
     loading,
     fetch,
-  } = useFetch(generatedPremiumResidential, false, {
+  } = useFetch(generateBudgetResidential, false, {
     toastOnError: true,
   });
 
@@ -89,18 +102,14 @@ export default function ProxyAccess({ className }: { className?: string }) {
       format: "host:port:user:pass",
       count: 1,
       rotation,
-      country: country ?? "any",
-      state: state ?? "any",
-      city: city ?? "any",
+      country: country ?? "",
+      city: city ?? "",
+      ...(rotation === "sticky" ? { lifetime } : {})
     })
-      .then((resp) => {
-        if (resp.error) {
-          return toast.error(resp.error);
+      .then((res) => {
+        if (res.error) {
+          toast.error(res.message);
         }
-        console.log(resp);
-      })
-      .catch((err) => {
-        console.log(err);
       });
   };
 
@@ -110,12 +119,10 @@ export default function ProxyAccess({ className }: { className?: string }) {
     hostname: "",
     username: "",
     port: "",
-    password: "",
-    curl: "",
+    password: ""
   });
 
   useEffect(() => {
-    const url = "";
     if (proxies?.length) {
       const targetProxy = proxies[0].split(":");
       if (targetProxy.length === 4) {
@@ -124,8 +131,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
           hostname,
           username,
           port,
-          password,
-          curl: `var handler = new HttpClientHandler { Proxy = new WebProxy("http://${hostname}:${port}", false, null, new NetworkCredential("${username}", "${password}")) };\nvar client = new HttpClient(handler);\nvar result = await client.GetStringAsync("${url}");\nConsole.WriteLine(result);`,
+          password
         });
       }
     }
@@ -134,13 +140,13 @@ export default function ProxyAccess({ className }: { className?: string }) {
   //-------------------------------------------------------------------------------------------------
 
   const [countryOptions, setCountryOptions] = useState<
-    Option<string, Country>[]
+    Option<string, BudgetResidentialCountry["cities"]>[]
   >([]);
-  const [stateOptions, setStateOptions] = useState<Option<string, State>[]>([]);
-  const [cityOptions, setCityOptions] = useState<Option<string, City>[]>([]);
+
+  const [cityOptions, setCityOptions] = useState<Option<string>[]>([]);
 
   const { fetch: countriesFetch, loading: countriesLoading } = useFetch(
-    getPremiumResidentialCountries,
+    getBudgetResidentialCountries,
     false,
     { toastOnError: true }
   );
@@ -150,10 +156,10 @@ export default function ProxyAccess({ className }: { className?: string }) {
       if (!countriesLoading) {
         countriesFetch().then((data) => {
           setCountryOptions(() =>
-            data.map((country: Country) => ({
+            data.map(country => ({
               label: country.name,
               value: country.code,
-              extra: country,
+              extra: country.cities,
             }))
           );
         });
@@ -165,43 +171,18 @@ export default function ProxyAccess({ className }: { className?: string }) {
     option,
   }: {
     value: string | null;
-    option?: Option<string | null, Country>;
+    option?: Option<string | null, BudgetResidentialCountry["cities"]>;
   }) => {
     if (value) {
-      handleChange({ country: value, state: null, city: null });
-      setStateOptions(() => []);
+      handleChange({ country: value, city: null });
       setCityOptions(() => []);
 
-      const states = option?.extra?.states;
-      if (states) {
-        setStateOptions(
-          states.map((state) => ({
-            label: state.name,
-            value: state.code,
-            extra: state,
-          }))
-        );
-      }
-    }
-  };
-
-  const handleStateChange = ({
-    value,
-    option,
-  }: {
-    value: string | null;
-    option?: Option<string | null, State>;
-  }) => {
-    if (value) {
-      handleChange({ state: value, city: null });
-      setCityOptions(() => []);
-      const cities = option?.extra?.cities;
+      const cities = option?.extra;
       if (cities) {
         setCityOptions(
-          cities.map((city) => ({
+          cities.options.map(city => ({
             label: city.name,
-            value: city.code,
-            extra: city,
+            value: city.code
           }))
         );
       }
@@ -212,7 +193,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
     value,
   }: {
     value: string | null;
-    option?: Option<string | null, City>;
+    option?: Option<string | null>;
   }) => {
     if (value) {
       handleChange({ city: value });
@@ -237,27 +218,12 @@ export default function ProxyAccess({ className }: { className?: string }) {
 
           <Autocomplete
             fullWidth
-            label="State"
-            placeholder="Select proxy State"
-            value={state}
-            onChange={handleStateChange}
-            options={stateOptions}
-          />
-        </div>
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <Autocomplete
-            fullWidth
             label="City"
             placeholder="Select proxy City"
             value={city}
             onChange={handleCityChange}
             options={cityOptions}
           />
-
-          {/* Input placeholder */}
-          <div className="w-full" />
-          {/* Input placeholder */}
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
@@ -280,6 +246,28 @@ export default function ProxyAccess({ className }: { className?: string }) {
             onChange={({ value }) => handleChange({ rotation: value })}
           />
         </div>
+
+        {rotation === rotationOptions[1].value && (
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+            <InputNumber
+              fullWidth
+              label="Lifetime"
+              placeholder="1 to 1440"
+              value={lifetime}
+              onChange={({ value }) => {
+                if (value) {
+                  if (value < 1440) handleChange({ lifetime: `${value}` })
+                  else handleChange({ lifetime: "1440" })
+                }
+                else handleChange({ lifetime: `${1}` })
+              }}
+            />
+
+            {/* Input placeholder */}
+            <div className="w-full" />
+            {/* Input placeholder */}
+          </div>
+        )}
 
         {/* Divider */}
         <div className="w-full bg-borderColor h-[1px]" />
@@ -324,7 +312,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
           <Button loading={loading} onClick={handleGenerate} variant="tertiary">
             Generate Proxies
           </Button>
-          <Button variant="tertiary">Reset Options</Button>
+          <Button onClick={handleReset} variant="tertiary">Reset Options</Button>
         </div>
       </div>
     </div>
