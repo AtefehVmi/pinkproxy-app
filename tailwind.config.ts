@@ -28,6 +28,11 @@ export default {
       boxShadow: {
         modalShadow: "0px 0px 40px 0px #00000033",
       },
+      padding: {
+        30: "30px",
+      },
+      margin: { 30: "30px" },
+      gap: { 30: "30px" },
     },
   },
   plugins: [],

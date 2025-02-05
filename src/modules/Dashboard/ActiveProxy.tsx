@@ -42,7 +42,7 @@ const ActiveProxy = () => {
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-[14px]">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-[14px]">
       {proxies.map((item, index) => (
         <div key={index} className="bg-white flex flex-col p-6">
           <div className="flex justify-between items-center">

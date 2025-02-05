@@ -41,12 +41,12 @@ const TrafficUsage = () => {
   const [activeFilter, setActiveFilter] = useState("All");
   return (
     <div className="w-full h-[19.375rem] bg-white">
-      <div className="flex justify-between px-6">
+      <div className="flex justify-between items-start px-5 md:px-6">
         <div>
-          <h2 className="text-lg leading-[18px] font-medium pt-6">
+          <h2 className="text-base md:text-lg leading-none font-medium pt-6">
             Traffic usage
           </h2>
-          <h3 className="text-[28px] leading-7 font-medium mt-[22px]">
+          <h3 className="text-2xl leading-none md:text-[28px] whitespace-nowrap font-medium mt-3.5 md:mt-[22px]">
             200.4 GB
           </h3>
         </div>
@@ -57,7 +57,7 @@ const TrafficUsage = () => {
               onClick={() => setActiveFilter(filter)}
               key={`${index}-${filter}`}
               className={cn(
-                "p-[10px] rounded cursor-pointer text-sm leading-[14px] font-semibold",
+                "p-2 md:p-2.5 rounded cursor-pointer text-xs md:text-sm leading-none font-semibold",
                 activeFilter === filter
                   ? "bg-deepRed text-white"
                   : "bg-active text-grey"

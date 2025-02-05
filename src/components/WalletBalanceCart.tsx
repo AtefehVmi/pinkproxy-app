@@ -22,14 +22,14 @@ const WalletBalanceCart = () => {
   });
 
   return (
-    <div className="bg-white py-[30px]">
-      <h3 className="text-lg leading-[18px] font-medium pl-[30px]">
+    <div className="bg-white py-5 md:py-30">
+      <h3 className="text-lg leading-none font-medium pl-5 md:pl-30">
         Wallet balance
       </h3>
-      <div className="flex items-center justify-between mt-[14px] px-[30px]">
-        <div className="flex items-center gap-[10px]">
+      <div className="flex items-center justify-between mt-3.5 px-5 md:px-30">
+        <div className="flex items-center gap-2.5">
           <Wallet className="text-primary" />
-          <p className="leading-7 text-[28px] font-medium">
+          <p className="leading-none text-2xl md:text-[28px] font-medium">
             {isLoading ? <Loader /> : `$${data?.balance}`}
           </p>
         </div>
@@ -46,14 +46,14 @@ const WalletBalanceCart = () => {
         <DepositModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
       </div>
 
-      <div className="h-[1px] w-full bg-borderColor mt-10"></div>
+      <div className="h-px w-full bg-borderColor mt-10"></div>
 
       <Link
         href={""}
-        className="p-[14px] flex justify-between items-center bg-active mt-[30px] mx-[30px]"
+        className="p-3.5 flex justify-between items-center bg-active mt-30 mx-30"
       >
         <TextSmall>Referral Earned</TextSmall>
-        <div className="flex items-center gap-[10px]">
+        <div className="flex items-center gap-2.5">
           <TextSmall className="text-grey">240 $</TextSmall>
           <ChevronRight />
         </div>
@@ -61,10 +61,10 @@ const WalletBalanceCart = () => {
 
       <Link
         href={""}
-        className="p-[14px] flex justify-between items-center bg-active mt-4 mx-[30px]"
+        className="p-3.5 flex justify-between items-center bg-active mt-4 mx-30"
       >
         <TextSmall>Auto renewal</TextSmall>
-        <div className="flex items-center gap-[10px]">
+        <div className="flex items-center gap-2.5">
           <TextSmall className="text-grey">24 $ / Month</TextSmall>
           <ChevronRight />
         </div>
