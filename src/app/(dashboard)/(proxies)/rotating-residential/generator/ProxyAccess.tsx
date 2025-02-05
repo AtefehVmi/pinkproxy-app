@@ -73,6 +73,24 @@ export default function ProxyAccess({ className }: { className?: string }) {
     router.replace(`?${query.toString()}`);
   };
 
+  const handleReset = () => {
+    handleChange({
+      city: null,
+      country: null,
+      state: null,
+      protocol: protocolOptions[0].value,
+      rotation: rotationOptions[0].value
+    });
+
+    setProxy({
+      hostname: "",
+      username: "",
+      port: "",
+      password: "",
+      curl: "",
+    });
+  }
+
   //---------------------------------------------------------------------------------------------------------------
 
   const {
@@ -89,18 +107,14 @@ export default function ProxyAccess({ className }: { className?: string }) {
       format: "host:port:user:pass",
       count: 1,
       rotation,
-      country: country ?? "any",
-      state: state ?? "any",
-      city: city ?? "any",
+      country: country ?? "",
+      state: state ?? "",
+      city: city ?? "",
     })
-      .then((resp) => {
-        if (resp.error) {
-          return toast.error(resp.error);
+      .then((res) => {
+        if (res.error) {
+          toast.error(res.message);
         }
-        console.log(resp);
-      })
-      .catch((err) => {
-        console.log(err);
       });
   };
 
@@ -324,7 +338,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
           <Button loading={loading} onClick={handleGenerate} variant="tertiary">
             Generate Proxies
           </Button>
-          <Button variant="tertiary">Reset Options</Button>
+          <Button onClick={handleReset} variant="tertiary">Reset Options</Button>
         </div>
       </div>
     </div>

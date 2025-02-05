@@ -10,6 +10,7 @@ type CustomProps = {
   variant?: "primary" | "secondary" | "tertiary" | "ghost" | "outlined";
   className?: string;
   loading?: boolean;
+  disabled?: boolean;
   Icon?: React.ElementType;
   children?: React.ReactNode;
 };
@@ -33,27 +34,30 @@ const Button = ({
   Icon,
   children,
   loading,
+  disabled,
   ...props
 }: PropsType) => {
-  const baseStyle = cn(
-    "text-center rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold",
-    Icon && "flex items-center gap-2.5",
-    loading && "flex items-center"
-  );
+  const baseStyle = "flex items-center justify-center gap-2.5 text-center rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold disabled:cursor-not-allowed";
+
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-deepRed text-white py-3 hover:bg-deepRed/80 border-[1px] border-borderColor",
+    "bg-deepRed text-white py-3 hover:bg-deepRed/80 disabled:bg-deepRed/80  border-[1px] border-borderColor",
     variant === "tertiary" &&
-      "bg-tertiary py-3 text-black hover:bg-tertiary/80",
+    "bg-tertiary py-3 text-black hover:bg-tertiary/80 disabled:bg-tertiary/80",
     variant === "ghost" &&
-      "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20",
+    "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20 disabled:bg-grey/20",
     variant === "outlined" &&
-      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50"
+    "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50 disabled:bg-grey/50"
   );
+
+  const isDisabled = loading || disabled;
 
   if (href) {
     return (
       <Link
+        onClick={e => {
+          if (isDisabled) e.preventDefault();
+        }}
         href={href}
         className={cn(baseStyle, variantStyle, className)}
         {...(props as AnchorProps)}
@@ -62,11 +66,12 @@ const Button = ({
         {children}
       </Link>
     );
-  }
+  };
 
   return (
     <button
       className={cn(baseStyle, variantStyle, className)}
+      disabled={isDisabled}
       {...(props as ButtonProps)}
     >
       {Icon && <Icon />}

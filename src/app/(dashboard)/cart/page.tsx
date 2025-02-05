@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import useFetch from "@/hooks/useFetch";
 import Button from "@/components/Button";
@@ -19,6 +19,7 @@ import { useDebounce } from "use-debounce";
 import { estimatePrice as estimatePriceAPI, purchase as purchaseAPI } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import { toast } from "react-toastify";
+import { ROUTES } from "@/constants/routes";
 
 const features = [
   "Precise Geo-Targeting",
@@ -30,15 +31,15 @@ const features = [
   "24/7 support",
 ];
 
-const paymentOptions: Option<number>[] = [
+const paymentOptions: Option<string>[] = [
   {
     label: "Balance",
-    value: 2,
+    value: "balance",
     icon: <BalanceIcon />,
   },
   {
     label: "Crypto",
-    value: 1,
+    value: "crypto",
     icon: <CryptoIcon />,
   }
 ];
@@ -46,10 +47,11 @@ const paymentOptions: Option<number>[] = [
 
 const Cart = () => {
 
+  const router = useRouter();
   const [promocode, setPromocode] = useState("");
   const [debouncedPromoCode] = useDebounce(promocode, 500);
 
-  const [paymentMethod, setPaymentMethod] = useState(2);
+  const [paymentMethod, setPaymentMethod] = useState(paymentOptions[0].value);
 
   //------------------------------------------------------------------------------
 
@@ -81,7 +83,7 @@ const Cart = () => {
     data: estimatePrice,
     loading: estimateLoading,
     fetch: fetchEstimate,
-  } = useFetch(estimatePriceAPI, false);
+  } = useFetch(estimatePriceAPI, false, { toastOnError: true });
 
   useEffect(() => {
     fetchEstimate({
@@ -97,15 +99,22 @@ const Cart = () => {
   const {
     loading: purchaseLoading,
     fetch: purchase,
-  } = useFetch(purchaseAPI, false);
+  } = useFetch(purchaseAPI, false, { toastOnError: true });
 
   const handlePurchase = () => {
     purchase({
       plan,
       product,
-      promocode: debouncedPromoCode
+      promocode: debouncedPromoCode,
+      method: paymentMethod
     }).then((res) => {
-      toast.success(res.message)
+      if (res?.error) {
+        toast.error(res.message);
+      }
+      else {
+        toast.success(res.message);
+        router.replace(ROUTES.DASHBOARD);
+      }
     })
   }
 
@@ -257,7 +266,13 @@ const Cart = () => {
               )}
             </div>
 
-            <Button loading={purchaseLoading} onClick={handlePurchase} className="py-4" variant="primary">Purchase</Button>
+            <Button
+              loading={purchaseLoading}
+              onClick={handlePurchase}
+              className="py-4"
+              variant="primary">
+              Purchase
+            </Button>
           </div>
         </div>
       </div>

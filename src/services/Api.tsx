@@ -135,6 +135,7 @@ export async function purchase(payload: {
     amount?: number;
   };
   promocode?: string;
+  method: string;
 }): Promise<any> {
   return await instance.post(`/payments/purchase`, payload);
 }
