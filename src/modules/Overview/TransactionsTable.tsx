@@ -104,11 +104,11 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
 
   return (
     <div className="grid grid-cols-7 gap-5 mt-10">
-      <div className="col-span-5">
+      <div className="order-2 lg:order-1 col-span-7 lg:col-span-5">
         <OrdersTable ordersHistory={filteredOrders ?? []} />
       </div>
 
-      <div className="bg-white col-span-2 p-6 h-fit flex flex-col gap-[30px]">
+      <div className="order-1 lg:order-2 bg-white col-span-7 lg:col-span-2 p-6 h-fit flex flex-col gap-[30px]">
         <div className="flex flex-col gap-5">
           <p className="text-lg leading-[18px] font-medium">Filters</p>
           <div className="flex flex-col">
