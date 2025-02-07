@@ -11,7 +11,8 @@ interface PlansProps {
     amount: number;
     desc: string;
     price: number;
-    tag: string;
+    popular?: boolean;
+    discount: number;
     unit?: string;
   }>;
 }
@@ -28,10 +29,10 @@ const ResidentialPlans = ({ plans, productID }: PlansProps) => {
             <div
               className={cn(
                 `py-2 px-2.5 rounded-md text-white text-sm leading-none font-semibold`,
-                i === 0 ? "bg-black" : "bg-primary"
+                item.popular ? "bg-black" : "bg-primary"
               )}
             >
-              {item.tag}
+              {item.popular ? "Most Popular" : `Save ${item.discount}%`}
             </div>
 
             <div className="flex flex-col gap-2.5">

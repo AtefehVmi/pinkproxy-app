@@ -16,7 +16,8 @@ export default async function BudgetResidential() {
       amount: 0,
       desc: "Reliable for low-volume, limited data tasks.",
       price: 0,
-      tag: "Most Popular",
+
+      discount: 0,
       unit: "GB",
     },
     {
@@ -24,24 +25,22 @@ export default async function BudgetResidential() {
 
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: 0,
-
-      tag: "Save 14%",
+      popluar: true,
+      discount: 0,
       unit: "GB",
     },
     {
       amount: 0,
-
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: 0,
-
-      tag: "Save 14%",
+      discount: 0,
       unit: "GB",
     },
     {
       amount: 0,
       desc: "Robust solution for intensive, high-volume data scaling",
       price: 0,
-      tag: "Save 14%",
+      discount: 0,
       unit: "GB",
     },
   ];
@@ -51,6 +50,7 @@ export default async function BudgetResidential() {
       ...item,
       amount: packages?.[i]?.amount ?? 0,
       price: packages?.[i]?.price ?? 0,
+      discount: packages?.[i]?.discount ?? 0,
     }));
   }
 

@@ -29,7 +29,6 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn(dmsans.variable, "antialiased")}>
         <ToastContainer
-          theme="dark"
           position="top-right"
           toastStyle={{
             borderRadius: "5px",

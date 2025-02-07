@@ -1,59 +1,35 @@
 import TextSmall from "@/components/TextSmall";
 import AddIcon from "public/icons/add-circle-line-minus.svg";
 
-const balanceHistory = [
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-  {
-    type: "Balance Deposit",
-    time: "22:20 10.08.24",
-    status: "Complete",
-    amount: 162.3,
-  },
-];
+const balanceHistory: any = [];
 
 const TransactionsHistory = () => {
   return (
-    <div className="flex flex-col gap-[14px]">
+    <div className="col-span-1 lg:col-span-2 flex flex-col gap-[14px]">
       <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white">
         <h3 className="text-lg leading-[18px] font-medium">
           Transaction history
         </h3>
 
-        <div className="flex justify-between">
+        <div className="flex justify-between text-grey font-medium text-sm leading-none">
           <div className="flex items-center gap-[154px]">
-            <p className="text-sm leading-[14px] font-medium text-grey">Type</p>
-            <p className="text-sm leading-[14px] font-medium text-grey">Date</p>
+            <p>Type</p>
+            <p>Date</p>
           </div>
           <div className="flex items-center gap-[48px]">
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              Status
-            </p>
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              Amount
-            </p>
+            <p>Status</p>
+            <p>Amount</p>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-[14px]">
-        {balanceHistory.map((item, index) => (
+      <div className="flex flex-col gap-[14px] h-full">
+        {!balanceHistory.length && (
+          <div className="bg-white flex items-center justify-center grow text-grey py-10">
+            No Withdrawals to show!
+          </div>
+        )}
+        {balanceHistory.map((item: any, index: number) => (
           <div key={index} className="bg-white p-5 flex justify-between">
             <div className="flex items-center gap-[30px]">
               <div className="flex items-center gap-[14px]">

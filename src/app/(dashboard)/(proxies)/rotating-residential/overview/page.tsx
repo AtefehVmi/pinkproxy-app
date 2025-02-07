@@ -1,6 +1,7 @@
 import TransactionsTable from "@/modules/Overview/TransactionsTable";
 import TrafficLeftCard from "@/modules/Overview/TrafficLeftCard";
 import TrafficUsage from "@/modules/Shared/TrafficUsage";
+import { ProductIdEnum } from "@/constants/enums";
 
 const Overview = () => {
   return (
@@ -15,7 +16,7 @@ const Overview = () => {
       </div>
 
       <div className="mt-10">
-        <TransactionsTable />
+        <TransactionsTable product={ProductIdEnum.ROTATING_RESIDENTIAL} />
       </div>
     </div>
   );

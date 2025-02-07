@@ -9,11 +9,13 @@ import WithdrawModal from "@/components/WithdrawModal";
 import { useQuery } from "@tanstack/react-query";
 import { getReferralInfo } from "@/services/referrals";
 import { QUERY_KEYS } from "@/constants/keys";
+import Link from "next/link";
+import Loader from "@/components/Loader";
 
 const EarnedBalance = () => {
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
 
-  const { data: referrals } = useQuery({
+  const { data: referrals, isLoading } = useQuery({
     queryKey: QUERY_KEYS.REFERRAL_INFO,
     queryFn: () => getReferralInfo(),
   });
@@ -21,13 +23,15 @@ const EarnedBalance = () => {
   return (
     <div className="bg-white flex flex-col">
       <p className="text-lg leading-[18px] font-medium pt-[30px] px-[30px]">
-        Earned balance
+        Current balance
       </p>
 
       <div className="mt-[14px] flex items-center justify-between px-[30px]">
         <div className="flex items-center gap-[10px]">
           <WalletIcon />
-          <p className="text-[28px] leading-7 font-medium">162.3 $</p>
+          <p className="flex items-center text-[28px] leading-7 font-medium">
+            ${isLoading ? <Loader /> : referrals?.balance}
+          </p>
         </div>
 
         <Button onClick={onOpen} variant="primary" className="!px-[18px] !py-3">
@@ -46,7 +50,9 @@ const EarnedBalance = () => {
         </div>
 
         <div className="flex gap-[10px] items-center cursor-pointer">
-          <TextSmall className="text-grey">Learn more</TextSmall>
+          <Link href={"https://digiproxy.cc/referrals"} target="_blank">
+            <TextSmall className="text-grey">Learn more</TextSmall>
+          </Link>
           <ChevronRight />
         </div>
       </div>
@@ -55,8 +61,8 @@ const EarnedBalance = () => {
 
       <div className="flex gap-[30px] items-center p-[30px]">
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[22px] leading-[22px] font-medium">
-            {referrals?.purchases.amount || 0}$
+          <p className="flex items-center text-[22px] leading-none font-medium">
+            ${isLoading ? <Loader /> : referrals?.purchases.amount ?? 0}
           </p>
           <TextSmall className="text-grey">Total Earned</TextSmall>
         </div>
@@ -64,8 +70,8 @@ const EarnedBalance = () => {
         <div className="bg-borderColor w-[1px] h-full"></div>
 
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[22px] leading-[22px] font-medium">
-            {referrals?.purchases.first || 0}
+          <p className="flex items-center text-[22px] leading-none font-medium">
+            {isLoading ? <Loader /> : referrals?.purchases.first ?? 0}
           </p>
           <TextSmall className="text-grey">Unique Purchases</TextSmall>
         </div>
@@ -73,8 +79,8 @@ const EarnedBalance = () => {
         <div className="bg-borderColor w-[1px] h-full"></div>
 
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[22px] leading-[22px] font-medium">
-            {referrals?.registrations || 0}
+          <p className="flex items-center text-[22px] leading-none font-medium">
+            {isLoading ? <Loader /> : referrals?.registrations ?? 0}
           </p>
           <TextSmall className="text-grey">Referrals</TextSmall>
         </div>

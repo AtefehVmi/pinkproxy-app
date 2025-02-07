@@ -17,10 +17,11 @@ const EnterprisePlan = () => {
         </div>
       </div>
 
-
       <Link
-        href={ROUTES.ROTATING_RESIDENTIAL_CONFIGURATOR}
-        className="rounded-[6px] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80" >
+        href={ROUTES.TELEGRAM}
+        target="_blank"
+        className="rounded-md px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80"
+      >
         Get custom solution
       </Link>
     </div>

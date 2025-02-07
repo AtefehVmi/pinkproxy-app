@@ -19,4 +19,7 @@ export const ROUTES = {
   IPV6_DATACENTER_PLANS: "/datacenter-ipv6/plans",
   DATACENTER_PLANS: "/datacenter-ipv4/plans",
   CART: "/cart",
+
+  //
+  TELEGRAM: "https://t.me/handsomewife",
 };

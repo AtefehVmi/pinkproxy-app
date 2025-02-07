@@ -1,10 +1,65 @@
+"use client";
 import Button from "@/components/Button";
 import DownloadIcon from "public/icons/download-fill.svg";
 import CopyIcon from "public/icons/checkbox-multiple-blank-fill.svg";
+import { Order } from "@/services/user/models";
+import { useEffect, useState } from "react";
+import { changeProxyType } from "../../services/Api";
+import { toast } from "react-toastify";
 
-const ExpandedRows = () => {
+const portMap = {
+  HTTPS: "HTTP / HTTPS",
+  SOCKS5: "SOCKS5",
+};
+
+const ExpandedRows = ({ details }: { details: Order }) => {
+  const port = (details?.product?.plan?.port ||
+    details?.product?.info?.port ||
+    "HTTPS") as "HTTPS" | "SOCKS5";
+
+  const [copyIsSuccess, setCopyIsSuccess] = useState(false);
+  const [downloadIsSuccess, setDownloadIsSuccess] = useState(false);
+
+  const handleChangeType = (type: string) => {
+    changeProxyType(details.id, type).then((resp) => {
+      if (resp.error) {
+        return toast.error(resp.message);
+      }
+      toast.success("Proxy Type Changed");
+    });
+  };
+
+  const handleDownload = () => {
+    if (!details.product.proxies) return;
+    const proxies = details.product.proxies;
+    const proxiesList = [proxies];
+    const blob = new Blob(proxiesList, { type: "text/plain" });
+
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "DigiProxy-Proxies.txt";
+    a.click();
+    a.remove();
+
+    setDownloadIsSuccess(true);
+    let timeoutId = setTimeout(() => {
+      setDownloadIsSuccess(false);
+    }, 5000);
+  };
+
+  const handleCopy = () => {
+    if (!details.product.proxies) return;
+    const proxies = details.product.proxies;
+    window.navigator.clipboard.writeText(proxies).then(() => {
+      setCopyIsSuccess(true);
+    });
+    let timeoutId = setTimeout(() => {
+      setCopyIsSuccess(false);
+    }, 5000);
+  };
+
   return (
-    <div className="">
+    <div>
       <div className="bg-borderColor h-px mt-[22px]"></div>
 
       <div className="mt-[22px] flex flex-col gap-3">
@@ -12,26 +67,42 @@ const ExpandedRows = () => {
           Protocol type
         </p>
         <div className="w-full flex gap-2.5">
-          <Button className="w-1/2">HTTP / HTTPS</Button>
-          <Button variant="ghost" className="w-1/2">
+          <Button
+            variant={port === "HTTPS" ? "primary" : "ghost"}
+            onClick={() => handleChangeType("http|https")}
+            className="w-1/2"
+          >
+            HTTP / HTTPS
+          </Button>
+          <Button
+            variant={port === "SOCKS5" ? "primary" : "ghost"}
+            onClick={() => handleChangeType("socks5")}
+            className="w-1/2"
+          >
             SOCKS5
           </Button>
         </div>
       </div>
 
       <div className="mt-[22px] rounded border border-borderColor px-4 py-3">
-        <p className="text-base text-grey font-medium">
-          host:digi:exmaple:proxy
-        </p>
+        {details?.product.proxies?.split("\n").map((proxy, index) => (
+          <p key={index} className="text-base text-grey font-medium">
+            {proxy}
+          </p>
+        ))}
       </div>
 
       <div className="flex justify-between mt-[22px]">
         <div className="flex gap-3.5">
-          <Button variant="tertiary" Icon={DownloadIcon}>
-            Download
+          <Button
+            variant="tertiary"
+            Icon={DownloadIcon}
+            onClick={handleDownload}
+          >
+            {downloadIsSuccess ? "Downloaded!" : "Download"}
           </Button>
-          <Button variant="tertiary" Icon={CopyIcon}>
-            Copy
+          <Button variant="tertiary" Icon={CopyIcon} onClick={handleCopy}>
+            {copyIsSuccess ? "Copied!" : "Copy"}
           </Button>
         </div>
         <div className="flex gap-3.5">

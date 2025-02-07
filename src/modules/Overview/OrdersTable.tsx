@@ -2,9 +2,14 @@
 
 import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AdvancedOrdersTable from "./AdvancedOrdersTable";
 import FlagIcon from "public/icons/flag.svg";
+import { Order } from "@/services/user/models";
+import { QUERY_KEYS } from "@/constants/keys";
+import { ProductIdEnum } from "@/constants/enums";
+import { useQuery } from "@tanstack/react-query";
+import { getOrders } from "@/services/user";
 
 const dateOptions = [{ label: "10.08.24", value: "10.08.24" }];
 const periodOptions = [{ label: "1 month ago", value: "1 month" }];
@@ -79,21 +84,34 @@ const ordersHistory = [
   },
 ];
 
-const OrdersTable = () => {
+const OrdersTable = ({ productId }: { productId: ProductIdEnum }) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null);
-  const [filteredOrders, setFilteredOrders] = useState(ordersHistory);
+  const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.TRANSACTIONS,
+    queryFn: () => getOrders(),
+    select: (data) =>
+      data.filter((order) =>
+        productId ? order.product.id === productId : true
+      ),
+  });
+
+  useEffect(() => {
+    setFilteredOrders(data ?? []);
+  }, [data]);
 
   const handleApplyFilters = () => {
-    let filterData = [...ordersHistory];
+    let filterData = data ?? [];
 
     if (selectedDate)
-      filterData = filterData.filter((order) => order.date === selectedDate);
+      filterData = filterData.filter((order) => order.created === selectedDate);
 
     if (selectedStatus)
-      filterData = filterData.filter(
-        (order) => order.status.toLowerCase() === selectedStatus.toLowerCase()
+      filterData = filterData.filter((order) =>
+        selectedStatus === "pending" ? order.status === 0 : order.status === 1
       );
 
     setFilteredOrders(filterData);
@@ -103,13 +121,13 @@ const OrdersTable = () => {
     setSelectedDate(null);
     setSelectedPeriod(null);
     setSelectedStatus(null);
-    setFilteredOrders(ordersHistory);
+    setFilteredOrders(data ?? []);
   };
 
   return (
     <div className="grid grid-cols-7 gap-5 mt-10">
       <div className="col-span-5">
-        <AdvancedOrdersTable ordersHistory={filteredOrders} />
+        <AdvancedOrdersTable orders={filteredOrders} />
       </div>
 
       <div className="bg-white col-span-2 p-6 h-fit flex flex-col gap-[30px]">

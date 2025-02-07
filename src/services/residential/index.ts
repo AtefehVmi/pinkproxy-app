@@ -9,12 +9,15 @@ export async function getBudgetResidentialPackages(): Promise<
   {
     amount: number;
     price: number;
+    discount: number;
   }[]
 > {
   return await instance.get(`/products/budget/packages`);
 }
 
-export async function getBudgetResidentialCountries(): Promise<BudgetResidentialCountry[]> {
+export async function getBudgetResidentialCountries(): Promise<
+  BudgetResidentialCountry[]
+> {
   return await instance.get("/products/budget-resi/countries");
 }
 
@@ -27,4 +30,4 @@ export async function generateBudgetResidential(payload: {
   lifetime: number;
 }): Promise<any> {
   return await instance.post("/products/budget-resi/generate", payload);
-};
+}

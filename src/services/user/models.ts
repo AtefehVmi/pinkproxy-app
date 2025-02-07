@@ -1,3 +1,40 @@
+export type User = {
+  id: number;
+  role: number;
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  registered: string;
+  balance: number;
+  referral_balance?: number;
+  tfa: boolean;
+  tfaType: string;
+
+  token?: string;
+  discount?: number;
+  provider?: string;
+
+  residential?: {
+    username: string;
+    password: string;
+  };
+
+  premium_residential?: {
+    username: string;
+    password: string;
+  };
+
+  budget_residential?: {
+    username: string;
+    password: string;
+  };
+
+  orders?: {
+    count: number;
+    amount: number;
+  };
+};
+
 export type Transaction = {
   account: any;
   amount: any;
@@ -14,6 +51,7 @@ export type ProxyPlan = {
   id: string;
   location: number;
   quantity: number;
+  port?: "HTTP" | "SOCKS5";
   productType: string;
 };
 

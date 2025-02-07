@@ -16,10 +16,15 @@ import CryptoIcon from "public/icons/crypto.svg";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Chevron from "public/icons/chevron-right.svg";
 import { useDebounce } from "use-debounce";
-import { estimatePrice as estimatePriceAPI, purchase as purchaseAPI } from "@/services/Api";
+import {
+  estimatePrice as estimatePriceAPI,
+  purchase as purchaseAPI,
+} from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import { toast } from "react-toastify";
 import { ROUTES } from "@/constants/routes";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const features = [
   "Precise Geo-Targeting",
@@ -41,12 +46,10 @@ const paymentOptions: Option<string>[] = [
     label: "Crypto",
     value: "crypto",
     icon: <CryptoIcon />,
-  }
+  },
 ];
 
-
 const Cart = () => {
-
   const router = useRouter();
   const [promocode, setPromocode] = useState("");
   const [debouncedPromoCode] = useDebounce(promocode, 500);
@@ -56,26 +59,36 @@ const Cart = () => {
   //------------------------------------------------------------------------------
 
   const searchparams = useSearchParams();
+  let productId: number = 0;
+  if (searchparams.has("productId")) {
+    productId = parseInt(searchparams.get("productId")!);
+  }
+  const productAmount =
+    searchparams.has("productAmount") &&
+    parseInt(searchparams.get("productAmount")!);
 
-  const productId = searchparams.has("productId") && parseInt(searchparams.get("productId")!);
-  const productAmount = searchparams.has("productAmount") && parseInt(searchparams.get("productAmount")!);
-
-  const product = productId ? ({
-    id: productId,
-    amount: productAmount || 1
-  }) : undefined;
+  const product = productId
+    ? {
+        id: productId,
+        amount: productAmount || 1,
+      }
+    : undefined;
 
   const planId = searchparams.get("planId");
   const protocol = searchparams.get("protocol");
-  const quantity = searchparams.has("quantity") && parseInt(searchparams.get("quantity")!);
-  const location = searchparams.has("location") && parseInt(searchparams.get("location")!);
+  const quantity =
+    searchparams.has("quantity") && parseInt(searchparams.get("quantity")!);
+  const location =
+    searchparams.has("location") && parseInt(searchparams.get("location")!);
 
-  const plan = planId ? ({
-    id: planId,
-    quantity: quantity || 1,
-    location: location || undefined,
-    ...(protocol !== null && { port: protocol })
-  }) : undefined;
+  const plan = planId
+    ? {
+        id: planId,
+        quantity: quantity || 1,
+        location: location || undefined,
+        ...(protocol !== null && { port: protocol }),
+      }
+    : undefined;
 
   //-------------------------------------------------------------------------------
 
@@ -89,52 +102,55 @@ const Cart = () => {
     fetchEstimate({
       plan,
       product,
-      promocode: debouncedPromoCode
+      promocode: debouncedPromoCode,
     });
   }, [debouncedPromoCode]);
 
-
   //-------------------------------------------------------------------------------
 
-  const {
-    loading: purchaseLoading,
-    fetch: purchase,
-  } = useFetch(purchaseAPI, false, { toastOnError: true });
+  const { loading: purchaseLoading, fetch: purchase } = useFetch(
+    purchaseAPI,
+    false,
+    { toastOnError: true }
+  );
 
   const handlePurchase = () => {
     purchase({
       plan,
       product,
       promocode: debouncedPromoCode,
-      method: paymentMethod
+      method: paymentMethod,
     }).then((res) => {
       if (res?.error) {
         toast.error(res.message);
-      }
-      else {
+      } else {
         toast.success(res.message);
         router.replace(ROUTES.DASHBOARD);
       }
-    })
-  }
+    });
+  };
 
   //-------------------------------------------------------------------------------
 
-
   const discount = (estimatePrice?.final ?? 0) - (estimatePrice?.original ?? 0);
 
-  let productName = ""
+  let productName = "";
 
   switch (productId) {
-    case ProductIdEnum.ROTATING_RESIDENTIAL: productName = "Rotating Residential"
+    case ProductIdEnum.ROTATING_RESIDENTIAL:
+      productName = "Rotating Residential";
       break;
-    case ProductIdEnum.STATIC_RESIDENTIAL: productName = "Static Residential"
+    case ProductIdEnum.STATIC_RESIDENTIAL:
+      productName = "Static Residential";
       break;
-    case ProductIdEnum.DATACENTER: productName = "IPv4 Datacenter"
+    case ProductIdEnum.DATACENTER:
+      productName = "IPv4 Datacenter";
       break;
-    case ProductIdEnum.IPV6_DATACENTER: productName = "IPv6 Datacenter"
+    case ProductIdEnum.IPV6_DATACENTER:
+      productName = "IPv6 Datacenter";
       break;
-    case ProductIdEnum.LTE_MOBILE: productName = "LTE Mobile"
+    case ProductIdEnum.LTE_MOBILE:
+      productName = "LTE Mobile";
       break;
     default:
       break;
@@ -142,12 +158,12 @@ const Cart = () => {
 
   return (
     <div className="flex justify-center items-stretch">
-      <Link
-        href="#"
+      <Button
+        onClick={() => router.back()}
         className="hidden md:inline-block rotate-180 h-fit w-fit hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
       >
         <Chevron />
-      </Link>
+      </Button>
       <div className="grid grid-cols-3 gap-5">
         <div className="col-span-3 lg:col-span-2">
           <div className="flex flex-col gap-10">
@@ -171,7 +187,8 @@ const Cart = () => {
                 variant="fill"
                 value={paymentMethod}
                 onChange={({ value }) => setPaymentMethod(value)}
-                options={paymentOptions} />
+                options={paymentOptions}
+              />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -186,18 +203,11 @@ const Cart = () => {
                       /GB
                     </p>
                   </div>
-                  <p className="text-lg leading-[18px] font-medium text-grey">
-                    $200.20 per 50 GB
-                  </p>
                 </div>
                 <div className="flex flex-col gap-5">
                   <Text>
                     Reliable access for low-mid volume, limited data tasks
                   </Text>
-
-                  <div className="bg-tertiary p-[10px] text-sm leading-[14px] font-medium text-grey text-center">
-                    Save: 20% ($10)
-                  </div>
                 </div>
               </div>
 
@@ -223,19 +233,21 @@ const Cart = () => {
               <div className="flex flex-col gap-5">
                 <div className="flex gap-2 text-right items-center justify-between">
                   <TextSmall>Product</TextSmall>
-                  <TextSmall className="text-grey">
-                    {productName}
-                  </TextSmall>
+                  <TextSmall className="text-grey">{productName}</TextSmall>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <TextSmall>Amount</TextSmall>
-                  <TextSmall className="text-grey">{productAmount ?? 0} GB</TextSmall>
+                  <TextSmall className="text-grey">
+                    {productAmount ?? 0}
+                  </TextSmall>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <TextSmall>Price</TextSmall>
-                  <TextSmall className="text-grey">{estimatePrice?.original?.toFixed(2) ?? 0} $</TextSmall>
+                  <TextSmall className="text-grey">
+                    {estimatePrice?.original?.toFixed(2) ?? 0} $
+                  </TextSmall>
                 </div>
               </div>
             </div>
@@ -253,7 +265,11 @@ const Cart = () => {
               <div className="flex flex-col gap-5">
                 <div className="flex items-center justify-between">
                   <TextSmall>Discount</TextSmall>
-                  <TextSmall className="text-grey">{`${discount?.toFixed(2)}$ (${estimatePrice?.promocode?.discount?.value ?? 0}%)`}</TextSmall>
+                  <TextSmall className="text-grey">{`${discount?.toFixed(
+                    2
+                  )}$ (${
+                    estimatePrice?.promocode?.discount?.value ?? 0
+                  }%)`}</TextSmall>
                 </div>
               </div>
             </div>
@@ -261,8 +277,12 @@ const Cart = () => {
           <div className="flex flex-col gap-5">
             <div className="flex gap-2 items-end justify-between">
               <TextSmall className="text-grey">Final price</TextSmall>
-              {estimateLoading ? <Loader /> : (
-                <p className="text-[28px] leading-7 font-medium">{`$${estimatePrice?.final?.toFixed(2) ?? 0}`}</p>
+              {estimateLoading ? (
+                <Loader />
+              ) : (
+                <p className="text-[28px] leading-7 font-medium">{`$${
+                  estimatePrice?.final?.toFixed(2) ?? 0
+                }`}</p>
               )}
             </div>
 
@@ -270,7 +290,8 @@ const Cart = () => {
               loading={purchaseLoading}
               onClick={handlePurchase}
               className="py-4"
-              variant="primary">
+              variant="primary"
+            >
               Purchase
             </Button>
           </div>

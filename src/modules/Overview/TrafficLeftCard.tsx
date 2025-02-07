@@ -6,6 +6,7 @@ import TextSmall from "@/components/TextSmall";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getResidentialDetails } from "@/services/residential";
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import ChevronRightIcon from "public/icons/chevron-right.svg";
 
 const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
@@ -41,16 +42,17 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
       <ProgressBar className="mt-[30px]" progress={70} />
 
       <div className="bg-active p-3.5 mt-5 flex justify-between items-center">
-        <TextSmall>Auto renewal</TextSmall>
+        <TextSmall>Auto Topup</TextSmall>
         <div className="flex gap-[10px]">
-          <TextSmall className="text-grey">24 $ / Month</TextSmall>
+          <TextSmall className="text-grey">$ 0 / Month</TextSmall>
           <ChevronRightIcon />
         </div>
       </div>
-
-      <Button variant="tertiary" className="mt-[52px]">
-        Buy more
-      </Button>
+      <Link href={"./plans"} className="w-full">
+        <Button variant="tertiary" className="w-full mt-[52px]">
+          Buy more
+        </Button>
+      </Link>
     </div>
   );
 };

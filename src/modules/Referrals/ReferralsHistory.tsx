@@ -1,4 +1,8 @@
+"use client";
 import TextSmall from "@/components/TextSmall";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getReferralEarns } from "@/services/referrals";
+import { useQuery } from "@tanstack/react-query";
 import Profile from "public/icons/account-circle-fill.svg";
 
 const referrals = [
@@ -32,50 +36,42 @@ const referrals = [
 ];
 
 const ReferralsHistory = () => {
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.REFERRAL_EARNED_HISTORY,
+    queryFn: () => getReferralEarns(),
+  });
+
   return (
-    <div className="flex flex-col gap-[14px]">
-      <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white">
+    <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-5 px-5 pt-6 pb-3.5 bg-white">
         <h3 className="text-lg leading-[18px] font-medium">Referral list</h3>
 
-        <div className="flex justify-between">
-          <div className="flex items-center gap-[80px]">
-            <p className="text-sm leading-[14px] font-medium text-grey">ID</p>
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              Username
-            </p>
-            <p className="text-sm leading-[14px] font-medium text-grey">Date</p>
-          </div>
-          <div className="flex items-center gap-[42px]">
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              Percent
-            </p>
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              Percent
-            </p>
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              Amount
-            </p>
-          </div>
+        <div className="grid grid-cols-12 text-sm leading-none font-medium text-grey">
+          <p className="col-span-2">Username</p>
+          <p className="col-span-8">Register Date</p>
+          <p># Of Purchase</p>
+          <p>Earned</p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-[14px]">
-        {referrals.map((item, index) => (
-          <div key={index} className="bg-white p-5 flex justify-between">
-            <div className="flex items-center gap-10">
-              <TextSmall>{item.id}</TextSmall>
-              <div className="flex items-center gap-[14px]">
-                <item.profile />
-                <TextSmall>{item.username}</TextSmall>
-              </div>
-              <TextSmall className="text-grey">{item.date}</TextSmall>
+      <div className="flex flex-col gap-3.5">
+        {!(data && data?.length) && (
+          <div className="flex items-center justify-center py-10 bg-white">
+            No Earnings Yet!
+          </div>
+        )}
+        {data?.map((item, index) => (
+          <div key={index} className="bg-white p-5 grid grid-cols-12">
+            <div className="flex items-center gap-3.5 col-span-2">
+              <Profile />
+              <TextSmall>{item.email}</TextSmall>
             </div>
+            <TextSmall className="text-grey col-span-8">
+              {new Date(+item.register).toLocaleDateString()}
+            </TextSmall>
 
-            <div className="flex items-center gap-[50px]">
-              <TextSmall>{item.percentAmount}$</TextSmall>
-              <TextSmall className="text-primary">{item.percent}%</TextSmall>
-              <TextSmall>{item.amount}$</TextSmall>
-            </div>
+            <TextSmall>{item.count}</TextSmall>
+            <TextSmall>${item.total.toFixed(3)}</TextSmall>
           </div>
         ))}
       </div>

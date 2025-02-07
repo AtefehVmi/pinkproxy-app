@@ -5,13 +5,11 @@ const options = [
   { label: "Overview", value: "overview" },
   { label: "Generator", value: "generator" },
   { label: "Plans", value: "plans" },
-  { label: "Documentation", value: "documentation" },
 ];
 
 const ProxiesLayout: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
-
   return (
     <>
       <NavTabs options={options} />

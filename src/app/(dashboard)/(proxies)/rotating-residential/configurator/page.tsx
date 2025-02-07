@@ -11,6 +11,9 @@ import Button from "@/components/Button";
 import Chevron from "public/icons/chevron-right.svg";
 import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { estimatePrice } from "@/services/Api";
 
 const features = [
   "Precise Geo-Targeting",
@@ -24,12 +27,19 @@ const features = [
 
 const Configurator = () => {
   const [gigRange, setGigRange] = useState([1]);
+  const { data: prices, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.ESTIMATE(ProductIdEnum.ROTATING_RESIDENTIAL, 1),
+    queryFn: () =>
+      estimatePrice({
+        product: { id: ProductIdEnum.ROTATING_RESIDENTIAL, amount: 1 },
+      }),
+  });
 
   function onChangeGig(values: number[]) {
     setGigRange(values);
-  };
+  }
 
-  const max = (gigRange[0] < 1000) ? 1000 : gigRange[0];
+  const max = gigRange[0] < 1000 ? 1000 : gigRange[0];
 
   return (
     <div className="flex items-start justify-center">
@@ -63,21 +73,27 @@ const Configurator = () => {
               value={gigRange[0]}
               placeholder="Enter value"
               onChange={({ value }) => {
+                if (value && value > 5000) {
+                  return;
+                }
                 if (value) {
                   setGigRange([value]);
-                }
-                else setGigRange([1]);
+                } else setGigRange([1]);
               }}
-              endAdornment={<span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">GB</span>}
+              endAdornment={
+                <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">
+                  GB
+                </span>
+              }
             />
 
             <div className="flex flex-col flex-grow items-center gap-2 mt-[30px]">
               <div className="w-full h-auto">
                 <Range
                   onChange={onChangeGig}
-                  values={gigRange}
+                  values={gigRange[0] > 1000 ? [1000] : gigRange}
                   min={1}
-                  max={max}
+                  max={1000}
                   renderTrack={({ props, children }) => {
                     const percentage = ((gigRange[0] - 1) / (max - 1)) * 100; // Calculate the percentage of the filled track
                     return (
@@ -114,7 +130,7 @@ const Configurator = () => {
                 </p>
 
                 <p className="text-sm leading-[14px] font-medium text-primary">
-                  {`${max} GB`}
+                  {`1000 GB`}
                 </p>
               </div>
             </div>
@@ -128,23 +144,21 @@ const Configurator = () => {
                 Custom plan details
               </h4>
               <div className="flex items-end">
-                <p className="text-[28px] leading-7 font-medium">$2.79</p>
+                <p className="text-[28px] leading-7 font-medium">
+                  ${prices?.final ?? "Loading"}
+                </p>
                 <p className="text-lg leading-[18px] font-medium text-grey">
                   /GB
                 </p>
               </div>
               <p className="text-lg leading-[18px] font-medium text-grey">
-                $200.20 per 50 GB
+                ${(prices?.final ?? 0) * 50} per 50 GB
               </p>
             </div>
             <div className="flex flex-col gap-5">
               <Text>
                 Reliable access for low-mid volume, limited data tasks
               </Text>
-
-              <div className="bg-tertiary p-[10px] text-sm leading-[14px] font-medium text-grey">
-                Save: 20% ($10)
-              </div>
             </div>
           </div>
 
@@ -162,11 +176,12 @@ const Configurator = () => {
             pathname: ROUTES.CART,
             query: {
               productId: ProductIdEnum.ROTATING_RESIDENTIAL,
-              productAmount: gigRange[0]
-            }
+              productAmount: gigRange[0],
+            },
           }}
           variant="primary"
-          className="min-w-full">
+          className="min-w-full"
+        >
           Continue
         </Button>
       </div>

@@ -5,15 +5,50 @@ import InputText from "@/components/InputText";
 import Text from "@/components/Text";
 import TextSmall from "@/components/TextSmall";
 import cn from "@/utils/cn";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PencilIcon from "public/icons/pencil-fill.svg";
+import UseMe from "@/services/hooks/UseMe";
+import { disableEmailTFA, enableEmailTFA } from "@/services/user";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const Security = () => {
   const [values, setValues] = useState({
     password: "mockPassword123",
   });
 
-  const [isenabled, setIsenabled] = useState(false);
+  const { user } = UseMe();
+  const [mailTfa, setMailTfa] = useState(false);
+
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (user?.tfaType === "mail") {
+      setMailTfa(true);
+    }
+  }, [user]);
+
+  const handleToggleTfa = (value: boolean) => {
+    setMailTfa(value);
+    if (value) {
+      enableEmailTFA().then((resp) => {
+        if (resp.error) {
+          return toast.error(resp.message);
+        }
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROFILE });
+        toast.success(resp.message);
+      });
+    } else {
+      disableEmailTFA().then((resp) => {
+        if (resp.error) {
+          return toast.error(resp.message);
+        }
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROFILE });
+        toast.success(resp.message);
+      });
+    }
+  };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -33,7 +68,7 @@ const Security = () => {
         <div className="flex justify-between mt-[30px]">
           <div className="flex flex-col gap-2">
             <TextSmall>Password</TextSmall>
-            <Text>DigiProxy delivers versatile proxy solutions</Text>
+            <Text>Change your password</Text>
           </div>
           <InputText
             type="password"
@@ -59,31 +94,31 @@ const Security = () => {
           <div className="flex justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Email confirmation</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <Text>An Email will be sent to you each time you log in</Text>
             </div>
 
             <div className="flex gap-[10px] bg-active rounded-md p-2">
               <button
-                onClick={() => setIsenabled(true)}
+                onClick={() => handleToggleTfa(true)}
                 className={cn(
                   "py-3 text-base leading-4 font-semibold px-[18px] rounded-md",
-                  isenabled
+                  mailTfa
                     ? "bg-white border border-borderColor text-black"
                     : "text-grey"
                 )}
               >
-                Enable
+                Enabled
               </button>
               <button
-                onClick={() => setIsenabled(false)}
+                onClick={() => handleToggleTfa(false)}
                 className={cn(
                   "py-3 text-base leading-4 font-semibold px-[18px] rounded-md",
-                  !isenabled
+                  !mailTfa
                     ? "bg-white border border-borderColor text-black"
                     : "text-grey"
                 )}
               >
-                Disable
+                Disabled
               </button>
             </div>
           </div>

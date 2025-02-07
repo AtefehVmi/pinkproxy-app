@@ -114,6 +114,7 @@ export async function getRotatingResidentialPackages(): Promise<
   {
     amount: number;
     price: number;
+    discount: number;
   }[]
 > {
   return await instance.get(`/products/residential/packages`);
@@ -121,6 +122,12 @@ export async function getRotatingResidentialPackages(): Promise<
 
 export async function getProxiesData(): Promise<ProxyData[]> {
   return await instance.get(`/products/servers/available`);
+}
+
+export async function changeProxyType(id: number, type: string): Promise<any> {
+  return await instance.post(`/payments/order/${id}/change-type`, {
+    type,
+  });
 }
 
 export async function purchase(payload: {
@@ -168,13 +175,16 @@ export async function estimatePrice(payload: {
   return await instance.post(`/products/price`, payload);
 }
 
-
 export async function getLTEProxyCountries(): Promise<string[]> {
   const { data } = await instance.get(`/products/lte/available`);
   return data;
-};
+}
 
-export async function getLTEProxyOptionsByCountry(country: string): Promise<LTEProxyOption[]> {
-  const { data } = await instance.get(`/products/lte/available?country=${country}`);
+export async function getLTEProxyOptionsByCountry(
+  country: string
+): Promise<LTEProxyOption[]> {
+  const { data } = await instance.get(
+    `/products/lte/available?country=${country}`
+  );
   return data;
-};
+}

@@ -1,7 +1,7 @@
 import { instance } from "../Api";
-import { Order, Transaction } from "./models";
+import { Order, Transaction, User } from "./models";
 
-export async function getProfile(): Promise<any> {
+export async function getProfile(): Promise<User> {
   return await instance.get("/accounts/me");
 }
 
@@ -11,4 +11,12 @@ export async function getTransactions(): Promise<Array<Transaction>> {
 
 export async function getOrders(): Promise<Array<Order>> {
   return await instance.get("/accounts/orders");
+}
+
+export async function enableEmailTFA(): Promise<any> {
+  return await instance.post("/accounts/tfa/mail/enable");
+}
+
+export async function disableEmailTFA(): Promise<any> {
+  return await instance.post("/accounts/tfa/mail/disable");
 }

@@ -5,13 +5,17 @@ import Button from "@/components/Button";
 import InputText from "@/components/InputText";
 import Text from "@/components/Text";
 import TextSmall from "@/components/TextSmall";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getProfile } from "@/services/user";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
-const languageOptions = [{ label: "English(ENG)", value: "ENG" }];
+const languageOptions = [{ label: "English (EN)", value: "ENG" }];
 
 const currencyOptions = [{ label: "USD ($)", value: "USD" }];
 
-const timeFormatOptions = [{ label: "24H (23:00)", value: "24H" }];
+const timeFormatOptions = [{ label: "Local Format", value: "24H" }];
+
 const General = () => {
   const [selectedlanguage, setSelectedlanguage] = useState<string | null>(
     languageOptions[0].value
@@ -24,6 +28,12 @@ const General = () => {
   const [selectedTimeForamt, setSelectedTimeForamt] = useState<string | null>(
     timeFormatOptions[0].value
   );
+
+  const { data: user } = useQuery({
+    queryKey: QUERY_KEYS.PROFILE,
+    queryFn: () => getProfile(),
+  });
+
   return (
     <div className="bg-white max-w-880 mx-auto">
       <div className="flex flex-col p-[30px] w-full">
@@ -32,22 +42,24 @@ const General = () => {
         <div className="flex flex-col mt-[30px] gap-[30px]">
           <div className="flex justify-between items-center">
             <div className="flex flex-col gap-2">
-              <TextSmall>Account username</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <TextSmall>Email</TextSmall>
             </div>
             <InputText
-              placeholder="Username"
+              readOnly
+              value={user?.email}
+              placeholder="Email"
               className="placeholder:text-black w-[20rem]"
             />
           </div>
 
           <div className="flex justify-between items-center">
             <div className="flex flex-col gap-2">
-              <TextSmall>Email</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <TextSmall>Full Name</TextSmall>
             </div>
             <InputText
-              placeholder="example@gmail.com"
+              readOnly
+              value={`${user?.firstName} ${user?.lastName}`}
+              placeholder="Full Name"
               className="placeholder:text-black w-[20rem]"
             />
           </div>
@@ -72,7 +84,7 @@ const General = () => {
           <div className="flex justify-between items-center">
             <div className="flex flex-col gap-2">
               <TextSmall>Currency</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <Text>We will use this as your currency for payments</Text>
             </div>
             <Autocomplete
               options={currencyOptions}

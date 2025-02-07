@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { generateLink, getReferralInfo } from "@/services/referrals";
 import { useState } from "react";
+import Link from "next/link";
 
 const HowItWorks = () => {
   const [copied, setCopied] = useState(false);
@@ -18,14 +19,6 @@ const HowItWorks = () => {
     queryKey: QUERY_KEYS.REFERRAL_INFO,
     queryFn: () => getReferralInfo(),
   });
-  const link = referrals?.link;
-
-  const { data: fallbackReferrals, isLoading: isFallbackLoading } = useQuery({
-    queryKey: QUERY_KEYS.FALLBACK_REFERRAL_INFO,
-    queryFn: () => generateLink(),
-    enabled: !isLoading && !referrals,
-  });
-  const finalLink = link || fallbackReferrals?.link;
 
   const handleCopy = async (value: string) => {
     try {
@@ -48,7 +41,9 @@ const HowItWorks = () => {
           combine.
         </Text>
         <div className="flex gap-[10px] items-center mt-5 cursor-pointer">
-          <TextSmall className="text-deepRed">Learn more</TextSmall>
+          <Link href={"https://digiproxy.cc/referrals"} target="_blank">
+            <TextSmall className="text-deepRed">Learn more</TextSmall>
+          </Link>
           <ChevronRight />
         </div>
       </div>
@@ -64,9 +59,9 @@ const HowItWorks = () => {
               readOnly
               type="text"
               value={
-                isLoading || isFallbackLoading
+                isLoading
                   ? "loading"
-                  : `https://digiproxy.cc/?r=${link || finalLink}`
+                  : `https://digiproxy.cc/?r=${referrals?.link}`
               }
               placeholder="www.digiproxy/referral/link/example"
               className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4 pr-12" // Added padding for the GB text
@@ -82,9 +77,9 @@ const HowItWorks = () => {
           className="flex items-center justify-center !py-3 !px-[18px] !gap-[6px]"
           Icon={CopyIcon}
           onClick={() =>
-            handleCopy(`https://digiproxy.cc/r/${link || finalLink}`)
+            handleCopy(`https://digiproxy.cc/?r=${referrals?.link}`)
           }
-          disabled={isLoading || isFallbackLoading}
+          disabled={isLoading}
         >
           {copied ? "Copied" : "Copy link"}
         </Button>

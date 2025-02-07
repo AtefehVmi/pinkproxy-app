@@ -11,3 +11,10 @@ export type ReferralInfo = {
   };
   created: string;
 };
+
+export type ReferralEarn = {
+  email: string;
+  total: number;
+  count: string;
+  register: string;
+};
