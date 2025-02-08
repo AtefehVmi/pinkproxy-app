@@ -13,4 +13,5 @@ export const QUERY_KEYS = {
   REFERRAL_INFO: ["referral_info"],
   REFERRAL_EARNED_HISTORY: ["referral_history"],
   NOTIFICATIONS: ["notifications"],
+  NOTIFICATIONS_SETTINGS: ["notifications_settings"],
 };

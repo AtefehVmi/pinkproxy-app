@@ -66,7 +66,11 @@ const EditPasswordField = () => {
 
   return (
     <div className="relative w-[20rem] h-6">
-      <InputText type="password" value={"dummyvalue"} className="w-[20rem]" />
+      <InputText
+        type="password"
+        defaultValue={"dummyvalue"}
+        className="w-[20rem]"
+      />
       <div className="absolute top-1/2 right-0 pe-4">
         <Modal onOpenChange={setIsOpen} open={isOpen}>
           <Modal.Trigger>
