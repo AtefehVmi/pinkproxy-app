@@ -74,3 +74,12 @@ export type Order = {
   expire: string;
   isAutorenewEnabled: boolean;
 };
+
+export type Notification = {
+  id: number;
+  type: string;
+  title: string;
+  message: string;
+  isRead: boolean;
+  created: string;
+};

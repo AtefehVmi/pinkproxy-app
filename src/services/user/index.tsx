@@ -1,8 +1,16 @@
 import { instance } from "../Api";
-import { Order, Transaction, User } from "./models";
+import { Notification, Order, Transaction, User } from "./models";
 
 export async function getProfile(): Promise<User> {
   return await instance.get("/accounts/me");
+}
+
+export async function getNotifications(): Promise<Array<Notification>> {
+  return await instance.get("/notifications");
+}
+
+export async function readAllNotifications(): Promise<{ success: boolean }> {
+  return await instance.patch("/notifications/mark-read", { all: true });
 }
 
 export async function getTransactions(): Promise<Array<Transaction>> {

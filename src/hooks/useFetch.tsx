@@ -17,7 +17,13 @@ interface FetchResult<T> {
   error: string | null;
 }
 
-function useFetch<T>(
+interface ApiResponse {
+  error?: boolean;
+  message?: string;
+  [key: string]: any;
+}
+
+function useFetch<T extends ApiResponse>(
   fetchFunction: (...args: any[]) => Promise<T>,
   shouldFetch: boolean,
   config: FetchConfig<T> = { toastOnError: false, transform: undefined },
@@ -36,6 +42,11 @@ function useFetch<T>(
       fetchFunction(...args)
         .then((data: T) => {
           setLoading(false);
+          if (toastOnError) {
+            if (data.error) {
+              return toast.error(data.message || "An error occurred");
+            }
+          }
           let transformed = data;
           if (transform) {
             transformed = transform(data);
@@ -49,7 +60,7 @@ function useFetch<T>(
             errorMessage = "Something unexpected happened, please try again";
             setError(errorMessage);
           } else {
-            const detail = err?.data?.detail || err?.response?.data?.detail;
+            const detail = err?.data?.message || err?.response?.data?.message;
             if (Array.isArray(detail)) {
               errorMessage = detail[0];
               setError(detail[0]);
