@@ -1,23 +1,18 @@
 "use client";
 
 import Button from "@/components/Button";
-import InputText from "@/components/InputText";
 import Text from "@/components/Text";
 import TextSmall from "@/components/TextSmall";
 import cn from "@/utils/cn";
 import { useEffect, useState } from "react";
-import PencilIcon from "public/icons/pencil-fill.svg";
 import UseMe from "@/services/hooks/UseMe";
 import { disableEmailTFA, enableEmailTFA } from "@/services/user";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { QUERY_KEYS } from "@/constants/keys";
+import EditPasswordField from "@/modules/Settings/EditPasswordFiled";
 
 const Security = () => {
-  const [values, setValues] = useState({
-    password: "mockPassword123",
-  });
-
   const { user } = UseMe();
   const [mailTfa, setMailTfa] = useState(false);
 
@@ -50,14 +45,6 @@ const Security = () => {
     }
   };
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setValues((prevValues) => ({
-      ...prevValues,
-      [name]: value,
-    }));
-  };
-
   return (
     <div className="bg-white max-w-880 mx-auto">
       <div className="flex flex-col p-[30px] w-full">
@@ -70,14 +57,7 @@ const Security = () => {
             <TextSmall>Password</TextSmall>
             <Text>Change your password</Text>
           </div>
-          <InputText
-            type="password"
-            className="w-[20rem]"
-            name="password"
-            value={values.password}
-            onChange={handleInputChange}
-            endAdornment={<PencilIcon />}
-          />
+          <EditPasswordField />
         </div>
 
         <div className="h-[1px] bg-borderColor my-10"></div>

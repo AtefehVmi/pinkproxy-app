@@ -28,3 +28,13 @@ export async function enableEmailTFA(): Promise<any> {
 export async function disableEmailTFA(): Promise<any> {
   return await instance.post("/accounts/tfa/mail/disable");
 }
+export async function changePassword(payload: {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  tfa?: boolean;
+  password?: string;
+  id?: string | number;
+}): Promise<any> {
+  return await instance.post("/accounts/edit", payload);
+}
