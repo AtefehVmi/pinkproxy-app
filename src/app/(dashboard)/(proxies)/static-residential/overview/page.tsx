@@ -1,3 +1,4 @@
+import { ProductIdEnum } from "@/constants/enums";
 import AdvancedFiltersCard from "@/modules/Overview/OrdersTable";
 import TrafficUsageCard from "@/modules/Overview/TrafficUsageCard";
 import RequestsCard from "@/modules/Shared/RequestsCard";
@@ -15,7 +16,7 @@ const Overview = () => {
       </div>
 
       <div className="mt-10">
-        <AdvancedFiltersCard />
+        <AdvancedFiltersCard productId={ProductIdEnum.STATIC_RESIDENTIAL} />
       </div>
     </div>
   );

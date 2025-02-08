@@ -4,7 +4,6 @@ import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import React, { useEffect, useState } from "react";
 import AdvancedOrdersTable from "./AdvancedOrdersTable";
-import FlagIcon from "public/icons/flag.svg";
 import { Order } from "@/services/user/models";
 import { QUERY_KEYS } from "@/constants/keys";
 import { ProductIdEnum } from "@/constants/enums";
@@ -14,75 +13,6 @@ import { getOrders } from "@/services/user";
 const dateOptions = [{ label: "10.08.24", value: "10.08.24" }];
 const periodOptions = [{ label: "1 month ago", value: "1 month" }];
 const statusOptions = [{ label: "Active", value: "active" }];
-
-const ordersHistory = [
-  {
-    id: 42567,
-    proxy: "DC IPv4",
-    date: "10.08.24",
-    expire: 10,
-    country: "GER",
-    countryFlag: FlagIcon,
-    ips: 20,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42565,
-    proxy: "DC IPv4",
-    date: "10.08.24",
-    expire: 10,
-    country: "GER",
-    countryFlag: FlagIcon,
-    ips: 20,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42564,
-    proxy: "DC IPv4",
-    date: "10.08.24",
-    expire: 10,
-    country: "GER",
-    countryFlag: FlagIcon,
-    ips: 20,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42563,
-    proxy: "DC IPv4",
-    date: "10.08.24",
-    expire: 10,
-    country: "GER",
-    countryFlag: FlagIcon,
-    ips: 20,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42568,
-    proxy: "DC IPv4",
-    date: "10.08.24",
-    expire: 10,
-    country: "GER",
-    countryFlag: FlagIcon,
-    ips: 20,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42569,
-    proxy: "DC IPv4",
-    date: "10.08.24",
-    expire: 10,
-    country: "GER",
-    countryFlag: FlagIcon,
-    ips: 20,
-    status: "Active",
-    amount: 200,
-  },
-];
 
 const OrdersTable = ({ productId }: { productId: ProductIdEnum }) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);

@@ -14,57 +14,6 @@ const dateOptions = [{ label: "10.08.24", value: "10.08.24" }];
 const periodOptions = [{ label: "1 month ago", value: "1 month" }];
 const statusOptions = [{ label: "Active", value: "active" }];
 
-const ordersHistory = [
-  {
-    id: 42567,
-    proxy: "Rotating Residential",
-    date: "10.08.24",
-    traffic: 12.4,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42567,
-    proxy: "Rotating Residential",
-    date: "10.08.24",
-    traffic: 12.4,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42567,
-    proxy: "Rotating Residential",
-    date: "10.08.24",
-    traffic: 12.4,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42567,
-    proxy: "Rotating Residential",
-    date: "10.08.24",
-    traffic: 12.4,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42567,
-    proxy: "Rotating Residential",
-    date: "10.08.24",
-    traffic: 12.4,
-    status: "Active",
-    amount: 200,
-  },
-  {
-    id: 42567,
-    proxy: "Rotating Residential",
-    date: "10.08.24",
-    traffic: 12.4,
-    status: "Active",
-    amount: 200,
-  },
-];
-
 const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);

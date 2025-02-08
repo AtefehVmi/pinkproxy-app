@@ -1,7 +1,5 @@
 import TextSmall from "@/components/TextSmall";
-import InfoIcon from "public/icons/information-fill.svg";
-import StickyIcon from "public/icons/sticky-note-fill.svg";
-import React, { SVGProps, useState } from "react";
+import React, { useState } from "react";
 import ChevronIcon from "public/icons/chevron-down.svg";
 import ExpandedRows from "./ExpandedRows";
 import { Order } from "@/services/user/models";

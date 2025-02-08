@@ -3,14 +3,9 @@ import Button from "@/components/Button";
 import DownloadIcon from "public/icons/download-fill.svg";
 import CopyIcon from "public/icons/checkbox-multiple-blank-fill.svg";
 import { Order } from "@/services/user/models";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { changeProxyType } from "../../services/Api";
 import { toast } from "react-toastify";
-
-const portMap = {
-  HTTPS: "HTTP / HTTPS",
-  SOCKS5: "SOCKS5",
-};
 
 const ExpandedRows = ({ details }: { details: Order }) => {
   const port = (details?.product?.plan?.port ||
@@ -42,7 +37,7 @@ const ExpandedRows = ({ details }: { details: Order }) => {
     a.remove();
 
     setDownloadIsSuccess(true);
-    let timeoutId = setTimeout(() => {
+    setTimeout(() => {
       setDownloadIsSuccess(false);
     }, 5000);
   };
@@ -53,7 +48,7 @@ const ExpandedRows = ({ details }: { details: Order }) => {
     window.navigator.clipboard.writeText(proxies).then(() => {
       setCopyIsSuccess(true);
     });
-    let timeoutId = setTimeout(() => {
+    setTimeout(() => {
       setCopyIsSuccess(false);
     }, 5000);
   };

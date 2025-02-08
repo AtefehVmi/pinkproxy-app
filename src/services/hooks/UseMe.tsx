@@ -12,7 +12,7 @@ const UseMe = (useProxy = true) => {
     queryFn: () => getProfile(),
   });
 
-  const user = useMemo(() => {
+  const user: User = useMemo(() => {
     if (useProxy) {
       return new Proxy(data ?? {}, {
         get: (target: any, name: string) => {

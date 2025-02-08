@@ -8,7 +8,7 @@ import PencilIcon from "public/icons/pencil-fill.svg";
 import CopyIcon from "public/icons/checkbox-multiple-blank-fill.svg";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { generateLink, getReferralInfo } from "@/services/referrals";
+import { getReferralInfo } from "@/services/referrals";
 import { useState } from "react";
 import Link from "next/link";
 

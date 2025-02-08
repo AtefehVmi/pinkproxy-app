@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import useFetch from "@/hooks/useFetch";
@@ -23,8 +22,6 @@ import {
 import { ProductIdEnum } from "@/constants/enums";
 import { toast } from "react-toastify";
 import { ROUTES } from "@/constants/routes";
-import { useQuery } from "@tanstack/react-query";
-import { QUERY_KEYS } from "@/constants/keys";
 
 const features = [
   "Precise Geo-Targeting",

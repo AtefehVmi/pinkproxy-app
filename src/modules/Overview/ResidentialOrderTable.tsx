@@ -1,7 +1,5 @@
 import TextSmall from "@/components/TextSmall";
 import { Order } from "@/services/user/models";
-import InfoIcon from "public/icons/information-fill.svg";
-import StickyIcon from "public/icons/sticky-note-fill.svg";
 import React from "react";
 
 interface OrdersTableProps {

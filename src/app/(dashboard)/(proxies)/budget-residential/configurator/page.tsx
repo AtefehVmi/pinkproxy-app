@@ -28,7 +28,7 @@ const features = [
 const Configurator = () => {
   const [gigRange, setGigRange] = useState([1]);
 
-  const { data: prices, isLoading } = useQuery({
+  const { data: prices } = useQuery({
     queryKey: QUERY_KEYS.ESTIMATE(ProductIdEnum.BUDGET_RESIDENTIAL, 1),
     queryFn: () =>
       estimatePrice({

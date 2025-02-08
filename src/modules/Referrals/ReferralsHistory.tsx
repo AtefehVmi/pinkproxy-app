@@ -5,36 +5,6 @@ import { getReferralEarns } from "@/services/referrals";
 import { useQuery } from "@tanstack/react-query";
 import Profile from "public/icons/account-circle-fill.svg";
 
-const referrals = [
-  {
-    id: 42567,
-    username: "Username",
-    profile: Profile,
-    date: "22:20 10.08.24",
-    percentAmount: 22.6,
-    percent: 2.5,
-    amount: 162.3,
-  },
-  {
-    id: 42567,
-    username: "Username",
-    profile: Profile,
-    date: "22:20 10.08.24",
-    percentAmount: 22.6,
-    percent: 2.5,
-    amount: 162.3,
-  },
-  {
-    id: 42567,
-    username: "Username",
-    profile: Profile,
-    date: "22:20 10.08.24",
-    percentAmount: 22.6,
-    percent: 2.5,
-    amount: 162.3,
-  },
-];
-
 const ReferralsHistory = () => {
   const { data } = useQuery({
     queryKey: QUERY_KEYS.REFERRAL_EARNED_HISTORY,
