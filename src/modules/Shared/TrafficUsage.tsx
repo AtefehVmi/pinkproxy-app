@@ -1,44 +1,21 @@
 "use client";
 
 import AreaCharts from "@/components/AreaCharts";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getResidentialUsage } from "@/services/residential";
 import cn from "@/utils/cn";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-
-const data = [
-  {
-    name: "01.12",
-    uv: 50,
-  },
-  {
-    name: "5.12",
-    uv: 50,
-  },
-  {
-    name: "10.12",
-    uv: 100,
-  },
-  {
-    name: "15.12",
-    uv: 150,
-  },
-  {
-    name: "20.12",
-    uv: 150,
-  },
-  {
-    name: "25.12",
-    uv: 170,
-  },
-  {
-    name: "31.12",
-    uv: 200,
-  },
-];
 
 const filterData = ["1D", "7D", "1M", "1Y", "All"];
 
 const TrafficUsage = () => {
   const [activeFilter, setActiveFilter] = useState("All");
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.RESIDENTIAL_USAGE,
+    queryFn: () => getResidentialUsage(),
+  });
+
   return (
     <div className="w-full h-[19.375rem] bg-white">
       <div className="flex justify-between items-start px-5 md:px-6">
@@ -47,7 +24,7 @@ const TrafficUsage = () => {
             Traffic usage
           </h2>
           <h3 className="text-2xl leading-none md:text-[28px] whitespace-nowrap font-medium mt-3.5 md:mt-[22px]">
-            200.4 GB
+            0 GB
           </h3>
         </div>
 
@@ -69,7 +46,7 @@ const TrafficUsage = () => {
         </div>
       </div>
 
-      <AreaCharts data={data} />
+      <AreaCharts data={data ?? []} />
     </div>
   );
 };

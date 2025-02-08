@@ -5,6 +5,16 @@ export async function getResidentialDetails(): Promise<ResidentialDetails> {
   return await instance.post("/accounts/residential", {});
 }
 
+export async function getResidentialUsage(
+  type?: "premium" | "budget"
+): Promise<any> {
+  return await instance.post(
+    "/accounts/residential/usage",
+    {},
+    { params: { type } }
+  );
+}
+
 export async function getBudgetResidentialPackages(): Promise<
   {
     amount: number;

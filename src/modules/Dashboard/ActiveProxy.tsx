@@ -20,11 +20,7 @@ const ActiveProxy = () => {
     {
       icon: RotatingIcon,
       name: "Rotating\n Residential",
-      trafficLeft: isLoading ? (
-        <Loader />
-      ) : (
-        data?.premium?.availableTraffic ?? 0
-      ),
+      trafficLeft: isLoading ? <Loader /> : data?.premium?.unused_gb_sum ?? 0,
       orders: 24,
       trafficUsage: 10,
     },

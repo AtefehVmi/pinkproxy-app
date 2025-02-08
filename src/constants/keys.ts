@@ -7,6 +7,7 @@ export const QUERY_KEYS = {
     amount,
   ],
   RESIDENTIAL_DETAILS: ["residential_details"],
+  RESIDENTIAL_USAGE: ["residential_usage"],
   ORDERS: ["orders"],
   TRANSACTIONS: ["transactions"],
   REFERRAL_INFO: ["referral_info"],

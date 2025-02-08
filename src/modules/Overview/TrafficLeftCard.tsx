@@ -15,7 +15,13 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
     queryFn: () => getResidentialDetails(),
   });
 
-  const trafficData = data?.[type];
+  const availableTraffic =
+    type === "budget"
+      ? data?.budget?.availableTraffic
+      : data?.premium?.unused_gb_sum;
+
+  const usedTraffic =
+    type === "budget" ? data?.budget?.usedTraffic : data?.premium?.used_gb_sum;
 
   return (
     <div className="bg-white p-6 flex flex-col">
@@ -28,10 +34,10 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
           ) : (
             <>
               <p className="text-[28px] leading-7 font-medium">
-                {trafficData?.availableTraffic ?? 0} GB
+                {availableTraffic ?? 0} GB
               </p>
               <p className="text-lg leading-none font-medium text-grey">
-                / {trafficData?.usedTraffic ?? 0} GB
+                / {usedTraffic ?? 0} GB
               </p>
             </>
           )}

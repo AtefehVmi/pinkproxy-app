@@ -1,7 +1,7 @@
 export type ResidentialDetails = {
   premium?: {
-    availableTraffic: number;
-    usedTraffic?: number;
+    unused_gb_sum: number;
+    used_gb_sum?: number;
   };
   budget?: {
     availableTraffic: number;
