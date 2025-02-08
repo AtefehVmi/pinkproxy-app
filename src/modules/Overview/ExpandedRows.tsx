@@ -6,6 +6,8 @@ import { Order } from "@/services/user/models";
 import { useState } from "react";
 import { changeProxyType } from "../../services/Api";
 import { toast } from "react-toastify";
+import { useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const ExpandedRows = ({ details }: { details: Order }) => {
   const port = (details?.product?.plan?.port ||
@@ -15,12 +17,15 @@ const ExpandedRows = ({ details }: { details: Order }) => {
   const [copyIsSuccess, setCopyIsSuccess] = useState(false);
   const [downloadIsSuccess, setDownloadIsSuccess] = useState(false);
 
+  const client = useQueryClient();
+
   const handleChangeType = (type: string) => {
     changeProxyType(details.id, type).then((resp) => {
       if (resp.error) {
         return toast.error(resp.message);
       }
       toast.success("Proxy Type Changed");
+      client.invalidateQueries({ queryKey: QUERY_KEYS.ORDERS });
     });
   };
 

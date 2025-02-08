@@ -1,5 +1,6 @@
 import Button from "@/components/Button";
 import TextSmall from "@/components/TextSmall";
+import Link from "next/link";
 import ChevronRightIcon from "public/icons/chevron-right.svg";
 
 const TrafficUsageCard = () => {
@@ -30,8 +31,11 @@ const TrafficUsageCard = () => {
           </div>
         </div>
       </div>
-
-      <Button variant="tertiary">Buy more</Button>
+      <Link href={"./plans"} className="w-full">
+        <Button variant="tertiary" className="w-full">
+          Buy more
+        </Button>
+      </Link>
     </div>
   );
 };

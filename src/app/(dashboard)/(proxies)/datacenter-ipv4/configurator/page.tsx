@@ -16,6 +16,10 @@ import Button from "@/components/Button";
 import ChevronIcon from "public/icons/chevron-right.svg";
 import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { estimatePrice } from "@/services/Api";
+import Loader from "@/components/Loader";
 
 const features = [
   "Precise Geo-Targeting",
@@ -30,13 +34,12 @@ const features = [
 const schema = z.object({
   location: z.number({ required_error: "required!" }),
   quantity: z.number(),
-  planId: z.string({ required_error: "required!" })
+  planId: z.string({ required_error: "required!" }),
 });
 
 type SchemaType = z.infer<typeof schema>;
 
 const Configurator = () => {
-
   const router = useRouter();
   const searchparams = useSearchParams();
 
@@ -48,17 +51,41 @@ const Configurator = () => {
     setValue,
     handleSubmit,
     watch,
+    getValues,
     trigger,
-    formState: { errors }
+    formState: { errors },
   } = useForm<SchemaType>({
     resolver: zodResolver(schema),
     defaultValues: {
       quantity: 1,
-      planId: searchparams.get("planId") ?? proxiesData.datacenter.plans?.[0]?.value
-    }
+      planId:
+        searchparams.get("planId") ?? proxiesData.datacenter.plans?.[0]?.value,
+    },
   });
 
   const values = watch();
+
+  const { data, isLoading } = useQuery({
+    queryKey: [
+      ...QUERY_KEYS.ESTIMATE(
+        ProductIdEnum.IPV6_DATACENTER,
+        1,
+        getValues("planId")
+      ),
+      getValues("location"),
+      getValues("quantity"),
+      getValues("planId"),
+    ],
+    queryFn: () =>
+      estimatePrice({
+        product: { id: ProductIdEnum.IPV6_DATACENTER },
+        plan: {
+          id: getValues("planId"),
+          quantity: getValues("quantity"),
+          location: getValues("location"),
+        },
+      }),
+  });
 
   //-------------------------------------------------------------------------------------------------
 
@@ -68,7 +95,7 @@ const Configurator = () => {
     query.set("planId", `${data.planId}`);
     query.set("location", `${data.location}`);
     query.set("quantity", `${data.quantity}`);
-    query.set("productId", `${ProductIdEnum.STATIC_RESIDENTIAL}`);
+    query.set("productId", `${ProductIdEnum.DATACENTER}`);
 
     router.push(`${ROUTES.CART}?${query.toString()}`);
   };
@@ -77,19 +104,22 @@ const Configurator = () => {
     <div className="flex items-start justify-center">
       <Link
         href={ROUTES.DATACENTER_PLANS}
-        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
+        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-2.5 rounded-[4px] mr-5 border-borderColor bg-white"
       >
         <ChevronIcon />
       </Link>
-      <form onSubmit={handleSubmit(onSubmit)} className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10 ">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10"
+      >
         <div className="bg-white p-8">
-          <div className="mb-7 flex gap-[14px] items-center">
+          <div className="mb-7 flex gap-3.5 items-center">
             <Rotating />
             <div className="flex flex-col gap-2">
-              <h3 className="font-medium text-lg leading-[18px]">
+              <h3 className="font-medium text-lg leading-none">
                 Static Residential
               </h3>
-              <p className="text-sm leading-[14px] text-grey">
+              <p className="text-sm leading-none text-grey">
                 Engineered for seamless performance across diverse use cases
               </p>
             </div>
@@ -107,7 +137,8 @@ const Configurator = () => {
               onChange={({ value }) => {
                 setValue("location", value);
                 trigger("location");
-              }} />
+              }}
+            />
 
             <InputNumber
               fullWidth
@@ -121,7 +152,8 @@ const Configurator = () => {
                 if (value) setValue("quantity", value);
                 else setValue("quantity", 1);
                 trigger("quantity");
-              }} />
+              }}
+            />
           </div>
 
           <TabMenu
@@ -134,34 +166,40 @@ const Configurator = () => {
               setValue("planId", value);
               trigger("planId");
             }}
-            options={proxiesData.datacenter.plans} />
-
+            options={proxiesData.datacenter.plans}
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-white p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
-              <h4 className="text-lg leading-[18px] font-medium">
-                Custom plan details
-              </h4>
+              <h4 className="text-lg leading-none font-medium">Plan Details</h4>
               <div className="flex items-end">
-                <p className="text-[28px] leading-7 font-medium">$2.79</p>
-                <p className="text-lg leading-[18px] font-medium text-grey">
-                  /GB
+                {isLoading ? (
+                  <Loader />
+                ) : (
+                  <p className="text-[28px] leading-7 font-medium">
+                    ${data?.final?.toFixed(2) ?? 0}
+                  </p>
+                )}
+                <p className="text-lg leading-none font-medium text-grey">
+                  /Piece
                 </p>
               </div>
-              <p className="text-lg leading-[18px] font-medium text-grey">
-                $200.20 per 50 GB
+              <p className="text-lg leading-none font-medium text-grey">
+                {isLoading ? (
+                  <Loader />
+                ) : data?.enough ? (
+                  "You have enough balance"
+                ) : (
+                  `You need $${data?.need ?? 0} more.`
+                )}
               </p>
             </div>
             <div className="flex flex-col gap-5">
               <Text>
                 Reliable access for low-mid volume, limited data tasks
               </Text>
-
-              <div className="bg-tertiary p-[10px] text-sm leading-[14px] font-medium text-grey">
-                Save: 20% ($10)
-              </div>
             </div>
           </div>
 
@@ -175,10 +213,7 @@ const Configurator = () => {
           </div>
         </div>
 
-        <Button
-          type="submit"
-          variant="primary"
-          className="w-full">
+        <Button type="submit" variant="primary" className="w-full">
           Continue
         </Button>
       </form>

@@ -20,7 +20,7 @@ const LastOrders = () => {
         <div className="grid grid-cols-12 text-sm leading-none font-medium text-grey">
           <p className="col-span-3">Proxy</p>
           <p className="col-span-3">Date</p>
-          <p className="col-span-3">Period</p>
+          <p className="col-span-3">Duration</p>
           <p className="col-span-2">Amount</p>
           <p className="col-span-1">Status</p>
         </div>

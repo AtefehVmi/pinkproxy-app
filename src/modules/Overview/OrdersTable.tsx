@@ -21,7 +21,7 @@ const OrdersTable = ({ productId }: { productId: ProductIdEnum }) => {
   const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
 
   const { data } = useQuery({
-    queryKey: QUERY_KEYS.TRANSACTIONS,
+    queryKey: QUERY_KEYS.ORDERS,
     queryFn: () => getOrders(),
     select: (data) =>
       data.filter((order) =>

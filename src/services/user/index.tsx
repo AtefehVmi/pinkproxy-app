@@ -17,8 +17,8 @@ export async function getTransactions(): Promise<Array<Transaction>> {
   return await instance.get("/payments/all");
 }
 
-export async function getOrders(): Promise<Array<Order>> {
-  return await instance.get("/accounts/orders");
+export async function getOrders(active: boolean = true): Promise<Array<Order>> {
+  return await instance.get("/accounts/orders", { params: { active } });
 }
 
 export async function enableEmailTFA(): Promise<any> {
