@@ -78,6 +78,7 @@ const Configurator = () => {
       getValues("location"),
       getValues("quantity"),
       getValues("planId"),
+      getValues("protocol"),
     ],
     queryFn: () =>
       estimatePrice({
@@ -86,6 +87,7 @@ const Configurator = () => {
           id: getValues("planId"),
           quantity: getValues("quantity"),
           location: getValues("location"),
+          port: getValues("protocol"),
         },
       }),
   });

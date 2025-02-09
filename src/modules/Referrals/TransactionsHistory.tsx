@@ -8,43 +8,45 @@ const TransactionsHistory = () => {
     <div className="col-span-1 lg:col-span-2 flex flex-col gap-[14px]">
       <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white">
         <h3 className="text-lg leading-[18px] font-medium">
-          Transaction history
+          Withdrawal history
         </h3>
-
-        <div className="flex justify-between text-grey font-medium text-sm leading-none">
-          <div className="flex items-center gap-[154px]">
-            <p>Type</p>
-            <p>Date</p>
-          </div>
-          <div className="flex items-center gap-[48px]">
-            <p>Status</p>
-            <p>Amount</p>
+        <div className="w-full overflow-x-auto sm:overflow-visible">
+          <div className="grid grid-cols-12 justify-between text-grey font-medium text-sm leading-none min-w-[600px]">
+            <p className="col-span-3">Type</p>
+            <p className="col-span-3">Date</p>
+            <p className="col-span-3">Status</p>
+            <p className="col-span-3">Amount</p>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-[14px] h-full">
+      <div className="w-full overflow-x-auto sm:overflow-visible">
         {!balanceHistory.length && (
-          <div className="bg-white flex items-center justify-center grow text-grey py-10">
+          <div className="bg-white w-full flex items-center justify-center grow text-grey py-10">
             No Withdrawals to show!
           </div>
         )}
-        {balanceHistory.map((item: any, index: number) => (
-          <div key={index} className="bg-white p-5 flex justify-between">
-            <div className="flex items-center gap-[30px]">
-              <div className="flex items-center gap-[14px]">
-                <AddIcon className="text-primary" />
-                <TextSmall>{item.type}</TextSmall>
+        <div className="w-fit lg:w-full flex flex-col gap-3.5">
+          {balanceHistory.map((item: any, index: number) => (
+            <div
+              key={index}
+              className="bg-white p-5 grid grid-cols-4 min-w-[600px]"
+            >
+              <div className="flex items-center gap-[30px]">
+                <div className="flex items-center gap-[14px]">
+                  <AddIcon className="text-primary" />
+                  <TextSmall>{item.type}</TextSmall>
+                </div>
+                <TextSmall className="text-grey">{item.time}</TextSmall>
               </div>
-              <TextSmall className="text-grey">{item.time}</TextSmall>
-            </div>
 
-            <div className="flex items-center gap-[50px]">
-              <TextSmall className="text-primary">{item.status}</TextSmall>
-              <TextSmall>{item.amount}$</TextSmall>
+              <div className="flex items-center gap-[50px]">
+                <TextSmall className="text-primary">{item.status}</TextSmall>
+                <TextSmall>{item.amount}$</TextSmall>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

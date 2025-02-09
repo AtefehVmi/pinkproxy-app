@@ -3,22 +3,18 @@
 import InputText from "@/components/InputText";
 import Text from "@/components/Text";
 import TextSmall from "@/components/TextSmall";
-import { useState } from "react";
 import CopyIcon from "public/generator/copy.svg";
 import Button from "@/components/Button";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getProfile } from "@/services/user";
 
 const Api = () => {
-  const [values, setValues] = useState({
-    apiKey: "exampleapikey",
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.PROFILE,
+    queryFn: () => getProfile(),
   });
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setValues((prevValues) => ({
-      ...prevValues,
-      [name]: value,
-    }));
-  };
   return (
     <div className="bg-white max-w-880 mx-auto">
       <div className="p-[30px] w-full flex flex-col">
@@ -32,8 +28,8 @@ const Api = () => {
           <InputText
             className="w-[20rem]"
             name="apiKey"
-            value={values.apiKey}
-            onChange={handleInputChange}
+            value={data?.token ?? "No Api Key"}
+            disabled
             endAdornment={<CopyIcon />}
           />
         </div>

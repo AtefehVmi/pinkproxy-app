@@ -1,18 +1,18 @@
-"use client"
+"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SidebarContent from "./SidebarContent";
 
 const MobileSidebar = ({ className }: { className?: string }) => {
-
   const sidebarRef = useRef(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     // Change Header Background on Scrolling
     const hamburgerButton = document.getElementById("hamburger-button");
-    if (hamburgerButton) hamburgerButton.onclick = () => setOpen(status => !status);
+    if (hamburgerButton)
+      hamburgerButton.onclick = () => setOpen((status) => !status);
   }, []);
 
   const Nav_animation = {
@@ -31,13 +31,17 @@ const MobileSidebar = ({ className }: { className?: string }) => {
         delay: 0.15,
       },
     },
-  }
-
+  };
 
   return (
     <div className={className}>
       {/* overlay */}
-      <div onClick={() => setOpen(false)} className={`fixed inset-0 max-h-screen z-[998] bg-black/50 ${open ? "block" : "hidden"}`} />
+      <div
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 max-h-screen z-[998] bg-black/50 ${
+          open ? "block" : "hidden"
+        }`}
+      />
       {/* overlay */}
 
       <motion.div
@@ -45,7 +49,8 @@ const MobileSidebar = ({ className }: { className?: string }) => {
         variants={Nav_animation}
         initial={{ x: -320 }}
         animate={open ? "open" : "closed"}
-        className="z-[999] min-w-[20rem] overflow-hidden fixed top-0 h-screen bg-white">
+        className="z-[999] min-w-[20rem] overflow-hidden fixed top-0 h-screen bg-white"
+      >
         <SidebarContent />
       </motion.div>
     </div>

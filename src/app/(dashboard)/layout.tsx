@@ -3,6 +3,14 @@ import { ProxiesDataProvider } from "@/contexts/proxiesData";
 import Navbar from "@/components/Navbar/Navbar";
 import MobileSidebar from "@/components/Sidebar/MobileSidebar";
 import DesktopSidebar from "@/components/Sidebar/DesktopSidebar";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | DigiProxy Dashboard",
+    default: "Dashboard",
+  },
+};
 
 const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
   children,

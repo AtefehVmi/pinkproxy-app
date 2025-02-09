@@ -79,16 +79,17 @@ export default async function DatacenterIPV6() {
     },
   ];
 
-
   if (servers?.length) {
-    const data = servers?.find(item => item.id === ProductIdEnum.IPV6_DATACENTER);
+    const data = servers?.find(
+      (item) => item.id === ProductIdEnum.IPV6_DATACENTER
+    );
     if (data?.plans) {
       items = items.map((item, i) => ({
         ...item,
         id: data.plans?.[i]?.id,
         name: `Plan ${data.plans?.[i]?.name ?? 0}`,
         price: data.plans?.[i]?.price.final ?? 0,
-      }))
+      }));
     }
   }
 
@@ -97,7 +98,7 @@ export default async function DatacenterIPV6() {
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
           Icon={RotatingIcon}
-          title={"Rotating Residential pricing"}
+          title={"Datacenter IPv6 Pricing"}
           desc={
             "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
           }
@@ -114,7 +115,6 @@ export default async function DatacenterIPV6() {
           ]}
         />
       </div>
-
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {items?.map((item, i) => (
@@ -133,9 +133,7 @@ export default async function DatacenterIPV6() {
               </div>
 
               <div className="flex flex-col gap-[10px]">
-                <p className="text-xl leading-5 font-semibold">
-                  {item.name}
-                </p>
+                <p className="text-xl leading-5 font-semibold">{item.name}</p>
                 <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
                   {item.desc}
                 </p>
@@ -156,11 +154,12 @@ export default async function DatacenterIPV6() {
                 href={{
                   pathname: ROUTES.IPV6_DATACENTER_CONFIGURATOR,
                   query: {
-                    planId: item.id
-                  }
+                    planId: item.id,
+                  },
                 }}
                 variant="tertiary"
-                className="w-full">
+                className="w-full"
+              >
                 Buy now
               </Button>
             </div>
@@ -170,13 +169,15 @@ export default async function DatacenterIPV6() {
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
-        <CustomPlan url={{
-          pathname: ROUTES.IPV6_DATACENTER_CONFIGURATOR,
-          query: {
-            planId: items[0].id
-          }
-        }} />
+        <CustomPlan
+          url={{
+            pathname: ROUTES.IPV6_DATACENTER_CONFIGURATOR,
+            query: {
+              planId: items[0].id,
+            },
+          }}
+        />
       </div>
     </div>
   );
-};
+}

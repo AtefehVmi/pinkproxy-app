@@ -6,15 +6,12 @@ import TransactionsHistory from "@/modules/Referrals/TransactionsHistory";
 const Referrals = () => {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-x-5 gap-y-10">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-5 gap-y-10">
         <EarnedBalance />
         <HowItWorks />
         <TransactionsHistory />
+        <ReferralsHistory />
       </div>
-
-      <div className="py-5"></div>
-
-      <ReferralsHistory />
     </div>
   );
 };

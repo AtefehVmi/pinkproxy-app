@@ -102,7 +102,7 @@ export default function SidebarContent() {
             <div
               onClick={!hasChildren ? undefined : toggleProxiesMenu} // Only toggle menu if the item has children
               className={cn(
-                "flex items-center justify-between px-5 py-4 cursor-pointer",
+                "flex items-center justify-between cursor-pointer",
                 hasChildren && "hover:bg-active/50"
               )}
             >
@@ -110,7 +110,7 @@ export default function SidebarContent() {
                 href={item.href}
                 onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
                 className={cn(
-                  `flex items-center gap-4`,
+                  `flex items-center gap-4 px-5 py-4 grow`,
                   isActive && !hasChildren ? "text-black" : "text-grey"
                 )}
               >
@@ -127,13 +127,15 @@ export default function SidebarContent() {
               </Link>
 
               {hasChildren && (
-                <ChevronIcon
-                  className={cn(
-                    "transition-transform duration-300",
-                    isActive ? "text-primary" : "text-grey",
-                    isProxiesMenuOpen && "rotate-180"
-                  )}
-                />
+                <div className="pr-5">
+                  <ChevronIcon
+                    className={cn(
+                      "transition-transform duration-300",
+                      isActive ? "text-primary" : "text-grey",
+                      isProxiesMenuOpen && "rotate-180"
+                    )}
+                  />
+                </div>
               )}
             </div>
             {/* Render children if the item has them */}

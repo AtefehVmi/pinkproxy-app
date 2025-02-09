@@ -23,7 +23,7 @@ const Navbar = () => {
         <UserBalance />
 
         <Notifications />
-        <Link href={"/settings"}>
+        <Link href={"/settings/general"}>
           <UserIcon />
         </Link>
       </div>

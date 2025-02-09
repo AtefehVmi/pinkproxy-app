@@ -12,6 +12,12 @@ import { QUERY_KEYS } from "@/constants/keys";
 import Link from "next/link";
 import Loader from "@/components/Loader";
 
+const Break = () => {
+  return (
+    <div className="hidden lg:block bg-borderColor mt-[30px] h-[1px] w-full"></div>
+  );
+};
+
 const EarnedBalance = () => {
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
 
@@ -30,7 +36,7 @@ const EarnedBalance = () => {
         <div className="flex items-center gap-[10px]">
           <WalletIcon />
           <p className="flex items-center text-[28px] leading-7 font-medium">
-            ${isLoading ? <Loader /> : referrals?.balance}
+            ${isLoading ? <Loader /> : referrals?.balance ?? 0}
           </p>
         </div>
 
@@ -43,13 +49,15 @@ const EarnedBalance = () => {
         )}
       </div>
 
-      <div className="mx-[30px] mt-6 p-[14px] flex justify-between items-center bg-active">
+      <div className="mx-[30px] mt-6 p-[14px] bg-active">
         <div className="flex gap-1">
-          <TextSmall>Referral level:</TextSmall>
-          <TextSmall className="text-grey">Basic</TextSmall>
+          <TextSmall>Earn Percentage:</TextSmall>
+          <TextSmall className="text-grey">
+            {referrals?.percentage ?? 15}%
+          </TextSmall>
         </div>
 
-        <div className="flex gap-[10px] items-center cursor-pointer">
+        <div className="flex gap-[10px] items-center cursor-pointer mt-1">
           <Link href={"https://digiproxy.cc/referrals"} target="_blank">
             <TextSmall className="text-grey">Learn more</TextSmall>
           </Link>
@@ -57,9 +65,9 @@ const EarnedBalance = () => {
         </div>
       </div>
 
-      <div className="bg-borderColor mt-[30px] h-[1px] w-full"></div>
+      <Break />
 
-      <div className="flex gap-[30px] items-center p-[30px]">
+      <div className="flex flex-wrap lg:flex-nowrap gap-[30px] items-center p-[30px]">
         <div className="flex flex-col gap-[10px]">
           <p className="flex items-center text-[22px] leading-none font-medium">
             ${isLoading ? <Loader /> : referrals?.purchases.amount ?? 0}
@@ -67,7 +75,7 @@ const EarnedBalance = () => {
           <TextSmall className="text-grey">Total Earned</TextSmall>
         </div>
 
-        <div className="bg-borderColor w-[1px] h-full"></div>
+        <Break />
 
         <div className="flex flex-col gap-[10px]">
           <p className="flex items-center text-[22px] leading-none font-medium">
@@ -76,7 +84,16 @@ const EarnedBalance = () => {
           <TextSmall className="text-grey">Unique Purchases</TextSmall>
         </div>
 
-        <div className="bg-borderColor w-[1px] h-full"></div>
+        <Break />
+
+        <div className="flex flex-col gap-[10px]">
+          <p className="flex items-center text-[22px] leading-none font-medium">
+            {isLoading ? <Loader /> : referrals?.purchases.count ?? 0}
+          </p>
+          <TextSmall className="text-grey">Total Purchases</TextSmall>
+        </div>
+
+        <Break />
 
         <div className="flex flex-col gap-[10px]">
           <p className="flex items-center text-[22px] leading-none font-medium">

@@ -9,7 +9,10 @@ import InputText from "@/components/InputText";
 import InputNumber from "@/components/InputNumber";
 import Button from "@/components/Button";
 import { toast } from "react-toastify";
-import { generateBudgetResidential, getBudgetResidentialCountries } from "@/services/residential";
+import {
+  generateBudgetResidential,
+  getBudgetResidentialCountries,
+} from "@/services/residential";
 import { BudgetResidentialCountry } from "@/services/residential/models";
 import cn from "@/utils/cn";
 
@@ -51,7 +54,9 @@ export default function ProxyAccess({ className }: { className?: string }) {
   const rotation = searchparams.get("rotation") ?? rotationOptions[0].value;
   const country = searchparams.get("country") ?? null;
   const city = searchparams.get("city") ?? null;
-  const lifetime = searchparams.has("lifetime") ? parseInt(searchparams.get("lifetime") ?? "1") : 1;
+  const lifetime = searchparams.has("lifetime")
+    ? parseInt(searchparams.get("lifetime") ?? "1")
+    : 1;
 
   const handleChange = (values: Nullable<Partial<GeneratorSearchParams>>) => {
     const query = new URLSearchParams();
@@ -75,16 +80,16 @@ export default function ProxyAccess({ className }: { className?: string }) {
       country: null,
       lifetime: "1",
       protocol: protocolOptions[0].value,
-      rotation: rotationOptions[0].value
+      rotation: rotationOptions[0].value,
     });
 
     setProxy({
       hostname: "",
       username: "",
       port: "",
-      password: ""
+      password: "",
     });
-  }
+  };
 
   //---------------------------------------------------------------------------------------------------------------
 
@@ -104,13 +109,12 @@ export default function ProxyAccess({ className }: { className?: string }) {
       rotation,
       country: country ?? "",
       city: city ?? "",
-      ...(rotation === "sticky" ? { lifetime } : {})
-    })
-      .then((res) => {
-        if (res.error) {
-          toast.error(res.message);
-        }
-      });
+      ...(rotation === "sticky" ? { lifetime } : {}),
+    }).then((res) => {
+      if (res.error) {
+        toast.error(res.message);
+      }
+    });
   };
 
   //------------------------------------------------------------------------------------------------
@@ -119,7 +123,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
     hostname: "",
     username: "",
     port: "",
-    password: ""
+    password: "",
   });
 
   useEffect(() => {
@@ -131,7 +135,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
           hostname,
           username,
           port,
-          password
+          password,
         });
       }
     }
@@ -156,7 +160,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
       if (!countriesLoading) {
         countriesFetch().then((data) => {
           setCountryOptions(() =>
-            data.map(country => ({
+            data.map((country) => ({
               label: country.name,
               value: country.code,
               extra: country.cities,
@@ -180,9 +184,9 @@ export default function ProxyAccess({ className }: { className?: string }) {
       const cities = option?.extra;
       if (cities) {
         setCityOptions(
-          cities.options.map(city => ({
+          cities.options.map((city) => ({
             label: city.name,
-            value: city.code
+            value: city.code,
           }))
         );
       }
@@ -251,15 +255,14 @@ export default function ProxyAccess({ className }: { className?: string }) {
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <InputNumber
               fullWidth
-              label="Lifetime"
+              label="Lifetime (Minutes)"
               placeholder="1 to 1440"
               value={lifetime}
               onChange={({ value }) => {
                 if (value) {
-                  if (value < 1440) handleChange({ lifetime: `${value}` })
-                  else handleChange({ lifetime: "1440" })
-                }
-                else handleChange({ lifetime: `${1}` })
+                  if (value < 1440) handleChange({ lifetime: `${value}` });
+                  else handleChange({ lifetime: "1440" });
+                } else handleChange({ lifetime: `${1}` });
               }}
             />
 
@@ -312,7 +315,9 @@ export default function ProxyAccess({ className }: { className?: string }) {
           <Button loading={loading} onClick={handleGenerate} variant="tertiary">
             Generate Proxies
           </Button>
-          <Button onClick={handleReset} variant="tertiary">Reset Options</Button>
+          <Button onClick={handleReset} variant="tertiary">
+            Reset Options
+          </Button>
         </div>
       </div>
     </div>

@@ -8,10 +8,24 @@ import cn from "@/utils/cn";
 
 type PropsType = {
   className?: string;
-  options: Option<string>[];
+  options?: Option<string>[];
 };
 
-const NavTabs = ({ options, className }: PropsType) => {
+const tabOptions = {
+  default: [
+    { label: "Overview", value: "overview" },
+    { label: "Generator", value: "generator" },
+    { label: "Plans", value: "plans" },
+  ],
+  staticPages: [
+    { label: "Overview", value: "overview" },
+    { label: "Plans", value: "plans" },
+  ],
+};
+
+const staticRoutes = ["static-residential", "lte", "datacenter"];
+
+const NavTabs = ({ className, options }: PropsType) => {
   const id = useId();
   const pathname = usePathname();
   const params = extractParamsFromPathname<{ base: string; tab: string }>(
@@ -19,15 +33,15 @@ const NavTabs = ({ options, className }: PropsType) => {
     "/:base/:tab"
   );
 
+  const defaultOptions =
+    options || staticRoutes.some((route) => pathname.includes(route))
+      ? tabOptions.staticPages
+      : tabOptions.default;
+
   return (
-    <nav
-      className={cn(
-        "overflow-x-auto [scrollbar-width:none]",
-        className
-      )}
-    >
+    <nav className={cn("overflow-x-auto [scrollbar-width:none]", className)}>
       <ul className="max-w-[90vw] flex flex-nowrap whitespace-nowrap justify-start items-center gap-2">
-        {options.map((item, i) => {
+        {defaultOptions.map((item, i) => {
           const itemPathname = `/${params?.base}/${item.value}`;
           const isActive = pathname === itemPathname;
           return (

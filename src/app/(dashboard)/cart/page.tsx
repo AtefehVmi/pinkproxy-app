@@ -137,6 +137,9 @@ const Cart = () => {
     case ProductIdEnum.ROTATING_RESIDENTIAL:
       productName = "Rotating Residential";
       break;
+    case ProductIdEnum.BUDGET_RESIDENTIAL:
+      productName = "Budget Residential";
+      break;
     case ProductIdEnum.STATIC_RESIDENTIAL:
       productName = "Static Residential";
       break;
@@ -236,15 +239,20 @@ const Cart = () => {
                 <div className="flex items-center justify-between">
                   <TextSmall>Amount</TextSmall>
                   <TextSmall className="text-grey">
-                    {productAmount ?? 0}
+                    {productAmount && `${productAmount} GB`}
+                    {quantity ? quantity : <></>}
                   </TextSmall>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <TextSmall>Price</TextSmall>
-                  <TextSmall className="text-grey">
-                    {estimatePrice?.original?.toFixed(2) ?? 0} $
-                  </TextSmall>
+                  {estimateLoading ? (
+                    <Loader />
+                  ) : (
+                    <TextSmall className="text-grey">
+                      {estimatePrice?.final?.toFixed(2) ?? 0} $
+                    </TextSmall>
+                  )}
                 </div>
               </div>
             </div>
@@ -262,11 +270,15 @@ const Cart = () => {
               <div className="flex flex-col gap-5">
                 <div className="flex items-center justify-between">
                   <TextSmall>Discount</TextSmall>
-                  <TextSmall className="text-grey">{`${discount?.toFixed(
-                    2
-                  )}$ (${
-                    estimatePrice?.promocode?.discount?.value ?? 0
-                  }%)`}</TextSmall>
+                  {estimateLoading ? (
+                    <Loader />
+                  ) : (
+                    <TextSmall className="text-grey">{`${discount?.toFixed(
+                      2
+                    )}$ (${
+                      estimatePrice?.promocode?.discount?.value ?? 0
+                    }%)`}</TextSmall>
+                  )}
                 </div>
               </div>
             </div>
