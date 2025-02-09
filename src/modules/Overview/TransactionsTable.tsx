@@ -1,6 +1,5 @@
 "use client";
 
-import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import React, { useEffect, useState } from "react";
 import OrdersTable from "./ResidentialOrderTable";
@@ -9,16 +8,21 @@ import { ProductIdEnum } from "@/constants/enums";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getOrders } from "@/services/user";
-
-const dateOptions = [{ label: "10.08.24", value: "10.08.24" }];
-const periodOptions = [{ label: "1 month ago", value: "1 month" }];
-const statusOptions = [{ label: "Active", value: "active" }];
+import DateRangeSection from "./DateRangeSection";
+import TextSmall from "@/components/TextSmall";
+import ChevronIcon from "public/icons/chevron-down.svg";
+import StatusSection from "./StatusSection";
 
 const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null);
   const [filteredOrders, setFilteredOrders] = useState<Order[]>();
+  const [showDateRange, setShowDateRange] = useState(false);
+  const [dateRange, setDateRange] = useState<{ start: string; end: string }>({
+    start: "",
+    end: "",
+  });
+
+  const [showStatusSection, setShowStatusSection] = useState(false);
 
   const { data } = useQuery({
     queryKey: QUERY_KEYS.TRANSACTIONS,
@@ -33,22 +37,31 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
   const handleApplyFilters = () => {
     let filterData = data ?? [];
 
-    if (selectedDate)
-      filterData = filterData.filter((order) => order.created === selectedDate);
+    if (dateRange.start && dateRange.end) {
+      filterData = filterData.filter((order) => {
+        const orderDate = new Date(order.created);
+        return (
+          orderDate >= new Date(dateRange.start) &&
+          orderDate <= new Date(dateRange.end)
+        );
+      });
+    }
 
-    if (selectedStatus)
+    if (selectedStatus && selectedStatus !== "all") {
       filterData = filterData.filter((order) =>
-        selectedStatus === "pending" ? order.status === 0 : order.status === 1
+        selectedStatus === "active" ? order.status === 1 : order.status === 2
       );
+    }
 
     setFilteredOrders(filterData);
   };
 
   const handleClearAll = () => {
-    setSelectedDate(null);
-    setSelectedPeriod(null);
     setSelectedStatus(null);
     setFilteredOrders(data);
+    setDateRange({ start: "", end: "" });
+    setShowDateRange(false);
+    setShowStatusSection(false);
   };
 
   return (
@@ -61,38 +74,36 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
         <div className="flex flex-col gap-5">
           <p className="text-lg leading-[18px] font-medium">Filters</p>
           <div className="flex flex-col">
-            <div className="flex items-center justify-between">
-              <Autocomplete
-                placeholder="Create date"
-                options={dateOptions}
-                value={selectedDate}
-                className="w-full"
-                borderLess={true}
-                onChange={({ value }) => setSelectedDate(value)}
+            <div
+              onClick={() => setShowDateRange(!showDateRange)}
+              className="flex items-center cursor-pointer justify-between py-3.5"
+            >
+              <TextSmall className="text-grey">Create date</TextSmall>
+              <ChevronIcon
+                className={`text-grey transition-transform ${
+                  showDateRange ? "rotate-180" : ""
+                }`}
               />
             </div>
+            {showDateRange && (
+              <DateRangeSection
+                onDateRangeChange={(start, end) => setDateRange({ start, end })}
+              />
+            )}
 
-            <div className="flex items-center justify-between">
-              <Autocomplete
-                placeholder="Period"
-                options={periodOptions}
-                value={selectedPeriod}
-                className="w-full"
-                borderLess={true}
-                onChange={({ value }) => setSelectedPeriod(value)}
-              />
+            <div
+              onClick={() => setShowStatusSection(!showStatusSection)}
+              className="flex cursor-pointer items-center justify-between py-3.5"
+            >
+              <TextSmall className="text-grey">Status</TextSmall>
+              <ChevronIcon className="text-grey" />
             </div>
-
-            <div className="flex items-center justify-between">
-              <Autocomplete
-                placeholder="Status"
-                options={statusOptions}
-                value={selectedStatus}
-                className="w-full"
-                borderLess={true}
-                onChange={({ value }) => setSelectedStatus(value)}
+            {showStatusSection && (
+              <StatusSection
+                selectedStatus={selectedStatus}
+                onStatusChange={(status) => setSelectedStatus(status)}
               />
-            </div>
+            )}
           </div>
 
           <div className="flex flex-col gap-[10px]">
