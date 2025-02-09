@@ -14,6 +14,7 @@ import { ROUTES } from "@/constants/routes";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { estimatePrice } from "@/services/purchase";
+import Loader from "@/components/Loader";
 
 const features = [
   "Precise Geo-Targeting",
@@ -28,11 +29,17 @@ const features = [
 const Configurator = () => {
   const [gigRange, setGigRange] = useState([1]);
 
-  const { data: prices } = useQuery({
-    queryKey: QUERY_KEYS.ESTIMATE(ProductIdEnum.BUDGET_RESIDENTIAL, 1),
+  const { data: prices, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.ESTIMATE(
+      ProductIdEnum.BUDGET_RESIDENTIAL,
+      gigRange[0]
+    ),
     queryFn: () =>
       estimatePrice({
-        product: { id: ProductIdEnum.BUDGET_RESIDENTIAL, amount: 1 },
+        product: {
+          id: ProductIdEnum.BUDGET_RESIDENTIAL,
+          amount: gigRange[0] ?? 1,
+        },
       }),
   });
 
@@ -139,16 +146,25 @@ const Configurator = () => {
           <div className="bg-white p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-[18px] font-medium">
-                Custom plan details
+                Plan details
               </h4>
               <div className="flex items-end">
-                <p className="text-[28px] leading-7 font-medium">
-                  ${prices?.final ?? "Loading"}
-                </p>
-                <p className="text-lg leading-[18px] font-medium text-grey">
-                  /GB
-                </p>
+                {isLoading ? (
+                  <Loader />
+                ) : (
+                  <>
+                    <p className="text-[28px] leading-7 font-medium">
+                      ${prices?.final ?? 0 / gigRange[0]}
+                    </p>
+                    <p className="text-lg leading-[18px] font-medium text-grey">
+                      /GB
+                    </p>
+                  </>
+                )}
               </div>
+              <p className="text-lg leading-[18px] font-medium text-grey">
+                ${prices?.final ?? 0} Total
+              </p>
             </div>
             <div className="flex flex-col gap-5">
               <Text>

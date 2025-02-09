@@ -20,7 +20,7 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
       : data?.premium?.unused_gb_sum;
 
   return (
-    <div className="bg-white p-6 flex flex-col">
+    <div className="bg-white p-6 flex flex-col h-full">
       <h3 className="text-lg leading-[18px] font-medium">Traffic left</h3>
 
       <div className="mt-[22px] flex items-center justify-between">
@@ -46,7 +46,7 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
       </div>
       <Link href={"./plans"} className="w-full">
         <Button variant="tertiary" className="w-full mt-[52px]">
-          Buy more
+          Purchase Traffic
         </Button>
       </Link>
     </div>

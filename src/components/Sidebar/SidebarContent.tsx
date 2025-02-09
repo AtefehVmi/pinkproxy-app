@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import HomeIcon from "public/icons/dashboard.svg";
 import ProxiesIcon from "public/icons/proxies.svg";
 import SettingsIcon from "public/icons/settings.svg";
@@ -14,6 +14,10 @@ import StaticIcon from "public/icons/static.svg";
 import DatacenterIcon from "public/icons/datacenter.svg";
 import MobileIcon from "public/icons/mobile.svg";
 import ChevronIcon from "public/icons/chevron-down.svg";
+import BulbIcon from "public/icons/lightbulb-fill.svg";
+import SupportIcon from "public/icons/message-fill.svg";
+import DocumentIcon from "public/icons/file-text-fill.svg";
+
 import cn from "@/utils/cn";
 
 const SIDEBAR_ITEMS = [
@@ -74,6 +78,7 @@ const SIDEBAR_ITEMS = [
 
 export default function SidebarContent() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
 
@@ -82,99 +87,149 @@ export default function SidebarContent() {
   };
 
   return (
-    <ul className="p-5 flex-grow flex flex-col">
-      {SIDEBAR_ITEMS.map((item) => {
-        const isActive =
-          item.href.length > 1
-            ? pathname.includes(item.href)
-            : item.href === pathname;
+    <div className="p-5 flex flex-col h-full">
+      <ul className="flex-1 flex flex-col grow">
+        {SIDEBAR_ITEMS.map((item) => {
+          const isActive =
+            item.href.length > 1
+              ? pathname.includes(item.href)
+              : item.href === pathname;
 
-        const hasChildren = !!item.children;
+          const hasChildren = !!item.children;
 
-        return (
-          <li
-            key={item.name}
-            className={cn(
-              !hasChildren && "hover:bg-active/50 rounded-lg",
-              isActive && !hasChildren && "bg-active"
-            )}
-          >
-            <div
-              onClick={!hasChildren ? undefined : toggleProxiesMenu} // Only toggle menu if the item has children
+          return (
+            <li
+              key={item.name}
               className={cn(
-                "flex items-center justify-between cursor-pointer",
-                hasChildren && "hover:bg-active/50"
+                !hasChildren && "hover:bg-active/50 rounded-lg",
+                isActive && !hasChildren && "bg-active"
               )}
             >
-              <Link
-                href={item.href}
-                onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
+              <div
+                onClick={!hasChildren ? undefined : toggleProxiesMenu} // Only toggle menu if the item has children
                 className={cn(
-                  `flex items-center gap-4 px-5 py-4 grow`,
-                  isActive && !hasChildren ? "text-black" : "text-grey"
+                  "flex items-center justify-between cursor-pointer",
+                  hasChildren && "hover:bg-active/50"
                 )}
               >
-                <span
+                <Link
+                  href={item.href}
+                  onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
                   className={cn(
-                    isActive && !hasChildren ? "text-primary" : "text-grey"
+                    `flex items-center gap-4 px-5 py-4 grow`,
+                    isActive && !hasChildren ? "text-black" : "text-grey"
                   )}
                 >
-                  <item.icon />
-                </span>
-                <span className="text-lg leading-[18px] font-medium">
-                  {item.name}
-                </span>
-              </Link>
-
-              {hasChildren && (
-                <div className="pr-5">
-                  <ChevronIcon
+                  <span
                     className={cn(
-                      "transition-transform duration-300",
-                      isActive ? "text-primary" : "text-grey",
-                      isProxiesMenuOpen && "rotate-180"
+                      isActive && !hasChildren ? "text-primary" : "text-grey"
                     )}
-                  />
-                </div>
-              )}
-            </div>
-            {/* Render children if the item has them */}
-            {hasChildren && isProxiesMenuOpen && (
-              <ul className="transition-transform duration-300">
-                {item.children.map((child) => {
-                  const childHref = child.href.split("/")[1];
-                  const isChildActive = pathname.includes(childHref);
-                  return (
-                    <li key={child.name}>
-                      <Link
-                        href={child.href}
-                        onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
-                        className={cn(
-                          "flex items-center pl-10 gap-[14px] py-[17px]",
-                          isChildActive
-                            ? "text-black bg-active"
-                            : "text-grey hover:bg-active/50"
-                        )}
-                      >
-                        <span
+                  >
+                    <item.icon />
+                  </span>
+                  <span className="text-lg leading-none font-medium">
+                    {item.name}
+                  </span>
+                </Link>
+
+                {hasChildren && (
+                  <div className="pr-5">
+                    <ChevronIcon
+                      className={cn(
+                        "transition-transform duration-300",
+                        isActive ? "text-primary" : "text-grey",
+                        isProxiesMenuOpen && "rotate-180"
+                      )}
+                    />
+                  </div>
+                )}
+              </div>
+              {/* Render children if the item has them */}
+              {hasChildren && isProxiesMenuOpen && (
+                <ul className="transition-transform duration-300">
+                  {item.children.map((child) => {
+                    const childHref = child.href.split("/")[1];
+                    const isChildActive = pathname.includes(childHref);
+                    return (
+                      <li key={child.name}>
+                        <Link
+                          href={child.href}
+                          onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
                           className={cn(
-                            isChildActive ? "text-primary" : "text-grey"
+                            "flex items-center pl-10 gap-[14px] py-[17px]",
+                            isChildActive
+                              ? "text-black bg-active"
+                              : "text-grey hover:bg-active/50"
                           )}
                         >
-                          <child.icon />
-                        </span>
-                        <span className="text-lg leading-[18px] font-medium">
-                          {child.name}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+                          <span
+                            className={cn(
+                              isChildActive ? "text-primary" : "text-grey"
+                            )}
+                          >
+                            <child.icon />
+                          </span>
+                          <span className="text-lg leading-none font-medium">
+                            {child.name}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="text-grey">
+        <button
+          className={cn(
+            "flex gap-4 items-center justify-between cursor-pointer px-5 py-4"
+          )}
+        >
+          <span className={cn("text-grey")}>
+            <BulbIcon />
+          </span>
+          <span className="text-lg leading-none font-medium">Suggestions</span>
+        </button>
+        <button
+          className={cn(
+            "flex gap-4 items-center justify-between cursor-pointer px-5 py-4"
+          )}
+          onClick={() => {
+            if (window.$crisp) {
+              window.$crisp.push(["do", "chat:open"]);
+            } else {
+              router.push("https://discord.gg/digiproxy");
+            }
+          }}
+        >
+          <span className={cn("text-grey")}>
+            <SupportIcon />
+          </span>
+          <span className="text-lg leading-[18px] font-medium">Support</span>
+        </button>
+        <button
+          className={cn("flex items-center justify-between cursor-pointer")}
+        >
+          <Link
+            href={
+              "https://documenter.getpostman.com/view/31256605/2sA3XSCMLK#e37022a7-1077-44e2-ad0d-232c644a5468"
+            }
+            target="_blank"
+            className={cn(`flex items-center gap-4 px-5 py-4 grow`)}
+          >
+            <span className={cn("text-grey")}>
+              <DocumentIcon />
+            </span>
+            <span className="text-lg leading-[18px] font-medium">
+              Documents
+            </span>
+          </Link>
+        </button>
+      </div>
+    </div>
   );
 }

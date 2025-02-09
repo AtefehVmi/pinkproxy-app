@@ -22,7 +22,7 @@ const EnterprisePlan = () => {
         target="_blank"
         className="rounded-md px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80"
       >
-        Get custom solution
+        Contact Support
       </Link>
     </div>
   );

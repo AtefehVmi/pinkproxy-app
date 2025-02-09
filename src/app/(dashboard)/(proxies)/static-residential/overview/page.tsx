@@ -8,7 +8,7 @@ const Overview = () => {
     <div>
       <div className="grid grid-cols-5 gap-5">
         <div className="col-span-2">
-          <TrafficUsageCard />
+          <TrafficUsageCard productId={ProductIdEnum.STATIC_RESIDENTIAL} />
         </div>
         <div className="col-span-3">
           <RequestsCard />

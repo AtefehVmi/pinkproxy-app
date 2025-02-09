@@ -54,7 +54,9 @@ const WalletBalanceCart = () => {
       >
         <TextSmall>Referral Earned</TextSmall>
         <div className="flex items-center gap-2.5">
-          <TextSmall className="text-grey">${data?.referral_balance}</TextSmall>
+          <TextSmall className="text-grey">
+            ${data?.referral_balance ?? 0}
+          </TextSmall>
           <ChevronRight />
         </div>
       </Link>

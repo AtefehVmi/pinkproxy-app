@@ -79,21 +79,22 @@ export default async function StaticResidential() {
     },
   ];
 
-
   if (servers?.length) {
-    const data = servers?.find(item => item.id === ProductIdEnum.STATIC_RESIDENTIAL);
+    const data = servers?.find(
+      (item) => item.id === ProductIdEnum.STATIC_RESIDENTIAL
+    );
     if (data?.plans) {
       items = items.map((item, i) => ({
         ...item,
         id: data.plans?.[i]?.id,
         name: `Plan ${data.plans?.[i]?.name ?? 0}`,
         price: data.plans?.[i]?.price.final ?? 0,
-      }))
+      }));
     }
   }
 
   return (
-    <div className="flex flex-col gap-20">
+    <div className="flex flex-col gap-10">
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
           Icon={RotatingIcon}
@@ -115,7 +116,6 @@ export default async function StaticResidential() {
         />
       </div>
 
-
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {items?.map((item, i) => (
           <li
@@ -133,9 +133,7 @@ export default async function StaticResidential() {
               </div>
 
               <div className="flex flex-col gap-[10px]">
-                <p className="text-xl leading-5 font-semibold">
-                  {item.name}
-                </p>
+                <p className="text-xl leading-5 font-semibold">{item.name}</p>
                 <p className="text-sm leading-[19.6px] text-grey whitespace-pre-line">
                   {item.desc}
                 </p>
@@ -156,14 +154,14 @@ export default async function StaticResidential() {
                 href={{
                   pathname: ROUTES.STATIC_RESIDENTIAL_CONFIGURATOR,
                   query: {
-                    planId: item.id
-                  }
+                    planId: item.id,
+                  },
                 }}
                 variant="tertiary"
-                className="w-full">
+                className="w-full"
+              >
                 Buy now
               </Button>
-
             </div>
           </li>
         ))}
@@ -171,13 +169,15 @@ export default async function StaticResidential() {
 
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <EnterprisePlan />
-        <CustomPlan url={{
-          pathname: ROUTES.STATIC_RESIDENTIAL_CONFIGURATOR,
-          query: {
-            planId: items[0].id
-          }
-        }} />
+        <CustomPlan
+          url={{
+            pathname: ROUTES.STATIC_RESIDENTIAL_CONFIGURATOR,
+            query: {
+              planId: items[0].id,
+            },
+          }}
+        />
       </div>
     </div>
   );
-};
+}

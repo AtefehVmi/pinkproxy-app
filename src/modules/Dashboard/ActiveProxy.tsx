@@ -20,9 +20,13 @@ const ActiveProxy = () => {
     {
       icon: RotatingIcon,
       name: "Rotating\n Residential",
-      trafficLeft: isLoading ? <Loader /> : data?.premium?.unused_gb_sum ?? 0,
+      trafficLeft: isLoading ? (
+        <Loader />
+      ) : (
+        `${data?.premium?.unused_gb_sum ?? 0} GB`
+      ),
       orders: 24,
-      trafficUsage: 10,
+      trafficUsage: `${data?.premium?.used_gb_sum ?? 0} GB`,
     },
     {
       icon: RotatingIcon,
@@ -33,7 +37,7 @@ const ActiveProxy = () => {
         `${data?.budget?.availableTraffic ?? 0} GB`
       ),
       orders: 24,
-      trafficUsage: 10,
+      trafficUsage: `${data?.budget?.usedTraffic ?? 0} GB`,
     },
   ];
 
@@ -76,13 +80,13 @@ const ActiveProxy = () => {
             <div className="flex flex-col gap-2">
               <TextSmall>{item.trafficUsage}</TextSmall>
               <p className="text-sm leading-[14px] font-medium text-grey">
-                Traffic Usage
+                Traffic Used
               </p>
             </div>
           </div>
 
           <div className="mt-[36px]">
-            <ProgressBar progress={85} />
+            <ProgressBar progress={100} />
           </div>
         </div>
       ))}
