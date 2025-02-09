@@ -1,0 +1,136 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import Link from "next/link";
+import cn from "@/utils/cn";
+import HomeIcon from "public/icons/dashboard.svg";
+import ProxiesIcon from "public/icons/proxies.svg";
+import SettingsIcon from "public/icons/settings.svg";
+import WalletIcon from "public/icons/wallet.svg";
+import ReferralsIcon from "public/icons/referral.svg";
+import RotatingIcon from "public/icons/rotating.svg";
+import BudgetIcon from "public/icons/budget.svg";
+import StaticIcon from "public/icons/static.svg";
+import DatacenterIcon from "public/icons/datacenter.svg";
+import MobileIcon from "public/icons/mobile.svg";
+
+const MENU_ITEMS = [
+  { name: "Dashboard", icon: HomeIcon, href: "/" },
+  {
+    name: "Proxies",
+    icon: ProxiesIcon,
+    href: "/rotating-residential/overview",
+    children: [
+      {
+        name: "Rotating Residential",
+        icon: RotatingIcon,
+        href: "/rotating-residential/overview",
+      },
+      {
+        name: "Budget Residential",
+        icon: BudgetIcon,
+        href: "/budget-residential/overview",
+      },
+      {
+        name: "Static Residential",
+        icon: StaticIcon,
+        href: "/static-residential/overview",
+      },
+      {
+        name: "Datacenter IPV4",
+        icon: DatacenterIcon,
+        href: "/datacenter-ipv4/overview",
+      },
+      {
+        name: "Datacenter IPV6",
+        icon: DatacenterIcon,
+        href: "/datacenter-ipv6/overview",
+      },
+      { name: "24h LTE", icon: MobileIcon, href: "/lte/overview" },
+    ],
+  },
+  { name: "Wallet", icon: WalletIcon, href: "/profile" },
+  { name: "Referral", icon: ReferralsIcon, href: "/referrals" },
+  { name: "Settings", icon: SettingsIcon, href: "/settings/general" },
+];
+
+const MobileMenu = ({ className }: { className?: string }) => {
+  const pathname = usePathname();
+  const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
+
+  const handleChildClick = () => {
+    setIsProxiesMenuOpen(false);
+  };
+
+  return (
+    <div
+      className={`fixed bottom-0 left-0 w-full bg-white shadow-md ${className} border-t border-borderColor`}
+    >
+      <ul className="relative flex justify-around items-center p-4">
+        {MENU_ITEMS.map((item) => {
+          const isActive =
+            item.href.length > 1
+              ? pathname.includes(item.href)
+              : item.href === pathname;
+          const hasChildren = !!item.children;
+
+          return (
+            <li key={item.name}>
+              {hasChildren ? (
+                <button
+                  onClick={() => setIsProxiesMenuOpen(!isProxiesMenuOpen)}
+                >
+                  <item.icon
+                    className={cn(
+                      "w-6 h-6",
+                      isActive ? "text-primary" : "text-grey"
+                    )}
+                  />
+                </button>
+              ) : (
+                <Link href={item.href}>
+                  <item.icon
+                    className={cn(
+                      "w-6 h-6",
+                      isActive ? "text-primary" : "text-grey"
+                    )}
+                  />
+                </Link>
+              )}
+
+              {hasChildren && isProxiesMenuOpen && (
+                <ul className="absolute bottom-[55px] left-0 w-full mb-2 bg-white whitespace-nowrap flex flex-col gap-2.5 p-5 border-t border-borderColor">
+                  {item.children.map((child) => {
+                    const isChildActive = pathname.includes(child.href);
+                    return (
+                      <li key={child.name}>
+                        <Link
+                          href={child.href}
+                          className="flex items-center p-3.5 gap-3.5 hover:bg-active/50 text-base leading-none font-medium"
+                          onClick={handleChildClick}
+                        >
+                          <child.icon
+                            className={cn(
+                              "w-6 h-6",
+                              isChildActive ? "text-primary" : "text-grey"
+                            )}
+                          />
+                          <span className="text-sm text-black">
+                            {child.name}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
+
+export default MobileMenu;

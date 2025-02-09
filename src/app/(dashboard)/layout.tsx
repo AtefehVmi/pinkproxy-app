@@ -3,6 +3,7 @@ import { ProxiesDataProvider } from "@/contexts/proxiesData";
 import Navbar from "@/components/Navbar/Navbar";
 import MobileSidebar from "@/components/Sidebar/MobileSidebar";
 import DesktopSidebar from "@/components/Sidebar/DesktopSidebar";
+import MobileMenu from "@/components/Sidebar/MobileMenu";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,10 +21,12 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
       <Navbar />
       <div className="flex-grow flex">
         <MobileSidebar className="block md:hidden" />
+
         <DesktopSidebar className="hidden md:block" />
-        <main className="grow p-5">
+        <main className="grow p-5 mb-16">
           <ProxiesDataProvider>{children}</ProxiesDataProvider>
         </main>
+        <MobileMenu className="block md:hidden" />
       </div>
     </div>
   );
