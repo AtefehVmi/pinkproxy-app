@@ -1,6 +1,6 @@
 import axios from "axios";
 import { isServer } from "@/utils/isServer";
-import { Country, LTEProxyOption, ProxyData } from "./ApiModels";
+import { Country, ProxyData } from "./ApiModels";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
 
@@ -128,63 +128,4 @@ export async function changeProxyType(id: number, type: string): Promise<any> {
   return await instance.post(`/payments/order/${id}/change-type`, {
     type,
   });
-}
-
-export async function purchase(payload: {
-  plan?: {
-    id: number | string;
-    quantity?: number;
-    location?: number | string;
-    port?: string;
-  };
-  product?: {
-    id: number | string;
-    amount?: number;
-  };
-  promocode?: string;
-  method: string;
-}): Promise<any> {
-  return await instance.post(`/payments/purchase`, payload);
-}
-
-export async function estimatePrice(payload: {
-  plan?: {
-    id: number | string;
-    quantity?: number;
-    location?: number;
-    port?: string;
-  };
-  product?: {
-    id: number | string;
-    amount?: number;
-  };
-  promocode?: string;
-}): Promise<{
-  final: number;
-  original: number;
-  enough: boolean;
-  need: number;
-  promocode?: {
-    name: string;
-    discount: {
-      type: string;
-      value: number;
-    };
-  };
-}> {
-  return await instance.post(`/products/price`, payload);
-}
-
-export async function getLTEProxyCountries(): Promise<string[]> {
-  const { data } = await instance.get(`/products/lte/available`);
-  return data;
-}
-
-export async function getLTEProxyOptionsByCountry(
-  country: string
-): Promise<LTEProxyOption[]> {
-  const { data } = await instance.get(
-    `/products/lte/available?country=${country}`
-  );
-  return data;
 }

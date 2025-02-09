@@ -18,7 +18,7 @@ import { useDebounce } from "use-debounce";
 import {
   estimatePrice as estimatePriceAPI,
   purchase as purchaseAPI,
-} from "@/services/Api";
+} from "@/services/purchase";
 import { ProductIdEnum } from "@/constants/enums";
 import { toast } from "react-toastify";
 import { ROUTES } from "@/constants/routes";
@@ -66,9 +66,9 @@ const Cart = () => {
 
   const product = productId
     ? {
-        id: productId,
-        amount: productAmount || 1,
-      }
+      id: productId,
+      amount: productAmount || 1,
+    }
     : undefined;
 
   const planId = searchparams.get("planId");
@@ -80,11 +80,11 @@ const Cart = () => {
 
   const plan = planId
     ? {
-        id: planId,
-        quantity: quantity || 1,
-        location: location || undefined,
-        ...(protocol !== null && { port: protocol }),
-      }
+      id: planId,
+      quantity: quantity || 1,
+      location: location || undefined,
+      ...(protocol !== null && { port: protocol }),
+    }
     : undefined;
 
   //-------------------------------------------------------------------------------
@@ -275,9 +275,8 @@ const Cart = () => {
                   ) : (
                     <TextSmall className="text-grey">{`${discount?.toFixed(
                       2
-                    )}$ (${
-                      estimatePrice?.promocode?.discount?.value ?? 0
-                    }%)`}</TextSmall>
+                    )}$ (${estimatePrice?.promocode?.discount?.value ?? 0
+                      }%)`}</TextSmall>
                   )}
                 </div>
               </div>
@@ -289,9 +288,8 @@ const Cart = () => {
               {estimateLoading ? (
                 <Loader />
               ) : (
-                <p className="text-[28px] leading-7 font-medium">{`$${
-                  estimatePrice?.final?.toFixed(2) ?? 0
-                }`}</p>
+                <p className="text-[28px] leading-7 font-medium">{`$${estimatePrice?.final?.toFixed(2) ?? 0
+                  }`}</p>
               )}
             </div>
 

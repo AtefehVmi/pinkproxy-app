@@ -18,7 +18,7 @@ import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { estimatePrice } from "@/services/Api";
+import { estimatePrice } from "@/services/purchase";
 import Loader from "@/components/Loader";
 
 const features = [

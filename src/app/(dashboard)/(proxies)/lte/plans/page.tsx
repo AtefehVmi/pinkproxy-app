@@ -14,9 +14,13 @@ import Rotating from "public/icons/rotating-bg.svg";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
 import ChevronIcon from "public/icons/chevron-right.svg";
+import Loader from "@/components/Loader";
 import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
-import { getLTEProxyCountries, getLTEProxyOptionsByCountry } from "@/services/Api";
+import { QUERY_KEYS } from "@/constants/keys";
+import { estimatePrice } from "@/services/purchase";
+import { useQuery } from "@tanstack/react-query";
+import { getLTEProxyCountries, getLTEProxyOptionsByCountry } from "@/services/lte";
 
 const features = [
   "Precise Geo-Targeting",
@@ -51,6 +55,7 @@ const Configurator = () => {
     handleSubmit,
     watch,
     trigger,
+    getValues,
     formState: { errors }
   } = useForm<SchemaType>({
     resolver: zodResolver(schema),
@@ -60,6 +65,27 @@ const Configurator = () => {
   });
 
   const values = watch();
+
+  const { data, isLoading } = useQuery({
+    queryKey: [
+      ...QUERY_KEYS.ESTIMATE(
+        ProductIdEnum.LTE_MOBILE,
+        1,
+        getValues("planId")
+      ),
+      getValues("location"),
+      getValues("protocol"),
+      getValues("planId"),
+    ],
+    queryFn: () =>
+      estimatePrice({
+        product: { id: ProductIdEnum.LTE_MOBILE },
+        plan: {
+          id: getValues("planId"),
+          port: getValues("protocol")
+        },
+      }),
+  });
 
   //--------------------------------------------------------------------------------------------
 
@@ -204,27 +230,33 @@ const Configurator = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-white p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
-              <h4 className="text-lg leading-[18px] font-medium">
-                Custom plan details
-              </h4>
+              <h4 className="text-lg leading-none font-medium">Plan Details</h4>
               <div className="flex items-end">
-                <p className="text-[28px] leading-7 font-medium">$2.79</p>
-                <p className="text-lg leading-[18px] font-medium text-grey">
-                  /GB
+                {isLoading ? (
+                  <Loader />
+                ) : (
+                  <p className="text-[28px] leading-7 font-medium">
+                    ${data?.final?.toFixed(2) ?? 0}
+                  </p>
+                )}
+                <p className="text-lg leading-none font-medium text-grey">
+                  /IP
                 </p>
               </div>
-              <p className="text-lg leading-[18px] font-medium text-grey">
-                $200.20 per 50 GB
+              <p className="text-lg leading-none font-medium text-grey">
+                {isLoading ? (
+                  <Loader />
+                ) : data?.enough ? (
+                  "You have enough balance"
+                ) : (
+                  `You need $${data?.need ?? 0} more.`
+                )}
               </p>
             </div>
             <div className="flex flex-col gap-5">
               <Text>
                 Reliable access for low-mid volume, limited data tasks
               </Text>
-
-              <div className="bg-tertiary p-[10px] text-sm leading-[14px] font-medium text-grey">
-                Save: 20% ($10)
-              </div>
             </div>
           </div>
 
