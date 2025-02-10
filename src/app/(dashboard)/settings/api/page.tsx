@@ -8,6 +8,7 @@ import Button from "@/components/Button";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getProfile } from "@/services/user";
+import Link from "next/link";
 
 const Api = () => {
   const { data } = useQuery({
@@ -22,8 +23,8 @@ const Api = () => {
 
         <div className="flex justify-between items-center mt-[30px]">
           <div className="flex flex-col gap-2">
-            <TextSmall>Account username</TextSmall>
-            <Text>DigiProxy delivers versatile proxy solutions</Text>
+            <TextSmall>Api key</TextSmall>
+            <Text>Use this api key to use our reseller api</Text>
           </div>
           <InputText
             className="w-[20rem]"
@@ -44,7 +45,13 @@ const Api = () => {
               blocked.
             </Text>
           </div>
-          <Button variant="tertiary">Learn more</Button>
+          <Link
+            href={
+              "https://documenter.getpostman.com/view/31256605/2sA3XSCMLK#e37022a7-1077-44e2-ad0d-232c644a5468"
+            }
+          >
+            <Button variant="tertiary">Learn more</Button>
+          </Link>
         </div>
       </div>
     </div>
