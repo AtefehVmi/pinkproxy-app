@@ -59,9 +59,9 @@ export default async function BudgetResidential() {
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
           Icon={RotatingIcon}
-          title={"Rotating Residential pricing"}
+          title={"Budget Residential pricing"}
           desc={
-            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
+            "DigiProxy’s budget residential proxies make it easy to bypass geo-blocks, whether you’re viewing local news, checking regional search results, or scraping international data. You can handle large-scale tasks or browse multiple sites without hitting data limits. Enjoy smooth, unrestricted access to content worldwide."
           }
         />
         <Features

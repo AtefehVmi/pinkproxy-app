@@ -98,7 +98,7 @@ export default async function DatacenterIPV4() {
           Icon={RotatingIcon}
           title={"Datacenter IPv4 pricing"}
           desc={
-            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
+            "Our Datacenter IPv4 Proxies provide affordable proxy services, making them an excellent choice for businesses looking to reduce costs while still accessing the speed and performance of high-quality proxies. With low latency and consistent uptime, these proxies ensure a smooth experience even for high-volume tasks."
           }
         />
         <Features

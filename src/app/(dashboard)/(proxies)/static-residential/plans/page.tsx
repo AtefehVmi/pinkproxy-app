@@ -98,9 +98,9 @@ export default async function StaticResidential() {
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
           Icon={RotatingIcon}
-          title={"Rotating Residential pricing"}
+          title={"Static Residential pricing"}
           desc={
-            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
+            "With static residential proxies, you get the same IP address throughout your session, which is essential for tasks like account management, ad fraud detection, and location-based research. This consistency helps avoid detection from websites and allows your activities to appear natural."
           }
         />
         <Features

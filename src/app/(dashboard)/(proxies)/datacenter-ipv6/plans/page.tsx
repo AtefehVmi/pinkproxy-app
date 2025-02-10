@@ -100,7 +100,7 @@ export default async function DatacenterIPV6() {
           Icon={RotatingIcon}
           title={"Datacenter IPv6 Pricing"}
           desc={
-            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
+            "Our proxies are specifically optimized for high-volume data scraping, web crawling, and automation. By using a large pool of IPv6 addresses, DigiProxy minimizes the likelihood of IP bans, ensuring that your bulk tasks proceed smoothly and efficiently. This makes them a perfect choice for those needing IPv6 proxies for bulk tasks, such as collecting massive datasets from a variety of online sources."
           }
         />
         <Features

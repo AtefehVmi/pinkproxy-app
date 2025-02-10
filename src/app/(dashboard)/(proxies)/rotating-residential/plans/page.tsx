@@ -62,7 +62,7 @@ export default async function RotatingResidential() {
           Icon={RotatingIcon}
           title={"Rotating Residential pricing"}
           desc={
-            "DigiProxy’s rotating residential proxies are engineered for seamless performance across diverse use cases. Whether scaling web scraping projects, managing social media campaigns, or unlocking geo-restricted content, our proxies deliver unmatched precision and reliability."
+            "DigiProxy’s rotating residential proxies offer real ISP-assigned IPs, helping you avoid bans, CAPTCHAs, and geo-blocks while staying completely anonymous. Designed for large-scale scraping, they deliver fast, reliable connections to extract data efficiently."
           }
         />
         <Features

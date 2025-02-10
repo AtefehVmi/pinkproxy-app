@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import useFetch from "@/hooks/useFetch";
 import Button from "@/components/Button";
 import Text from "@/components/Text";
@@ -46,6 +46,70 @@ const paymentOptions: Option<string>[] = [
   },
 ];
 
+const productInfo: Record<ProductIdEnum, JSX.Element> = {
+  [ProductIdEnum.RESIDENTIAL]: (
+    <>
+      DigiProxy’s rotating residential proxies offer real ISP-assigned IPs,
+      helping you avoid bans, CAPTCHAs, and geo-blocks while staying completely
+      anonymous. Designed for large-scale scraping, they deliver fast, reliable
+      connections to extract data efficiently.
+    </>
+  ),
+  [ProductIdEnum.ROTATING_RESIDENTIAL]: (
+    <>
+      DigiProxy’s rotating residential proxies offer real ISP-assigned IPs,
+      helping you avoid bans, CAPTCHAs, and geo-blocks while staying completely
+      anonymous. Designed for large-scale scraping, they deliver fast, reliable
+      connections to extract data efficiently.
+    </>
+  ),
+  [ProductIdEnum.BUDGET_RESIDENTIAL]: (
+    <>
+      DigiProxy’s budget residential proxies make it easy to bypass geo-blocks,
+      whether you’re viewing local news, checking regional search results, or
+      scraping international data. You can handle large-scale tasks or browse
+      multiple sites without hitting data limits. Enjoy smooth, unrestricted
+      access to content worldwide.
+    </>
+  ),
+  [ProductIdEnum.DATACENTER]: (
+    <>
+      Our Datacenter IPv4 Proxies provide affordable proxy services, making them
+      an excellent choice for businesses looking to reduce costs while still
+      accessing the speed and performance of high-quality proxies. With low
+      latency and consistent uptime, these proxies ensure a smooth experience
+      even for high-volume tasks.
+    </>
+  ),
+  [ProductIdEnum.IPV6_DATACENTER]: (
+    <>
+      Our proxies are specifically optimized for high-volume data scraping, web
+      crawling, and automation. By using a large pool of IPv6 addresses,
+      DigiProxy minimizes the likelihood of IP bans, ensuring that your bulk
+      tasks proceed smoothly and efficiently. This makes them a perfect choice
+      for those needing IPv6 proxies for bulk tasks, such as collecting massive
+      datasets from a variety of online sources.
+    </>
+  ),
+
+  [ProductIdEnum.STATIC_RESIDENTIAL]: (
+    <>
+      With static residential proxies, you get the same IP address throughout
+      your session, which is essential for tasks like account management, ad
+      fraud detection, and location-based research. This consistency helps avoid
+      detection from websites and allows your activities to appear natural.
+    </>
+  ),
+  [ProductIdEnum.LTE_MOBILE]: (
+    <>
+      Many digital services and platforms restrict content to mobile IP
+      addresses. DigiProxy’s LTE proxies enable you to access mobile-only
+      content and services seamlessly, providing full access to mobile apps,
+      websites, and services.
+    </>
+  ),
+};
+
 const Cart = () => {
   const router = useRouter();
   const [promocode, setPromocode] = useState("");
@@ -56,7 +120,7 @@ const Cart = () => {
   //------------------------------------------------------------------------------
 
   const searchparams = useSearchParams();
-  let productId: number = 0;
+  let productId: ProductIdEnum = -1;
   if (searchparams.has("productId")) {
     productId = parseInt(searchparams.get("productId")!);
   }
@@ -66,9 +130,9 @@ const Cart = () => {
 
   const product = productId
     ? {
-      id: productId,
-      amount: productAmount || 1,
-    }
+        id: productId,
+        amount: productAmount || 1,
+      }
     : undefined;
 
   const planId = searchparams.get("planId");
@@ -80,11 +144,11 @@ const Cart = () => {
 
   const plan = planId
     ? {
-      id: planId,
-      quantity: quantity || 1,
-      location: location || undefined,
-      ...(protocol !== null && { port: protocol }),
-    }
+        id: planId,
+        quantity: quantity || 1,
+        location: location || undefined,
+        ...(protocol !== null && { port: protocol }),
+      }
     : undefined;
 
   //-------------------------------------------------------------------------------
@@ -197,16 +261,18 @@ const Cart = () => {
                   <h4 className="text-lg leading-[18px] font-medium">
                     {productName}
                   </h4>
-                  <div className="flex items-end">
-                    <p className="text-[28px] leading-7 font-medium">$2.79</p>
-                    <p className="text-lg leading-[18px] font-medium text-grey">
-                      /GB
-                    </p>
-                  </div>
                 </div>
                 <div className="flex flex-col gap-5">
                   <Text>
-                    Reliable access for low-mid volume, limited data tasks
+                    {productInfo[productId] ?? (
+                      <p>
+                        DigiProxy’s rotating residential proxies offer real
+                        ISP-assigned IPs, helping you avoid bans, CAPTCHAs, and
+                        geo-blocks while staying completely anonymous. Designed
+                        for large-scale scraping, they deliver fast, reliable
+                        connections to extract data efficiently.
+                      </p>
+                    )}
                   </Text>
                 </div>
               </div>
@@ -275,8 +341,9 @@ const Cart = () => {
                   ) : (
                     <TextSmall className="text-grey">{`${discount?.toFixed(
                       2
-                    )}$ (${estimatePrice?.promocode?.discount?.value ?? 0
-                      }%)`}</TextSmall>
+                    )}$ (${
+                      estimatePrice?.promocode?.discount?.value ?? 0
+                    }%)`}</TextSmall>
                   )}
                 </div>
               </div>
@@ -288,8 +355,9 @@ const Cart = () => {
               {estimateLoading ? (
                 <Loader />
               ) : (
-                <p className="text-[28px] leading-7 font-medium">{`$${estimatePrice?.final?.toFixed(2) ?? 0
-                  }`}</p>
+                <p className="text-[28px] leading-7 font-medium">{`$${
+                  estimatePrice?.final?.toFixed(2) ?? 0
+                }`}</p>
               )}
             </div>
 
