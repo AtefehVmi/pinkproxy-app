@@ -11,6 +11,7 @@ import {
 } from "@/services/notifications";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 const Notifications = () => {
   const [dashboardSettings, setDashboardSettings] = useState({
@@ -61,8 +62,10 @@ const Notifications = () => {
       await queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.NOTIFICATIONS_SETTINGS,
       });
+      toast.success("Changes saved successfully");
     } catch (err) {
-      console.error("Error updating settings:", err);
+      console.log(err);
+      toast.error("Error updating settings");
     } finally {
       setLoading(false);
     }
