@@ -69,11 +69,6 @@ const SIDEBAR_ITEMS = [
     icon: ReferralsIcon,
     href: "/referrals",
   },
-  {
-    name: "Settings",
-    icon: SettingsIcon,
-    href: "/settings/general",
-  },
 ];
 
 export default function SidebarContent() {
@@ -226,6 +221,33 @@ export default function SidebarContent() {
             </span>
             <span className="text-lg leading-[18px] font-medium">
               Documents
+            </span>
+          </Link>
+        </button>
+        <button
+          className={cn(
+            "flex items-center justify-between cursor-pointer w-full",
+            pathname.includes("/settings") && "bg-active/50"
+          )}
+        >
+          <Link
+            className={cn(`flex items-center gap-4 px-5 py-4 grow`)}
+            href={"/settings/general"}
+          >
+            <span
+              className={cn(
+                pathname.includes("/settings") ? "text-primary" : "text-grey"
+              )}
+            >
+              <SettingsIcon />
+            </span>
+            <span
+              className={cn(
+                "text-lg leading-[18px] font-medium",
+                pathname.includes("/settings") ? "text-black" : "text-grey"
+              )}
+            >
+              Settings
             </span>
           </Link>
         </button>
