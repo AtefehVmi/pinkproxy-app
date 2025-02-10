@@ -6,7 +6,6 @@ import TextSmall from "@/components/TextSmall";
 import { QUERY_KEYS } from "@/constants/keys";
 import { useQuery } from "@tanstack/react-query";
 import RotatingIcon from "public/icons/rotating-bg.svg";
-import SettingsIcon from "public/icons/settings-4-fill.svg";
 import Loader from "@/components/Loader";
 import { getResidentialDetails } from "@/services/residential";
 
