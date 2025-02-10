@@ -16,7 +16,6 @@ import MobileIcon from "public/icons/mobile.svg";
 import ChevronIcon from "public/icons/chevron-down.svg";
 import BulbIcon from "public/icons/lightbulb-fill.svg";
 import SupportIcon from "public/icons/message-fill.svg";
-import DocumentIcon from "public/icons/file-text-fill.svg";
 
 import cn from "@/utils/cn";
 import useDisclosure from "@/hooks/useDisclosure";
