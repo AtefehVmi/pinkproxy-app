@@ -101,7 +101,7 @@ export default function SidebarContent() {
               )}
             >
               <div
-                onClick={!hasChildren ? undefined : toggleProxiesMenu} // Only toggle menu if the item has children
+                onClick={hasChildren ? toggleProxiesMenu : undefined} // Only toggle menu if the item has children
                 className={cn(
                   "flex items-center justify-between cursor-pointer",
                   hasChildren && "hover:bg-active/50"
@@ -109,7 +109,13 @@ export default function SidebarContent() {
               >
                 <Link
                   href={item.href}
-                  onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
+                  onClick={(e) => {
+                    if (hasChildren) {
+                      e.preventDefault();
+                      toggleProxiesMenu();
+                    }
+                    e.stopPropagation(); // Prevent parent `onClick` from firing
+                  }}
                   className={cn(
                     `flex items-center gap-4 px-5 py-4 grow`,
                     isActive && !hasChildren ? "text-black" : "text-grey"
