@@ -102,6 +102,7 @@ export default async function StaticResidential() {
           desc={
             "With static residential proxies, you get the same IP address throughout your session, which is essential for tasks like account management, ad fraud detection, and location-based research. This consistency helps avoid detection from websites and allows your activities to appear natural."
           }
+          href="https://digiproxy.cc/products/static-residential-proxy"
         />
         <Features
           features={[

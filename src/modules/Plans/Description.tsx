@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Chevron from "public/icons/chevron-right.svg";
 import React from "react";
 
@@ -5,9 +6,15 @@ interface DescriptionProps {
   title: string;
   desc: string;
   Icon: React.ElementType;
+  href: string;
 }
 
-const Description: React.FC<DescriptionProps> = ({ title, desc, Icon }) => {
+const Description: React.FC<DescriptionProps> = ({
+  title,
+  desc,
+  Icon,
+  href,
+}) => {
   return (
     <div className="flex flex-col gap-5 bg-white p-6 w-full">
       <div className="flex gap-[14px] items-center">
@@ -17,12 +24,12 @@ const Description: React.FC<DescriptionProps> = ({ title, desc, Icon }) => {
 
       <p className="text-sm leading-[19.6px] text-grey">{desc}</p>
 
-      <div className="flex items-center gap-[10px]">
+      <Link href={href} className="flex items-center gap-[10px]">
         <p className="font-semibold text-sm leading-[19.6px] text-grey">
           Learn more
         </p>
         <Chevron />
-      </div>
+      </Link>
     </div>
   );
 };

@@ -186,6 +186,9 @@ const Cart = () => {
         toast.error(res.message);
       } else {
         toast.success(res.message);
+        if (paymentMethod === "crypto") {
+          return router.push(res.url);
+        }
         router.replace(ROUTES.DASHBOARD);
       }
     });
@@ -199,7 +202,7 @@ const Cart = () => {
 
   switch (productId) {
     case ProductIdEnum.ROTATING_RESIDENTIAL:
-      productName = "Rotating Residential";
+      productName = "Premium Residential";
       break;
     case ProductIdEnum.BUDGET_RESIDENTIAL:
       productName = "Budget Residential";

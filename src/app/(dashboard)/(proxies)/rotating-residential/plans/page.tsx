@@ -60,10 +60,11 @@ export default async function RotatingResidential() {
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
           Icon={RotatingIcon}
-          title={"Rotating Residential pricing"}
+          title={"Premium Residential pricing"}
           desc={
             "DigiProxy’s rotating residential proxies offer real ISP-assigned IPs, helping you avoid bans, CAPTCHAs, and geo-blocks while staying completely anonymous. Designed for large-scale scraping, they deliver fast, reliable connections to extract data efficiently."
           }
+          href="https://digiproxy.cc/products/rotating-residential-proxy"
         />
         <Features
           features={[

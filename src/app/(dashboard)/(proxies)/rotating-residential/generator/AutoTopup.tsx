@@ -9,30 +9,37 @@ type PropsType = {
 };
 
 export default function AutoTopup(props: PropsType) {
-  const {
-    className
-  } = props;
+  const { className } = props;
 
   return (
-    <div className={cn("bg-white p-5 flex justify-center items-stretch flex-col md:flex-row gap-8", className)}>
+    <div
+      className={cn(
+        "bg-white p-5 flex justify-center items-stretch flex-col md:flex-row gap-8",
+        className
+      )}
+    >
       <div className="w-full flex flex-col gap-6">
         <p className="font-medium text-lg">Auto Top-up</p>
         <InputText
           fullWidth
           label="When to add"
           placeholder="Enter value"
-          endAdornment={<span className="text-grey font-medium text-base">GB</span>}
+          endAdornment={
+            <span className="text-grey font-medium text-base">GB</span>
+          }
         />
         <InputText
           fullWidth
           label="Amount to add"
           placeholder="Enter value"
-          endAdornment={<span className="text-grey font-medium text-base">GB</span>}
+          endAdornment={
+            <span className="text-grey font-medium text-base">GB</span>
+          }
         />
       </div>
       <div className="w-full flex flex-col justify-between">
         <div className="bg-active p-5 flex flex-col gap-5">
-          <p className="font-medium text-lg">Rotating Residential</p>
+          <p className="font-medium text-lg">Premium Residential</p>
           <div className="flex justify-between items-center font-medium">
             <div className="flex justify-center items-center">
               <span className="text-3xl">$20</span>
@@ -43,10 +50,14 @@ export default function AutoTopup(props: PropsType) {
               Save: 20% ($10)
             </div>
           </div>
-          <p className="font-medium text-sm text-grey">Example description for Top Up price block </p>
+          <p className="font-medium text-sm text-grey">
+            Example description for Top Up price block{" "}
+          </p>
         </div>
-        <Button variant="primary" className="!py-3 mt-4 w-full">Enable auto top-up</Button>
+        <Button variant="primary" className="!py-3 mt-4 w-full">
+          Enable auto top-up
+        </Button>
       </div>
     </div>
-  )
+  );
 }

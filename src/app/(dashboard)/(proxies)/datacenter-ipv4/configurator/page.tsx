@@ -20,6 +20,7 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { estimatePrice } from "@/services/purchase";
 import Loader from "@/components/Loader";
+import HorizontalScroll from "@/components/HorizontalScroll";
 
 const features = [
   "Precise Geo-Targeting",
@@ -120,7 +121,8 @@ const Configurator = () => {
                 Static Residential
               </h3>
               <p className="text-sm leading-none text-grey">
-                Engineered for seamless performance across diverse use cases
+                Designed for large-scale scraping, they deliver fast, reliable
+                connections.
               </p>
             </div>
           </div>
@@ -155,19 +157,20 @@ const Configurator = () => {
               }}
             />
           </div>
-
-          <TabMenu
-            label="Select period"
-            fullWidth
-            colorVariant="tertiary"
-            variant="fill"
-            value={values.planId}
-            onChange={({ value }) => {
-              setValue("planId", value);
-              trigger("planId");
-            }}
-            options={proxiesData.datacenter.plans}
-          />
+          <HorizontalScroll>
+            <TabMenu
+              label="Select period"
+              fullWidth
+              colorVariant="tertiary"
+              variant="fill"
+              value={values.planId}
+              onChange={({ value }) => {
+                setValue("planId", value);
+                trigger("planId");
+              }}
+              options={proxiesData.datacenter.plans}
+            />
+          </HorizontalScroll>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -198,7 +201,8 @@ const Configurator = () => {
             </div>
             <div className="flex flex-col gap-5">
               <Text>
-                Reliable access for low-mid volume, limited data tasks
+                Designed for large-scale scraping, they deliver fast, reliable
+                connections.
               </Text>
             </div>
           </div>

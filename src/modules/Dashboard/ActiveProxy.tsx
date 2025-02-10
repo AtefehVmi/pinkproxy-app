@@ -96,7 +96,7 @@ const ActiveProxy = () => {
           <div className="flex gap-[14px] items-center">
             <RotatingIcon />
             <p className="text-lg leading-[23.4px] font-medium whitespace-pre-line">
-              Rotating Residential
+              Premium Residential
             </p>
           </div>
 

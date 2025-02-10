@@ -62,7 +62,7 @@ const Configurator = () => {
             <Rotating />
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-[18px]">
-                Rotating Residential
+                Premium Residential
               </h3>
               <p className="text-sm leading-[14px] text-grey">
                 Creating new order
@@ -170,7 +170,8 @@ const Configurator = () => {
             </div>
             <div className="flex flex-col gap-5">
               <Text>
-                Reliable access for low-mid volume, limited data tasks
+                Designed for large-scale scraping, they deliver fast, reliable
+                connections to extract data efficiently
               </Text>
             </div>
           </div>

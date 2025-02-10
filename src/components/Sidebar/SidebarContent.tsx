@@ -29,7 +29,7 @@ const SIDEBAR_ITEMS = [
     href: "/rotating-residential/overview",
     children: [
       {
-        name: "Rotating Residential",
+        name: "Premium Residential",
         icon: RotatingIcon,
         href: "/rotating-residential/overview",
       },

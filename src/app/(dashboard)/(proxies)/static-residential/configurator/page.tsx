@@ -20,6 +20,7 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { estimatePrice } from "@/services/purchase";
 import Loader from "@/components/Loader";
+import HorizontalScroll from "@/components/HorizontalScroll";
 
 const features = [
   "Precise Geo-Targeting",
@@ -156,19 +157,20 @@ const Configurator = () => {
               }}
             />
           </div>
-
-          <TabMenu
-            label="Select period"
-            fullWidth
-            colorVariant="tertiary"
-            variant="fill"
-            value={values.planId}
-            onChange={({ value }) => {
-              setValue("planId", value);
-              trigger("planId");
-            }}
-            options={proxiesData.staticResidential.plans}
-          />
+          <HorizontalScroll>
+            <TabMenu
+              label="Select period"
+              fullWidth
+              colorVariant="tertiary"
+              variant="fill"
+              value={values.planId}
+              onChange={({ value }) => {
+                setValue("planId", value);
+                trigger("planId");
+              }}
+              options={proxiesData.staticResidential.plans}
+            />
+          </HorizontalScroll>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -201,7 +203,8 @@ const Configurator = () => {
             </div>
             <div className="flex flex-col gap-5">
               <Text>
-                Reliable access for low-mid volume, limited data tasks
+                Helps avoid detection from websites and allows your activities
+                to appear natural.
               </Text>
             </div>
           </div>
