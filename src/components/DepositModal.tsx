@@ -127,7 +127,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
             <Button
               onClick={onClose}
               className="!py-3 !px-[18px]"
-              variant="ghost"
+              variant="tertiary"
             >
               Cancel
             </Button>

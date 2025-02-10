@@ -19,6 +19,8 @@ import SupportIcon from "public/icons/message-fill.svg";
 import DocumentIcon from "public/icons/file-text-fill.svg";
 
 import cn from "@/utils/cn";
+import useDisclosure from "@/hooks/useDisclosure";
+import SuggestionModal from "../SuggestionModal";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", icon: HomeIcon, href: "/" },
@@ -74,6 +76,7 @@ const SIDEBAR_ITEMS = [
 export default function SidebarContent() {
   const pathname = usePathname();
   const router = useRouter();
+  const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
 
   const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
 
@@ -186,6 +189,7 @@ export default function SidebarContent() {
 
       <div className="text-grey">
         <button
+          onClick={onOpen}
           className={cn(
             "flex gap-4 items-center justify-between cursor-pointer px-5 py-4"
           )}
@@ -195,6 +199,7 @@ export default function SidebarContent() {
           </span>
           <span className="text-lg leading-none font-medium">Suggestions</span>
         </button>
+        <SuggestionModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
         <button
           className={cn(
             "flex gap-4 items-center justify-between cursor-pointer px-5 py-4"
