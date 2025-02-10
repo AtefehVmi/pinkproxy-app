@@ -52,10 +52,6 @@ const ActiveProxy = () => {
                 {item.name}
               </p>
             </div>
-
-            <div className="p-[10px] bg-active rounded-[4px]">
-              <SettingsIcon className="text-grey" />
-            </div>
           </div>
 
           <div className="flex justify-between mt-10">
@@ -63,15 +59,6 @@ const ActiveProxy = () => {
               <TextSmall>{item.trafficLeft}</TextSmall>
               <p className="text-sm leading-[14px] font-medium text-grey">
                 Traffic Left
-              </p>
-            </div>
-
-            <div className="w-[1px] h-full bg-borderColor"></div>
-
-            <div className="flex flex-col gap-2">
-              <TextSmall>{item.orders}</TextSmall>
-              <p className="text-sm leading-[14px] font-medium text-grey">
-                Orders
               </p>
             </div>
 
@@ -92,23 +79,23 @@ const ActiveProxy = () => {
       ))}
 
       <div className="bg-white flex flex-col gap-5 p-6">
-        <div className="flex justify-between items-center">
+        <div className="flex fro justify-between items-center">
           <div className="flex gap-[14px] items-center">
             <RotatingIcon />
             <p className="text-lg leading-[23.4px] font-medium whitespace-pre-line">
-              Premium Residential
+              Static Residential
             </p>
           </div>
 
           <div className="flex items-end">
-            <p className="text-xl leading-5 font-medium">$2.79</p>
+            <p className="text-xl leading-5 font-medium">$2.00</p>
             <p className="text-sm leading-[14px] font-semibold text-grey">
-              /GB
+              /Day
             </p>
           </div>
         </div>
 
-        <Text className="text-grey">
+        <Text className="grow text-grey">
           Scrape any data with real residential proxies to avoid getting
           blocked.
         </Text>
