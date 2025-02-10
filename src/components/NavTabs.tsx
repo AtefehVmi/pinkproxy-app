@@ -33,10 +33,13 @@ const NavTabs = ({ className, options }: PropsType) => {
     "/:base/:tab"
   );
 
-  const defaultOptions =
-    options || staticRoutes.some((route) => pathname.includes(route))
+  let defaultOptions = options;
+
+  if (!defaultOptions || !options?.length) {
+    defaultOptions = staticRoutes.some((route) => pathname.includes(route))
       ? tabOptions.staticPages
       : tabOptions.default;
+  }
 
   return (
     <nav className={cn("overflow-x-auto [scrollbar-width:none]", className)}>

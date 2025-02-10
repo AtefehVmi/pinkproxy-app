@@ -218,24 +218,6 @@ export default function SidebarContent() {
           <span className="text-lg leading-[18px] font-medium">Support</span>
         </button>
         <button
-          className={cn("flex items-center justify-between cursor-pointer")}
-        >
-          <Link
-            href={
-              "https://documenter.getpostman.com/view/31256605/2sA3XSCMLK#e37022a7-1077-44e2-ad0d-232c644a5468"
-            }
-            target="_blank"
-            className={cn(`flex items-center gap-4 px-5 py-4 grow`)}
-          >
-            <span className={cn("text-grey")}>
-              <DocumentIcon />
-            </span>
-            <span className="text-lg leading-[18px] font-medium">
-              Documents
-            </span>
-          </Link>
-        </button>
-        <button
           className={cn(
             "flex items-center justify-between cursor-pointer w-full",
             pathname.includes("/settings") && "bg-active/50"
