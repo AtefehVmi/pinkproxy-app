@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
@@ -33,6 +33,7 @@ const registerSchema = z
 type RegisterFormData = z.infer<typeof registerSchema>;
 
 const RegisterPage: React.FC = () => {
+  const [checked, setChecked] = useState(false);
   const {
     watch,
     handleSubmit,
@@ -159,6 +160,22 @@ const RegisterPage: React.FC = () => {
               trigger("confirmPassword");
             }}
           />
+
+          <div className="flex items-center">
+            <input
+              id="terms"
+              type="checkbox"
+              className="accent-primary"
+              checked={checked}
+              onChange={() => setChecked(!checked)}
+            />
+            <label
+              htmlFor="terms"
+              className="text-grey text-sm font-medium ml-2"
+            >
+              By signing up i agree to digiproxy&apos;s terms of service
+            </label>
+          </div>
         </div>
 
         {/* <div className="flex justify-center w-full">
@@ -171,7 +188,12 @@ const RegisterPage: React.FC = () => {
           />
         </div> */}
         <div className="flex flex-col gap-2">
-          <Button type="submit" variant="primary" className="w-full !py-3.5">
+          <Button
+            disabled={!checked}
+            type="submit"
+            variant="primary"
+            className="w-full !py-3.5"
+          >
             Continue
           </Button>
           <Link
