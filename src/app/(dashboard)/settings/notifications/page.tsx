@@ -13,19 +13,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 const Notifications = () => {
-  const [emailSettings] = useState({
+  const [dashboardSettings, setDashboardSettings] = useState({
     updates: false,
     promotions: false,
     support: false,
     payments: false,
   });
 
-  const [dashboardsettings, setDashboardSettings] = useState({
-    updates: false,
-    promotions: false,
-    support: false,
-    payments: false,
-  });
+  const [loading, setLoading] = useState(false);
 
   const queryClient = useQueryClient();
   const { data: settings } = useQuery({
@@ -44,18 +39,32 @@ const Notifications = () => {
     }
   }, [settings]);
 
-  const handleToggleDashboard = async (key: keyof typeof dashboardsettings) => {
-    const newValue = !dashboardsettings[key];
-    setDashboardSettings((prev) => ({ ...prev, [key]: newValue }));
+  const handleToggleDashboard = (key: keyof typeof dashboardSettings) => {
+    setDashboardSettings((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
+  const handleReset = () => {
+    if (settings) {
+      setDashboardSettings({
+        updates: settings.updates ?? false,
+        promotions: settings.promotions ?? false,
+        support: settings.support ?? false,
+        payments: settings.payments ?? false,
+      });
+    }
+  };
+
+  const handleSave = async () => {
+    setLoading(true);
     try {
-      await patchNotifications({ [key]: newValue });
-      queryClient.invalidateQueries({
+      await patchNotifications(dashboardSettings);
+      await queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.NOTIFICATIONS_SETTINGS,
       });
     } catch (err) {
-      console.log("Error updating settings:", err);
-      setDashboardSettings((prev) => ({ ...prev, [key]: !newValue }));
+      console.error("Error updating settings:", err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -67,10 +76,7 @@ const Notifications = () => {
             Notifications settings
           </h2>
 
-          <div className="flex items-center gap-10">
-            <p className="text-sm leading-[14px] text-grey">Dashboard</p>
-            <p className="text-sm leading-[14px] text-grey">Email</p>
-          </div>
+          <p className="text-sm leading-[14px] text-grey">Dashboard</p>
         </div>
 
         <div className="flex flex-col gap-[30px] mt-[30px]">
@@ -81,13 +87,10 @@ const Notifications = () => {
                 Receive general updates notifications that are important
               </Text>
             </div>
-            <div className="flex items-center gap-[30px]">
-              <ToggleBox
-                checked={dashboardsettings.updates}
-                onChange={() => handleToggleDashboard("updates")}
-              />
-              <ToggleBox checked={emailSettings.updates} />
-            </div>
+            <ToggleBox
+              checked={dashboardSettings.updates}
+              onChange={() => handleToggleDashboard("updates")}
+            />
           </div>
 
           <div className="flex items-center justify-between">
@@ -98,13 +101,10 @@ const Notifications = () => {
                 discounts
               </Text>
             </div>
-            <div className="flex items-center gap-[30px]">
-              <ToggleBox
-                onChange={() => handleToggleDashboard("promotions")}
-                checked={dashboardsettings.promotions}
-              />
-              <ToggleBox checked={emailSettings.promotions} />
-            </div>
+            <ToggleBox
+              onChange={() => handleToggleDashboard("promotions")}
+              checked={dashboardSettings.promotions}
+            />
           </div>
 
           <div className="flex items-center justify-between">
@@ -115,13 +115,10 @@ const Notifications = () => {
                 answered
               </Text>
             </div>
-            <div className="flex items-center gap-[30px]">
-              <ToggleBox
-                checked={dashboardsettings.support}
-                onChange={() => handleToggleDashboard("support")}
-              />
-              <ToggleBox checked={emailSettings.support} />
-            </div>
+            <ToggleBox
+              checked={dashboardSettings.support}
+              onChange={() => handleToggleDashboard("support")}
+            />
           </div>
 
           <div className="flex items-center justify-between">
@@ -132,19 +129,18 @@ const Notifications = () => {
                 failure and etc
               </Text>
             </div>
-            <div className="flex items-center gap-[30px]">
-              <ToggleBox
-                onChange={() => handleToggleDashboard("payments")}
-                checked={dashboardsettings.payments}
-              />
-              <ToggleBox checked={emailSettings.payments} />
-            </div>
+            <ToggleBox
+              onChange={() => handleToggleDashboard("payments")}
+              checked={dashboardSettings.payments}
+            />
           </div>
         </div>
 
         <div className="mt-10 flex gap-[10px] w-1/3">
-          <Button className="w-1/2">Save</Button>
-          <Button variant="tertiary" className="w-1/2">
+          <Button onClick={handleSave} disabled={loading} className="w-1/2">
+            {loading ? "Saving..." : "Save"}
+          </Button>
+          <Button onClick={handleReset} variant="tertiary" className="w-1/2">
             Cancel
           </Button>
         </div>
