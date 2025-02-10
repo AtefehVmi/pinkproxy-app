@@ -56,6 +56,7 @@ const EditPasswordField = () => {
   const onSubmit: SubmitHandler<SubmitChangePassword> = async (data) => {
     try {
       await changePasswordFetch(data);
+      handleClose();
       toast.success("Password successfully changed");
     } catch (error) {
       console.log("failed", error);
@@ -67,6 +68,7 @@ const EditPasswordField = () => {
   return (
     <div className="relative w-[20rem] h-6">
       <InputText
+        readOnly
         type="password"
         defaultValue={"dummyvalue"}
         className="w-[20rem]"
@@ -95,7 +97,7 @@ const EditPasswordField = () => {
               <InputText
                 error={!!errors.currentPassword?.message}
                 description={errors.currentPassword?.message}
-                value={values.currentPassword}
+                value={values.currentPassword ?? ""}
                 onChange={({ target: { value } }) => {
                   setValue("currentPassword", value);
                   trigger("currentPassword");
@@ -110,7 +112,7 @@ const EditPasswordField = () => {
               <InputText
                 error={!!errors.newPassword?.message}
                 description={errors.newPassword?.message}
-                value={values.newPassword}
+                value={values.newPassword ?? ""}
                 onChange={({ target: { value } }) => {
                   setValue("newPassword", value);
                   trigger("newPassword");
@@ -125,7 +127,7 @@ const EditPasswordField = () => {
               <InputText
                 error={!!errors.repeatPassword?.message}
                 description={errors.repeatPassword?.message}
-                value={values.repeatPassword}
+                value={values.repeatPassword ?? ""}
                 onChange={({ target: { value } }) => {
                   setValue("repeatPassword", value);
                   trigger("repeatPassword");
