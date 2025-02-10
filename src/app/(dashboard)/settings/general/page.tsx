@@ -46,6 +46,7 @@ const General = () => {
             </div>
             <InputText
               readOnly
+              disabled
               value={user?.email}
               placeholder="Email"
               className="placeholder:text-black w-[20rem]"
@@ -58,6 +59,7 @@ const General = () => {
             </div>
             <InputText
               readOnly
+              disabled
               value={`${user?.firstName} ${user?.lastName}`}
               placeholder="Full Name"
               className="placeholder:text-black w-[20rem]"
