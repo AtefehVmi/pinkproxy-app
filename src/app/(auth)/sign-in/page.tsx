@@ -88,7 +88,10 @@ const LoginPage: React.FC = () => {
 
         <div className="w-full flex justify-between items-center">
           <InputCheckbox label="Remember me" />
-          <Link href="/" className="text-sm font-medium text-grey">
+          <Link
+            href={ROUTES.FORGOT_PASSWORD}
+            className="text-sm font-medium text-grey"
+          >
             Forgot password?
           </Link>
         </div>

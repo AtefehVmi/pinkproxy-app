@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import useFetch from "@/hooks/useFetch";
 import { forgotPassword } from "@/services/Api";
+import { toast } from "react-toastify";
 // import { Turnstile } from "@marsidev/react-turnstile";
 
 const forgotPasswordSchema = z.object({
@@ -42,8 +43,9 @@ const ForgotPasswordPage: React.FC = () => {
 
   const onSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
     try {
-      await forgotPasswordFetch(data);
-      router.replace(ROUTES.DASHBOARD);
+      await forgotPasswordFetch(data).then(() => {
+        toast.success("Instruction to reset your password has been sent.");
+      });
     } catch (error) {
       console.log("Login failed", error);
     }
