@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "./Button";
 import Modal from "./Modal";
 import Cross from "public/icons/cross.svg";
@@ -25,9 +25,13 @@ const NoteModal: React.FC<StatusModalProps> = ({
   const [note, setNote] = useState(initialNote ?? "");
   const queryClient = useQueryClient();
 
+  useEffect(() => {
+    setNote(initialNote ?? "");
+  }, [id, initialNote]);
+
   const handleSubmitNote = () => {
     if (note?.length > 150) {
-      toast.error("Note can only be 150 characters.");
+      return toast.error("Note can only be 150 characters.");
     }
     changeNote(id, note).then((resp) => {
       if (resp.error) {
@@ -43,7 +47,7 @@ const NoteModal: React.FC<StatusModalProps> = ({
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
-        <div className="flex flex-col w-[410px] bg-white p-6 shadow-modalShadow">
+        <div className="flex flex-col w-screen md:w-[410px] bg-white p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
             <h3 className="text-lg leading-[18px] font-medium">Note</h3>
             <button onClick={onClose}>

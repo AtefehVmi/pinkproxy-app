@@ -7,7 +7,6 @@ interface TooltipProps {
 
 const Tooltip: React.FC<TooltipProps> = ({ children, content }) => {
   const [isVisible, setIsVisible] = useState(false);
-  console.log(isVisible);
 
   return (
     <div className="relative inline-block">
@@ -18,7 +17,7 @@ const Tooltip: React.FC<TooltipProps> = ({ children, content }) => {
         {children}
       </div>
       {isVisible && (
-        <div className="absolute z-10 rounded-md bg-white border border-borderColor shadow-sm p-2 text-sm bottom-0 left-0 -translate-x-1/2 mb-5">
+        <div className="absolute w-48 max-w-48 break-words break-all z-50 rounded-md bg-white border border-borderColor shadow-sm p-2 text-sm bottom-0 left-0 -translate-x-1/2 mb-5">
           {content}
         </div>
       )}

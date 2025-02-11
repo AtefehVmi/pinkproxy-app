@@ -46,7 +46,7 @@ const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
         </div>
       </div>
       <Link href={"./plans"} className="w-full">
-        <Button variant="tertiary" className="w-full">
+        <Button variant="tertiary" className="w-full mt-[52px]">
           Buy more
         </Button>
       </Link>

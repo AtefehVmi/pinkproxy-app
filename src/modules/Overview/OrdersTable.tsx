@@ -16,10 +16,10 @@ const OrdersTable = ({ productId }: { productId: ProductIdEnum }) => {
   const params = useSearchParams();
   const startDate = params.get("startDate");
   const endDate = params.get("endDate");
-  const status = params.get("status");
+  const status = params.get("status") ?? 1;
 
   const { data } = useQuery({
-    queryKey: QUERY_KEYS.TRANSACTIONS,
+    queryKey: QUERY_KEYS.ORDERS,
     queryFn: () => getOrders(false),
     select: (data) =>
       data.filter(

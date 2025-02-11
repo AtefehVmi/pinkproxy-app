@@ -20,7 +20,7 @@ const Navbar = () => {
         if (resp.error) {
           return toast.error(resp.message);
         }
-        router.push(ROUTES.SIGN_IN);
+        router.push(ROUTES.DASHBOARD);
       })
       .catch(() => {});
   };

@@ -1,5 +1,6 @@
 export const QUERY_KEYS = {
   PROFILE: ["profile"],
+  GENERATE: (...args: any[]) => ["generate", ...args],
   ESTIMATE: (id: number, amount: number, plan?: string | null) => [
     "estimate",
     id,

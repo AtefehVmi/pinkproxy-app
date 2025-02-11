@@ -195,6 +195,9 @@ const Cart = () => {
         queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROFILE });
         queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TRANSACTIONS });
         queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ORDERS });
+        queryClient.invalidateQueries({
+          queryKey: QUERY_KEYS.RESIDENTIAL_DETAILS,
+        });
         router.replace(ROUTES.DASHBOARD);
       }
     });

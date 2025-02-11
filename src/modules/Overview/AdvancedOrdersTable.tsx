@@ -1,5 +1,5 @@
 import TextSmall from "@/components/TextSmall";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ChevronIcon from "public/icons/chevron-down.svg";
 import InfoIcon from "public/icons/information-fill.svg";
 import NoteIcon from "public/icons/sticky-note-fill.svg";
@@ -16,11 +16,32 @@ interface OrdersTableProps {
 
 const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
+  const [activeNote, setActiveNote] = useState<Order>();
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
 
   const toggleRow = (id: number) => {
     setExpandedRow((prev) => (prev === id ? null : id));
   };
+
+  const handleOpenNote = (item: Order) => {
+    setActiveNote(item);
+    if (activeNote) {
+      onOpen();
+    }
+  };
+
+  const handleCloseNote = () => {
+    setActiveNote(undefined);
+    onClose();
+  };
+
+  useEffect(() => {
+    console.log(activeNote);
+    if (activeNote) {
+      onOpen();
+    }
+  }, [activeNote]);
+
   return (
     <div className="flex flex-col gap-3.5">
       <div className="flex flex-col gap-5 px-5 pt-6 pb-3.5 bg-white">
@@ -28,10 +49,10 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
         <div className="w-full overflow-x-auto sm:overflow-visible">
           <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey min-w-[600px]">
             <p className="col-span-2">ID</p>
-            <p className="col-span-4">Date</p>
-            <p className="col-span-2 lg:col-span-2">Expire</p>
+            <p className="col-span-3">Date</p>
+            <p className="col-span-3 lg:col-span-2">Expire</p>
             <p>IPS</p>
-            <p className="col-span-2 lg:col-span-1">Price</p>
+            <p className="col-span-1 lg:col-span-1">Price</p>
             <p className="col-span-2">Status</p>
           </div>
         </div>
@@ -50,7 +71,7 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
               className="bg-white p-5 lg:text-base flex flex-col"
             >
               <div
-                className="grid grid-cols-12 min-w-[600px] cursor-pointer"
+                className="grid grid-cols-12 items-center min-w-[600px] cursor-pointer"
                 onClick={() => toggleRow(item.id)}
               >
                 <div className="flex items-center gap-1.5 col-span-2">
@@ -61,17 +82,21 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                         : "text-grey"
                     }`}
                   />
-                  <TextSmall responsive className="flex items-center gap-2">
-                    {item.id}{" "}
-                    <Tooltip content={item.note}>
+                  <div className="flex items-center gap-2">
+                    <TextSmall responsive className="flex items-center gap-2">
+                      {item.id}{" "}
+                    </TextSmall>
+                    <Tooltip
+                      content={item.note ?? "Press paper on right to set note!"}
+                    >
                       <InfoIcon />
                     </Tooltip>
-                  </TextSmall>
+                  </div>
                 </div>
-                <TextSmall className="text-grey col-span-4" responsive>
+                <TextSmall className="text-grey col-span-3" responsive>
                   {new Date(+item.created).toDateString()}
                 </TextSmall>
-                <TextSmall className="text-grey col-span-2" responsive>
+                <TextSmall className="col-span-3 lg:col-span-2" responsive>
                   {item.status === 0
                     ? "Pending..."
                     : new Date(+item.expire).toDateString()}
@@ -85,22 +110,22 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                   responsive
                 >
                   {StatusText[item.status]}
-                  <NoteIcon className="cursor-pointer" onClick={onOpen} />
+                  <NoteIcon
+                    className="cursor-pointer"
+                    onClick={() => handleOpenNote(item)}
+                  />
                 </TextSmall>
               </div>
-
               {expandedRow === item.id && <ExpandedRows details={item} />}
-              {isOpen && (
-                <NoteModal
-                  open={isOpen}
-                  id={item.id}
-                  onClose={onClose}
-                  setOpen={setIsOpen}
-                  initialNote={item.note}
-                />
-              )}
             </div>
           ))}
+          <NoteModal
+            open={isOpen}
+            id={activeNote?.id ?? 0}
+            onClose={handleCloseNote}
+            setOpen={setIsOpen}
+            initialNote={activeNote?.note}
+          />
         </div>
       </div>
     </div>

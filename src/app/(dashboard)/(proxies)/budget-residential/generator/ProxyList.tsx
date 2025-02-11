@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import useFetch from "@/hooks/useFetch";
 import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import InputNumber from "@/components/InputNumber";
@@ -11,7 +10,7 @@ import DownloadIcon from "public/icons/download-fill.svg";
 import { GeneratorSearchParams } from "./ProxyAccess";
 import { toast } from "react-toastify";
 import cn from "@/utils/cn";
-import { generateBudgetResidential } from "@/services/residential";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const formatOptions: Option<string>[] = [
   {
@@ -33,41 +32,37 @@ const formatOptions: Option<string>[] = [
 ];
 
 type PropsType = {
+  proxies: any[];
   className?: string;
 } & GeneratorSearchParams;
 
 export default function ProxyList(props: PropsType) {
-  const { className, protocol, rotation, city, country, lifetime } = props;
+  const { className, proxies } = props;
 
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const id = useId();
-  const [quantity, setQuantity] = useState<number | null>(1);
+  const [quantity, setQuantity] = useState<number>(1);
   const [format, setFormat] = useState(formatOptions[0].value);
+  const [isLoading, setIsLoading] = useState(false);
 
-  //---------------------------------------------------------------------------------------------------------------
-
-  const {
-    data: proxies,
-    loading,
-    fetch,
-  } = useFetch(generateBudgetResidential, false, {
-    toastOnError: true,
-  });
+  const handleChange = () => {
+    const query = new URLSearchParams(searchParams);
+    query.set("count", quantity?.toString());
+    query.set("format", format);
+    setIsLoading(true);
+    router.replace(`?${query.toString()}`, { scroll: false });
+  };
 
   useEffect(() => {
-    fetch({
-      port: protocol,
-      format,
-      count: quantity,
-      rotation,
-      country: country ?? "",
-      city: city ?? "",
-      ...(rotation === "sticky" ? { lifetime } : {}),
-    }).then((res) => {
-      if (res?.error) {
-        toast.error(res.message);
-      }
-    });
+    handleChange();
   }, [quantity, format]);
+
+  useEffect(() => {
+    setIsLoading(false);
+  }, [proxies]);
+
+  //---------------------------------------------------------------------------------------------------------------
 
   const handleCopy = async () => {
     try {
@@ -109,12 +104,12 @@ export default function ProxyList(props: PropsType) {
             label="Quantity"
             placeholder="Quantity"
             value={quantity}
-            onChange={({ value }) => setQuantity(value)}
+            onChange={({ value }) => setQuantity(value ?? 1)}
           />
         </div>
 
         <ul className="py-3 px-4 border border-solid border-borderColor rounded flex flex-col gap-2 overflow-y-auto min-h-44 max-h-44">
-          {loading ? (
+          {isLoading ? (
             <Loader />
           ) : (
             <>
@@ -123,6 +118,7 @@ export default function ProxyList(props: PropsType) {
                   <li
                     className="text-base font-medium break-words break-all"
                     key={`${id}-${i}`}
+                    style={{ overflowAnchor: "none" }}
                   >
                     {proxy}
                   </li>

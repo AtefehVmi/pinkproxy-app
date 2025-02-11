@@ -62,7 +62,7 @@ const FiltersCard = () => {
             onClick={() => setShowDateRange(!showDateRange)}
             className="flex items-center cursor-pointer justify-between py-3.5"
           >
-            <TextSmall className="text-grey">Create date</TextSmall>
+            <TextSmall className="text-grey">Purchase Date</TextSmall>
             <ChevronIcon
               className={`text-grey transition-transform ${
                 showDateRange ? "rotate-180" : ""

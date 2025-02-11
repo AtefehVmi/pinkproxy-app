@@ -42,7 +42,9 @@ const LastOrders = () => {
                   {new Date(+item.created).toDateString()}
                 </TextSmall>
                 <TextSmall className="text-primary col-span-3">
-                  {new Date(+item.expire).toDateString()}
+                  {item.status === 0
+                    ? "Pending..."
+                    : new Date(+item.expire).toDateString()}
                 </TextSmall>
                 <TextSmall className="col-span-2">
                   {item.product.amount ?? item.product.plan.quantity}

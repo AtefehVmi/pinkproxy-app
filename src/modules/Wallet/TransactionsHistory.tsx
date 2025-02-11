@@ -29,36 +29,33 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
         </div>
       </div>
 
-      {!(balanceHistory && balanceHistory?.length) && (
-        <div className="bg-white py-10 flex items-center justify-center">
-          No Orders!
-        </div>
-      )}
-
-      <div className="flex flex-col gap-[14px] overflow-scroll">
-        {balanceHistory.map((item, index) => (
-          <div
-            key={index}
-            className="bg-white p-5 grid grid-cols-12 min-w-[600px]"
-          >
-            <div className="flex items-center gap-[30px] col-span-9">
-              <div className="flex items-center gap-[14px]">
+      <div className="w-full overflow-x-auto sm:overflow-visible">
+        {!(balanceHistory && balanceHistory?.length) && (
+          <div className="bg-white py-10 flex items-center justify-center">
+            No Balance Spendings!
+          </div>
+        )}
+        <div className="flex flex-col gap-[14px]">
+          {balanceHistory.map((item, index) => (
+            <div
+              key={index}
+              className="bg-white p-5 grid grid-cols-12 min-w-[600px]"
+            >
+              <div className="flex items-center gap-[14px] col-span-3">
                 <AddIcon className="text-primary" />
                 <TextSmall>Balance Deposit</TextSmall>
               </div>
-              <TextSmall className="text-grey">
+              <TextSmall className="text-grey col-span-6">
                 {new Date(+item.created).toLocaleDateString()}
               </TextSmall>
-            </div>
 
-            <div className="flex items-center col-span-3">
-              <TextSmall className="text-primary text-left grow">
+              <TextSmall className="text-primary text-left col-span-2">
                 {item.status === 1 ? "Completed" : "Pending"}
               </TextSmall>
               <TextSmall>{item.amount.final}$</TextSmall>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

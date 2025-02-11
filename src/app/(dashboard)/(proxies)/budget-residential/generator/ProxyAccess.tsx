@@ -1,20 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import useFetch from "@/hooks/useFetch";
 import TabMenu from "@/components/TabMenu";
 import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
 import InputNumber from "@/components/InputNumber";
 import Button from "@/components/Button";
-import { toast } from "react-toastify";
-import {
-  generateBudgetResidential,
-  getBudgetResidentialCountries,
-} from "@/services/residential";
+import { getBudgetResidentialCountries } from "@/services/residential";
 import { BudgetResidentialCountry } from "@/services/residential/models";
 import cn from "@/utils/cn";
+import { toast } from "react-toastify";
 
 const protocolOptions: Option<string>[] = [
   {
@@ -39,82 +36,43 @@ const rotationOptions: Option<string>[] = [
 ];
 
 export type GeneratorSearchParams = {
-  protocol: string;
-  rotation: string;
+  protocol?: string;
+  rotation?: string;
   country?: string;
   city?: string;
+  count?: string;
+  format?: string;
   lifetime?: string;
 };
 
-export default function ProxyAccess({ className }: { className?: string }) {
-  const router = useRouter();
-  const searchparams = useSearchParams();
-
-  const protocol = searchparams.get("protocol") ?? protocolOptions[0].value;
-  const rotation = searchparams.get("rotation") ?? rotationOptions[0].value;
-  const country = searchparams.get("country") ?? null;
-  const city = searchparams.get("city") ?? null;
-  const lifetime = searchparams.has("lifetime")
-    ? parseInt(searchparams.get("lifetime") ?? "1")
-    : 1;
-
-  const handleChange = (values: Nullable<Partial<GeneratorSearchParams>>) => {
-    const query = new URLSearchParams();
-
-    query.set("protocol", values.protocol ?? protocol);
-    query.set("rotation", values.rotation ?? rotation);
-    query.set("lifetime", values.lifetime ?? `${lifetime}`);
-
-    if (values.country) query.set("country", values.country);
-    else if (values.country !== null && country) query.set("country", country);
-
-    if (values.city) query.set("city", values.city);
-    else if (values.city !== null && city) query.set("city", city);
-
-    router.replace(`?${query.toString()}`);
-  };
-
-  const handleReset = () => {
-    handleChange({
-      city: null,
-      country: null,
-      lifetime: "1",
-      protocol: protocolOptions[0].value,
-      rotation: rotationOptions[0].value,
-    });
-
-    setProxy({
-      hostname: "",
-      username: "",
-      port: "",
-      password: "",
-    });
-  };
-
-  //---------------------------------------------------------------------------------------------------------------
-
-  const {
-    data: proxies,
-    loading,
-    fetch,
-  } = useFetch(generateBudgetResidential, false, {
-    toastOnError: true,
+export default function ProxyAccess({
+  proxies,
+  error,
+  className,
+}: {
+  proxies: any[];
+  error?: string;
+  className?: string;
+}) {
+  const [settings, setSettings] = useState<{
+    protocol: string;
+    rotation: string;
+    country: string | null;
+    city: string | null;
+    lifetime: string;
+  }>({
+    protocol: protocolOptions[0].value,
+    rotation: rotationOptions[0].value,
+    country: null,
+    city: null,
+    lifetime: "1",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleGenerate = () => {
-    fetch({
-      port: protocol,
-      format: "host:port:user:pass",
-      count: 1,
-      rotation,
-      country: country ?? "",
-      city: city ?? "",
-      ...(rotation === "sticky" ? { lifetime } : {}),
-    }).then((res) => {
-      if (res.error) {
-        toast.error(res.message);
-      }
-    });
+  const router = useRouter();
+
+  const handleChange = (newParams: Partial<typeof settings>) => {
+    setSettings((prev) => ({ ...prev, ...newParams }));
   };
 
   //------------------------------------------------------------------------------------------------
@@ -127,6 +85,17 @@ export default function ProxyAccess({ className }: { className?: string }) {
   });
 
   useEffect(() => {
+    setIsLoading(false);
+    if (typeof error === "string") {
+      toast.error(error);
+    }
+  }, [error]);
+
+  useEffect(() => {
+    setIsLoading(false);
+    if (!proxies) {
+      return;
+    }
     if (proxies?.length) {
       const targetProxy = proxies[0].split(":");
       if (targetProxy.length === 4) {
@@ -139,7 +108,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
         });
       }
     }
-  }, [loading]);
+  }, [proxies]);
 
   //-------------------------------------------------------------------------------------------------
 
@@ -204,6 +173,27 @@ export default function ProxyAccess({ className }: { className?: string }) {
     }
   };
 
+  const handleGenerate = () => {
+    const query = new URLSearchParams();
+    Object.entries(settings).forEach(([key, value]) => {
+      if (value) query.set(key, value.toString());
+    });
+
+    setIsLoading(true);
+    router.replace(`?${query.toString()}`, { scroll: false });
+  };
+
+  const handleReset = () => {
+    setSettings({
+      protocol: protocolOptions[0].value,
+      rotation: rotationOptions[0].value,
+      country: null,
+      city: null,
+      lifetime: "1",
+    });
+    setProxy({ hostname: "", username: "", port: "", password: "" });
+  };
+
   return (
     <div className={cn("bg-white p-5", className)}>
       <p className="font-medium text-lg">Proxy access</p>
@@ -214,7 +204,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
             fullWidth
             label="Country"
             placeholder="Select proxy country"
-            value={country}
+            value={settings.country}
             options={countryOptions}
             onChange={handleCountryChange}
             onFocus={handleCountriesFetch}
@@ -224,7 +214,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
             fullWidth
             label="City"
             placeholder="Select proxy City"
-            value={city}
+            value={settings.city}
             onChange={handleCityChange}
             options={cityOptions}
           />
@@ -236,7 +226,7 @@ export default function ProxyAccess({ className }: { className?: string }) {
             label="Protocol"
             variant="fill"
             colorVariant="primary"
-            value={protocol}
+            value={settings.protocol}
             options={protocolOptions}
             onChange={({ value }) => handleChange({ protocol: value })}
           />
@@ -245,19 +235,19 @@ export default function ProxyAccess({ className }: { className?: string }) {
             label="Rotation"
             variant="fill"
             colorVariant="primary"
-            value={rotation}
+            value={settings.rotation}
             options={rotationOptions}
             onChange={({ value }) => handleChange({ rotation: value })}
           />
         </div>
 
-        {rotation === rotationOptions[1].value && (
+        {settings.rotation === rotationOptions[1].value && (
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <InputNumber
               fullWidth
               label="Lifetime (Minutes)"
               placeholder="1 to 1440"
-              value={lifetime}
+              value={+settings.lifetime}
               onChange={({ value }) => {
                 if (value) {
                   if (value < 1440) handleChange({ lifetime: `${value}` });
@@ -312,7 +302,11 @@ export default function ProxyAccess({ className }: { className?: string }) {
         </div>
 
         <div className="flex justify-start items-center gap-3">
-          <Button loading={loading} onClick={handleGenerate} variant="tertiary">
+          <Button
+            loading={isLoading}
+            onClick={handleGenerate}
+            variant="tertiary"
+          >
             Generate Proxies
           </Button>
           <Button onClick={handleReset} variant="tertiary">

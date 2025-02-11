@@ -1,4 +1,3 @@
-import Cross from "public/icons/cross.svg";
 import DashboardImage from "public/dashboard-image.png";
 import Image from "next/image";
 import { getAnnouncements } from "@/services/Api";
@@ -22,7 +21,6 @@ const Hero = async () => {
         priority
         alt="dashboard image"
       />
-      <Cross className="text-deepRed/30 cursor-pointer absolute top-2.5 right-2.5" />
     </div>
   );
 };

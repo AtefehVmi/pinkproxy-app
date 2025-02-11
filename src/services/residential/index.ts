@@ -34,7 +34,7 @@ export async function getBudgetResidentialCountries(): Promise<
 export async function generateBudgetResidential(payload: {
   port: string;
   rotation: string;
-  format: string;
+  format: string | null;
   location: string;
   count: number;
   lifetime: number;

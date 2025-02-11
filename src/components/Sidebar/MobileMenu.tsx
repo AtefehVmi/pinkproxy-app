@@ -52,7 +52,7 @@ const MENU_ITEMS = [
   },
   { name: "Billing", icon: WalletIcon, href: "/profile" },
   { name: "Referral", icon: ReferralsIcon, href: "/referrals" },
-  { name: "Settings", icon: SettingsIcon, href: "/settings/general" },
+  { name: "Settings", icon: SettingsIcon, href: "/settings" },
 ];
 
 const MobileMenu = ({ className }: { className?: string }) => {

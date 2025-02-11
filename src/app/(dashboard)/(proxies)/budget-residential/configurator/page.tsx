@@ -46,7 +46,6 @@ const Configurator = () => {
   function onChangeGig(values: number[]) {
     setGigRange(values);
   }
-
   const max = gigRange[0] < 1000 ? 1000 : gigRange[0];
 
   return (
@@ -156,7 +155,7 @@ const Configurator = () => {
                 ) : (
                   <>
                     <p className="text-[28px] leading-7 font-medium">
-                      ${prices?.final ?? 0 / gigRange[0]}
+                      ${((prices?.final ?? 0) / gigRange[0]).toFixed(2)}
                     </p>
                     <p className="text-lg leading-[18px] font-medium text-grey">
                       /GB

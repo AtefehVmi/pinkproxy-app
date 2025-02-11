@@ -101,6 +101,7 @@ const Configurator = () => {
     query.set("planId", `${data.planId}`);
     query.set("location", `${data.location}`);
     query.set("quantity", `${data.quantity}`);
+    query.set("protocol", `${data.protocol}`);
     query.set("productId", `${ProductIdEnum.IPV6_DATACENTER}`);
 
     router.push(`${ROUTES.CART}?${query.toString()}`);

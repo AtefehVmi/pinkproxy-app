@@ -24,7 +24,7 @@ const Description: React.FC<DescriptionProps> = ({
 
       <p className="text-sm leading-[19.6px] text-grey">{desc}</p>
 
-      <Link href={href} className="flex items-center gap-[10px]">
+      <Link href={href} className="flex w-fit items-center gap-[10px]">
         <p className="font-semibold text-sm leading-[19.6px] text-grey">
           Learn more
         </p>

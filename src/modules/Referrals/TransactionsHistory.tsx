@@ -12,10 +12,10 @@ const TransactionsHistory = () => {
         </h3>
         <div className="w-full overflow-x-auto sm:overflow-visible">
           <div className="grid grid-cols-12 justify-between text-grey font-medium text-sm leading-none min-w-[600px]">
-            <p className="col-span-3">Type</p>
-            <p className="col-span-3">Date</p>
-            <p className="col-span-3">Status</p>
-            <p className="col-span-3">Amount</p>
+            <p className="col-span-4">Type</p>
+            <p className="col-span-4 lg:col-span-6">Date</p>
+            <p className="col-span-2 lg:col-span-1">Status</p>
+            <p className="col-span-2 lg:col-span-1">Amount</p>
           </div>
         </div>
       </div>
@@ -30,20 +30,22 @@ const TransactionsHistory = () => {
           {balanceHistory.map((item: any, index: number) => (
             <div
               key={index}
-              className="bg-white p-5 grid grid-cols-4 min-w-[600px]"
+              className="bg-white p-5 grid grid-cols-12 min-w-[600px]"
             >
-              <div className="flex items-center gap-[30px]">
-                <div className="flex items-center gap-[14px]">
-                  <AddIcon className="text-primary" />
-                  <TextSmall>{item.type}</TextSmall>
-                </div>
-                <TextSmall className="text-grey">{item.time}</TextSmall>
+              <div className="flex items-center gap-[14px] col-span-4">
+                <AddIcon className="text-primary" />
+                <TextSmall>{item.type}</TextSmall>
               </div>
+              <TextSmall className="text-grey col-span-4 lg:col-span-6">
+                {item.time}
+              </TextSmall>
 
-              <div className="flex items-center gap-[50px]">
-                <TextSmall className="text-primary">{item.status}</TextSmall>
-                <TextSmall>{item.amount}$</TextSmall>
-              </div>
+              <TextSmall className="text-primary col-span-2 lg:col-span-1">
+                {item.status}
+              </TextSmall>
+              <TextSmall className="col-span-2 lg:col-span-1">
+                {item.amount}$
+              </TextSmall>
             </div>
           ))}
         </div>
