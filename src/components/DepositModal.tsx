@@ -35,7 +35,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
 
   return (
     <Modal open={open} onOpenChange={setOpen}>
-      <Modal.Content className="">
+      <Modal.Content className="p-5 lg:p-0">
         <div className="flex flex-col w-full md:w-[410px] bg-white p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
             <h3 className="text-lg leading-[18px] font-medium">
@@ -108,8 +108,8 @@ const DepositModal: React.FC<DepositModalProps> = ({
           <div className="flex items-start gap-[10px] mt-5">
             <Info className="min-w-5 min-h-5" />
             <Text>
-              Description example for deposit modal page
-              <br /> example for deposit modal page
+              Description example for deposit modal page example for deposit
+              modal page
             </Text>
           </div>
 
@@ -120,7 +120,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-[14px] mt-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] mt-5">
             <Button className="!py-3 !px-[18px]" variant="primary">
               Continue
             </Button>

@@ -189,7 +189,7 @@ const RegisterPage: React.FC = () => {
         </div> */}
         <div className="flex flex-col gap-2">
           <Button
-            disabled={!checked}
+            // disabled={!checked}
             type="submit"
             variant="primary"
             className="w-full !py-3.5"

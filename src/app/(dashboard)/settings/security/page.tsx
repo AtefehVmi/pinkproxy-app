@@ -46,13 +46,13 @@ const Security = () => {
   };
 
   return (
-    <div className="bg-white max-w-880 mx-auto">
-      <div className="flex flex-col p-[30px] w-full">
+    <div className="bg-white lg:max-w-880 mx-auto">
+      <div className="flex flex-col p-5 lg:p-[30px] w-full">
         <h2 className="text-lg leading-[18px] font-medium">
           Security settings
         </h2>
 
-        <div className="flex justify-between mt-[30px]">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 justify-between mt-[30px]">
           <div className="flex flex-col gap-2">
             <TextSmall>Password</TextSmall>
             <Text>Change your password</Text>
@@ -63,7 +63,7 @@ const Security = () => {
         <div className="h-[1px] bg-borderColor my-10"></div>
 
         <div className="flex flex-col gap-[30px]">
-          <div className="flex justify-between">
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>2FA App confirmation</TextSmall>
               <Text>DigiProxy delivers versatile proxy solutions</Text>
@@ -71,7 +71,7 @@ const Security = () => {
             <Button variant="tertiary">Connect</Button>
           </div>
 
-          <div className="flex justify-between">
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Email confirmation</TextSmall>
               <Text>An Email will be sent to you each time you log in</Text>
@@ -81,7 +81,7 @@ const Security = () => {
               <button
                 onClick={() => handleToggleTfa(true)}
                 className={cn(
-                  "py-3 text-base leading-4 font-semibold px-[18px] rounded-md",
+                  "py-3 text-base leading-4 font-semibold px-[18px] rounded-md w-1/2",
                   mailTfa
                     ? "bg-white border border-borderColor text-black"
                     : "text-grey"
@@ -92,7 +92,7 @@ const Security = () => {
               <button
                 onClick={() => handleToggleTfa(false)}
                 className={cn(
-                  "py-3 text-base leading-4 font-semibold px-[18px] rounded-md",
+                  "py-3 text-base leading-4 font-semibold px-[18px] rounded-md w-1/2",
                   !mailTfa
                     ? "bg-white border border-borderColor text-black"
                     : "text-grey"
@@ -104,9 +104,9 @@ const Security = () => {
           </div>
         </div>
 
-        <div className="mt-[38px] flex gap-[10px] w-1/3">
-          <Button className="w-1/2">Save</Button>
-          <Button variant="tertiary" className="w-1/2">
+        <div className="mt-[38px] flex flex-col lg:flex-row gap-[10px] w-full lg:w-1/3">
+          <Button className="w-full lg:w-1/2">Save</Button>
+          <Button variant="tertiary" className="w-full lg:w-1/2">
             Cancel
           </Button>
         </div>

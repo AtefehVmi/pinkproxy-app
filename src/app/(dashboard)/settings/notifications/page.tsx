@@ -72,8 +72,8 @@ const Notifications = () => {
   };
 
   return (
-    <div className="bg-white max-w-880 mx-auto">
-      <div className="flex flex-col w-full p-[30px]">
+    <div className="bg-white lg:max-w-880 mx-auto">
+      <div className="flex flex-col w-full p-5 lg:p-[30px]">
         <div className="flex items-center justify-between">
           <h2 className="text-lg leading-[18px] font-medium">
             Notifications settings
@@ -83,7 +83,7 @@ const Notifications = () => {
         </div>
 
         <div className="flex flex-col gap-[30px] mt-[30px]">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-5 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Updates</TextSmall>
               <Text>
@@ -96,7 +96,7 @@ const Notifications = () => {
             />
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-5 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Promotions</TextSmall>
               <Text>
@@ -110,7 +110,7 @@ const Notifications = () => {
             />
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-5 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Support</TextSmall>
               <Text>
@@ -124,7 +124,7 @@ const Notifications = () => {
             />
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-5 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Payments</TextSmall>
               <Text>
@@ -139,11 +139,19 @@ const Notifications = () => {
           </div>
         </div>
 
-        <div className="mt-10 flex gap-[10px] w-1/3">
-          <Button onClick={handleSave} disabled={loading} className="w-1/2">
+        <div className="mt-10 flex flex-col lg:flex-row gap-[10px] w-full lg:w-1/3">
+          <Button
+            onClick={handleSave}
+            disabled={loading}
+            className="w-full lg:w-1/2"
+          >
             {loading ? "Saving..." : "Save"}
           </Button>
-          <Button onClick={handleReset} variant="tertiary" className="w-1/2">
+          <Button
+            onClick={handleReset}
+            variant="tertiary"
+            className="w-full lg:w-1/2"
+          >
             Cancel
           </Button>
         </div>

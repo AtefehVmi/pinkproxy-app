@@ -17,41 +17,43 @@ const Api = () => {
   });
 
   return (
-    <div className="bg-white max-w-880 mx-auto">
-      <div className="p-[30px] w-full flex flex-col">
-        <h2 className="text-lg leading-[18px] font-medium">API settings</h2>
+    <div>
+      <div className="bg-white lg:max-w-880 mx-auto">
+        <div className="p-5 lg:p-30 w-full flex flex-col">
+          <h2 className="text-lg leading-[18px] font-medium">API settings</h2>
 
-        <div className="flex justify-between items-center mt-[30px]">
-          <div className="flex flex-col gap-2">
-            <TextSmall>Api key</TextSmall>
-            <Text>Use this api key to use our reseller api</Text>
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 justify-between items-start lg:items-center mt-30">
+            <div className="flex flex-col gap-2">
+              <TextSmall>Api key</TextSmall>
+              <Text>Use this api key to use our reseller api</Text>
+            </div>
+            <InputText
+              className="w-full md:w-[20rem]"
+              name="apiKey"
+              value={data?.token ?? "No Api Key"}
+              disabled
+              endAdornment={<CopyIcon />}
+            />
           </div>
-          <InputText
-            className="w-[20rem]"
-            name="apiKey"
-            value={data?.token ?? "No Api Key"}
-            disabled
-            endAdornment={<CopyIcon />}
-          />
-        </div>
 
-        <div className="my-[30px] h-[1px] bg-borderColor"></div>
+          <div className="my-30 h-[1px] bg-borderColor"></div>
 
-        <div className="flex justify-between items-center">
-          <div className="flex flex-col gap-2">
-            <TextSmall>API Documentation</TextSmall>
-            <Text>
-              Scrape any data with real residential proxies to avoid getting
-              blocked.
-            </Text>
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 lg:gap-0">
+            <div className="flex flex-col gap-2">
+              <TextSmall>API Documentation</TextSmall>
+              <Text>
+                Scrape any data with real residential proxies to avoid getting
+                blocked.
+              </Text>
+            </div>
+            <Link
+              href={
+                "https://documenter.getpostman.com/view/31256605/2sA3XSCMLK#e37022a7-1077-44e2-ad0d-232c644a5468"
+              }
+            >
+              <Button variant="tertiary">Learn more</Button>
+            </Link>
           </div>
-          <Link
-            href={
-              "https://documenter.getpostman.com/view/31256605/2sA3XSCMLK#e37022a7-1077-44e2-ad0d-232c644a5468"
-            }
-          >
-            <Button variant="tertiary">Learn more</Button>
-          </Link>
         </div>
       </div>
     </div>

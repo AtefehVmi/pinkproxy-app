@@ -66,12 +66,12 @@ const EditPasswordField = () => {
   const values = watch();
 
   return (
-    <div className="relative w-[20rem] h-6">
+    <div className="relative w-full md:w-[20rem] h-6">
       <InputText
         readOnly
         type="password"
         defaultValue={"dummyvalue"}
-        className="w-[20rem]"
+        className="w-full md:w-[20rem]"
       />
       <div className="absolute top-1/2 right-0 pe-4">
         <Modal onOpenChange={setIsOpen} open={isOpen}>
@@ -80,10 +80,10 @@ const EditPasswordField = () => {
               <PencilIcon />
             </div>
           </Modal.Trigger>
-          <Modal.Content>
+          <Modal.Content className="p-5">
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex flex-col w-[410px] bg-white p-6 shadow-modalShadow"
+              className="flex flex-col w-[320px] lg:w-[410px] bg-white p-6 shadow-modalShadow"
             >
               <div className="flex justify-between items-center">
                 <h3 className="text-lg leading-[18px] font-medium">
@@ -106,7 +106,7 @@ const EditPasswordField = () => {
                 type="password"
                 placeholder="Enter password"
                 label="Current password"
-                className="mt-30"
+                className="mt-30 w-full"
               />
 
               <InputText
@@ -121,7 +121,7 @@ const EditPasswordField = () => {
                 type="password"
                 placeholder="Create password"
                 label="New password"
-                className="mt-30"
+                className="mt-30 w-full"
               />
 
               <InputText
@@ -136,7 +136,7 @@ const EditPasswordField = () => {
                 name="repeatPassword"
                 placeholder="Repeat password"
                 label="Repeat password"
-                className="mt-30"
+                className="mt-30 w-full"
               />
 
               <div className="flex gap-3.5 w-full mt-[50px]">
