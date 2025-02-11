@@ -67,7 +67,7 @@ const EarnedBalance = () => {
 
       <Break />
 
-      <div className="flex flex-wrap lg:flex-nowrap gap-[30px] items-center p-[30px]">
+      <div className="flex flex-wrap lg:flex-nowrap gap-y-5 lg:gap-[30px] justify-start items-center p-[30px] *:basis-1/2 *:lg:basis-auto">
         <div className="flex flex-col gap-[10px]">
           <p className="flex items-center text-[22px] leading-none font-medium">
             ${isLoading ? <Loader /> : referrals?.purchases.amount ?? 0}

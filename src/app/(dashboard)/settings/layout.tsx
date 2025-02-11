@@ -16,7 +16,7 @@ const SettingsLayout: React.FC<{ children?: React.ReactNode }> = ({
   return (
     <>
       <NavTabs options={options} />
-      <div className="mt-7">{children}</div>
+      <div className="mt-5 lg:mt-7">{children}</div>
     </>
   );
 };

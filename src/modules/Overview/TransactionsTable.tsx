@@ -26,7 +26,7 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
 
   const { data } = useQuery({
     queryKey: QUERY_KEYS.TRANSACTIONS,
-    queryFn: () => getOrders(),
+    queryFn: () => getOrders(false),
     select: (data) => data.filter((order) => order.product.id === product),
   });
 

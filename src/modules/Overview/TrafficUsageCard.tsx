@@ -38,7 +38,7 @@ const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
         <div className="bg-active p-3.5 mt-[30px] flex justify-between items-center">
           <TextSmall>Auto renewal</TextSmall>
           <div className="flex gap-[10px]">
-            <TextSmall className="text-grey">$0 / Month</TextSmall>
+            <TextSmall className="text-grey">Coming Soon...</TextSmall>
             <ChevronRightIcon />
           </div>
         </div>

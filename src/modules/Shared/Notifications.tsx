@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import NotificationIcon from "public/icons/notification-3-line.svg";
 import NotificationFillIcon from "public/icons/notif-fill.svg";
 import SettingsIcon from "public/icons/settings.svg";
@@ -29,6 +29,7 @@ const Notifications = () => {
   const { fetch: fetchReadAll } = useFetch(readAllNotifications, false, {
     toastOnError: true,
   });
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const queryClient = useQueryClient();
 
@@ -51,19 +52,39 @@ const Notifications = () => {
     },
   });
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        onToggle();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen, onToggle]);
+
   const handleReadAll = () => {
     fetchReadAll().then(() => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
     });
+    onToggle();
   };
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center" ref={dropdownRef}>
       <button onClick={onToggle}>
         <NotificationIcon />
       </button>
       {isOpen && (
-        <div className="absolute bg-white p-5 right-1/3 top-[52.5px] z-10 min-w-[100vw] sm:min-w-[402px]">
+        <div className="absolute bg-white p-5 left-0 lg:left-auto right-20 top-[77px] lg:right-1/3 lg:top-[52.5px] z-10 min-w-[100vw] sm:min-w-[402px]">
           <div className="flex justify-between">
             <p className="font-medium">Notifications</p>
             <Link href={ROUTES.SETTINGS + "/notifications"}>

@@ -119,8 +119,10 @@ const Configurator = () => {
         className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10 "
       >
         <div className="bg-white p-8">
-          <div className="mb-7 flex flex-col lg:flex-row gap-[14px] items-center">
-            <Rotating />
+          <div className="mb-7 flex gap-[14px] items-center">
+            <div className="w-fit">
+              <Rotating />
+            </div>
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-[18px]">
                 Datacenter IPv6

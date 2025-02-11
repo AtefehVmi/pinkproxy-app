@@ -12,8 +12,8 @@ export default async function Generator({
   return (
     <>
       <ProxyAccess />
-      <AutoTopup className="mt-10" />
       <ProxyList className="mt-10" {...searchparams} />
+      <AutoTopup className="mt-10" />
     </>
   );
 }

@@ -7,10 +7,10 @@ const Overview = () => {
   return (
     <div>
       <div className="grid grid-cols-5 gap-5">
-        <div className="col-span-2">
+        <div className="col-span-5 lg:col-span-2">
           <TrafficUsageCard productId={ProductIdEnum.STATIC_RESIDENTIAL} />
         </div>
-        <div className="col-span-3">
+        <div className="col-span-5 lg:col-span-3">
           <RequestsCard />
         </div>
       </div>

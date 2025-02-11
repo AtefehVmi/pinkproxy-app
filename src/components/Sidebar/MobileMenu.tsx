@@ -50,7 +50,7 @@ const MENU_ITEMS = [
       { name: "24h LTE", icon: MobileIcon, href: "/lte/overview" },
     ],
   },
-  { name: "Wallet", icon: WalletIcon, href: "/profile" },
+  { name: "Billing", icon: WalletIcon, href: "/profile" },
   { name: "Referral", icon: ReferralsIcon, href: "/referrals" },
   { name: "Settings", icon: SettingsIcon, href: "/settings/general" },
 ];
@@ -80,6 +80,7 @@ const MobileMenu = ({ className }: { className?: string }) => {
               {hasChildren ? (
                 <button
                   onClick={() => setIsProxiesMenuOpen(!isProxiesMenuOpen)}
+                  className="block"
                 >
                   <item.icon
                     className={cn(

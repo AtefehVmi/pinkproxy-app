@@ -20,7 +20,10 @@ import { ROUTES } from "@/constants/routes";
 import { QUERY_KEYS } from "@/constants/keys";
 import { estimatePrice } from "@/services/purchase";
 import { useQuery } from "@tanstack/react-query";
-import { getLTEProxyCountries, getLTEProxyOptionsByCountry } from "@/services/lte";
+import {
+  getLTEProxyCountries,
+  getLTEProxyOptionsByCountry,
+} from "@/services/lte";
 
 const features = [
   "Precise Geo-Targeting",
@@ -44,7 +47,6 @@ const schema = z.object({
 type SchemaType = z.infer<typeof schema>;
 
 const Configurator = () => {
-
   const router = useRouter();
   const searchparams = useSearchParams();
 
@@ -56,23 +58,19 @@ const Configurator = () => {
     watch,
     trigger,
     getValues,
-    formState: { errors }
+    formState: { errors },
   } = useForm<SchemaType>({
     resolver: zodResolver(schema),
     defaultValues: {
-      protocol: PORT_OPTIONS[0].value
-    }
+      protocol: PORT_OPTIONS[0].value,
+    },
   });
 
   const values = watch();
 
   const { data, isLoading } = useQuery({
     queryKey: [
-      ...QUERY_KEYS.ESTIMATE(
-        ProductIdEnum.LTE_MOBILE,
-        1,
-        getValues("planId")
-      ),
+      ...QUERY_KEYS.ESTIMATE(ProductIdEnum.LTE_MOBILE, 1, getValues("planId")),
       getValues("location"),
       getValues("protocol"),
       getValues("planId"),
@@ -82,25 +80,25 @@ const Configurator = () => {
         product: { id: ProductIdEnum.LTE_MOBILE },
         plan: {
           id: getValues("planId"),
-          port: getValues("protocol")
+          port: getValues("protocol"),
         },
       }),
   });
 
   //--------------------------------------------------------------------------------------------
 
-  const {
-    data: locations,
-    loading: locationsLoading,
-  } = useFetch(getLTEProxyCountries, true);
+  const { data: locations, loading: locationsLoading } = useFetch(
+    getLTEProxyCountries,
+    true
+  );
 
   let countryOptions: Option<string>[] = [];
 
   if (locations?.length) {
-    countryOptions = locations.map(country => ({
+    countryOptions = locations.map((country) => ({
       label: regionNames.of(country) || "Unknown Country",
-      value: country
-    }))
+      value: country,
+    }));
   }
 
   const {
@@ -113,16 +111,24 @@ const Configurator = () => {
   let planOptions: Option<string>[] = [];
 
   if (availableLTE?.length) {
-    citiesOptions = Array.from(new Set(availableLTE.map(item => item.city))).map(city => ({
+    citiesOptions = Array.from(
+      new Set(availableLTE.map((item) => item.city))
+    ).map((city) => ({
       label: city,
-      value: city
-    }))
+      value: city,
+    }));
 
     if (values.city) {
-      planOptions = availableLTE.filter(option => option.city.toLowerCase() === values.city.toLowerCase() && option.type.toLowerCase().includes(values.protocol.toLowerCase())).map(option => ({
-        label: `IP: ${option?.ip} (${option?.type}) ISP: ${option.isp}`,
-        value: `${option.id}`,
-      }));
+      planOptions = availableLTE
+        .filter(
+          (option) =>
+            option.city.toLowerCase() === values.city.toLowerCase() &&
+            option.type.toLowerCase().includes(values.protocol.toLowerCase())
+        )
+        .map((option) => ({
+          label: `IP: ${option?.ip} (${option?.type}) ISP: ${option.isp}`,
+          value: `${option.id}`,
+        }));
     }
   }
 
@@ -145,14 +151,17 @@ const Configurator = () => {
       >
         <ChevronIcon />
       </Link>
-      <form onSubmit={handleSubmit(onSubmit)} className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10 ">
-        <div className="bg-white p-8">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10"
+      >
+        <div className="bg-white p-5 lg:p-8">
           <div className="mb-7 flex gap-[14px] items-center">
-            <Rotating />
+            <div className="w-fit">
+              <Rotating />
+            </div>
             <div className="flex flex-col gap-2">
-              <h3 className="font-medium text-lg leading-[18px]">
-                LTE Mobile
-              </h3>
+              <h3 className="font-medium text-lg leading-[18px]">LTE Mobile</h3>
               <p className="text-sm leading-[14px] text-grey">
                 Engineered for seamless performance across diverse use cases
               </p>
@@ -174,7 +183,8 @@ const Configurator = () => {
                 setValue("location", value);
                 trigger("location");
                 fetchAvailableLTE(value);
-              }} />
+              }}
+            />
 
             <Autocomplete
               error={!!errors.city?.message}
@@ -191,10 +201,9 @@ const Configurator = () => {
                   setValue("city", value);
                   trigger("city");
                 }
-              }} />
-
+              }}
+            />
           </div>
-
 
           <Autocomplete
             error={!!errors.planId?.message}
@@ -210,7 +219,8 @@ const Configurator = () => {
                 setValue("planId", value);
                 trigger("planId");
               }
-            }} />
+            }}
+          />
 
           <TabMenu
             label="Select port"
@@ -222,9 +232,8 @@ const Configurator = () => {
               setValue("protocol", value);
               trigger("protocol");
             }}
-            options={PORT_OPTIONS} />
-
-
+            options={PORT_OPTIONS}
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -270,10 +279,7 @@ const Configurator = () => {
           </div>
         </div>
 
-        <Button
-          type="submit"
-          variant="primary"
-          className="w-full">
+        <Button type="submit" variant="primary" className="w-full">
           Continue
         </Button>
       </form>

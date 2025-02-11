@@ -9,9 +9,11 @@ const Navbar = () => {
   return (
     <header className="relative flex py-6 px-[18px] md:px-7 bg-deepPurple overflow-visible">
       <div className="flex grow gap-5 items-center">
-        <Logo />
+        <Link href={"https://digiproxy.cc"}>
+          <Logo />
+        </Link>
       </div>
-      <div className="relative flex gap-3.5 md:gap-5 items-center">
+      <div className="lg:relative flex gap-3.5 md:gap-5 items-center">
         <UserBalance />
 
         <Notifications />

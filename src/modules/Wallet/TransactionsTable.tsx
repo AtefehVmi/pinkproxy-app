@@ -60,11 +60,11 @@ const TransactionsTable = () => {
 
   return (
     <div className="grid grid-cols-7 gap-5">
-      <div className="col-span-5">
+      <div className="col-span-7 lg:col-span-5">
         <TransactionsHistory balanceHistory={filteredOrders ?? []} />
       </div>
 
-      <div className="bg-white col-span-2 p-6 h-fit flex flex-col gap-[30px]">
+      <div className="bg-white col-span-7 lg:col-span-2 p-6 h-fit flex flex-col gap-[30px]">
         <div className="flex flex-col gap-5">
           <p className="text-lg leading-[18px] font-medium">Filters</p>
           <div className="flex flex-col">

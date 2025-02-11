@@ -16,13 +16,15 @@ const UserBalance = () => {
   });
 
   return (
-    <button className="flex items-center" onClick={onOpen}>
-      <Wallet className="text-white" />
-      <p className="leading-4 text-base text-white font-medium ml-1.5 md:ml-2.5">
-        {isLoading ? <Loader /> : `$${data?.balance}`}
-      </p>
+    <>
+      <button className="flex items-center" onClick={onOpen}>
+        <Wallet className="text-white" />
+        <p className="leading-4 text-base text-white font-medium ml-1.5 md:ml-2.5">
+          {isLoading ? <Loader /> : `$${data?.balance}`}
+        </p>
+      </button>
       <DepositModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
-    </button>
+    </>
   );
 };
 

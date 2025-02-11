@@ -12,8 +12,12 @@ export const ROUTES = {
   LTE_MOBILE_PLANS: "/lte/plans",
   LTE_MOBILE_OVERVIEW: "/lte/overview",
   ROTATING_RESIDENTIAL_CONFIGURATOR: "/rotating-residential/configurator",
+
   BUDGET_RESIDENTIAL_CONFIGURATOR: "/budget-residential/configurator",
+  BUDGET_RESIDENTIAL_GENERATOR: "/budget-residential/generator",
+  ROTATING_RESIDENTIAL_GENERATOR: "/rotating-residential/generator",
   STATIC_RESIDENTIAL_CONFIGURATOR: "/static-residential/configurator",
+
   DATACENTER_CONFIGURATOR: "/datacenter-ipv4/configurator",
   IPV6_DATACENTER_CONFIGURATOR: "/datacenter-ipv6/configurator",
   IPV6_DATACENTER_PLANS: "/datacenter-ipv6/plans",

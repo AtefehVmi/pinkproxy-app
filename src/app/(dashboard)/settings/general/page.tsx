@@ -35,34 +35,36 @@ const General = () => {
   });
 
   return (
-    <div className="bg-white max-w-880 mx-auto">
-      <div className="flex flex-col p-[30px] w-full">
+    <div className="bg-white lg:max-w-880 mx-auto">
+      <div className="flex flex-col p-5 lg:p-[30px] w-full">
         <h2 className="text-lg leading-[18px] font-medium">General settings</h2>
 
         <div className="flex flex-col mt-[30px] gap-[30px]">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Email</TextSmall>
             </div>
             <InputText
               readOnly
               disabled
+              fullWidth
               value={user?.email}
               placeholder="Email"
-              className="placeholder:text-black w-[20rem]"
+              className="placeholder:text-black lg:w-[20rem]"
             />
           </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Full Name</TextSmall>
             </div>
             <InputText
               readOnly
               disabled
+              fullWidth
               value={`${user?.firstName} ${user?.lastName}`}
               placeholder="Full Name"
-              className="placeholder:text-black w-[20rem]"
+              className="placeholder:text-black lg:w-[20rem]"
             />
           </div>
         </div>
@@ -70,49 +72,52 @@ const General = () => {
         <div className="h-[1px] bg-borderColor my-10"></div>
 
         <div className="flex flex-col gap-[30px]">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Language</TextSmall>
               <Text>DigiProxy delivers versatile proxy solutions</Text>
             </div>
             <Autocomplete
+              fullWidth
               options={languageOptions}
               value={selectedlanguage}
-              className="w-[20rem]"
+              className="lg:w-[20rem]"
               onChange={({ value }) => setSelectedlanguage(value)}
             />
           </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Currency</TextSmall>
               <Text>We will use this as your currency for payments</Text>
             </div>
             <Autocomplete
+              fullWidth
               options={currencyOptions}
               value={selectedCurrency}
-              className="w-[20rem]"
+              className="lg:w-[20rem]"
               onChange={({ value }) => setSelectedCurrency(value)}
             />
           </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Time format</TextSmall>
               <Text>DigiProxy delivers versatile proxy solutions</Text>
             </div>
             <Autocomplete
+              fullWidth
               options={timeFormatOptions}
               value={selectedTimeForamt}
-              className="w-[20rem]"
+              className="lg:w-[20rem]"
               onChange={({ value }) => setSelectedTimeForamt(value)}
             />
           </div>
         </div>
 
-        <div className="mt-[50px] flex gap-[10px] w-1/3">
-          <Button className="w-1/2">Save</Button>
-          <Button variant="tertiary" className="w-1/2">
+        <div className="mt-[50px] flex flex-col lg:flex-row gap-[10px] lg:w-1/3">
+          <Button className="lg:w-1/2">Save</Button>
+          <Button variant="tertiary" className="lg:w-1/2">
             Cancel
           </Button>
         </div>

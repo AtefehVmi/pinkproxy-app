@@ -22,6 +22,8 @@ import {
 import { ProductIdEnum } from "@/constants/enums";
 import { toast } from "react-toastify";
 import { ROUTES } from "@/constants/routes";
+import { useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const features = [
   "Precise Geo-Targeting",
@@ -116,6 +118,7 @@ const Cart = () => {
   const [debouncedPromoCode] = useDebounce(promocode, 500);
 
   const [paymentMethod, setPaymentMethod] = useState(paymentOptions[0].value);
+  const queryClient = useQueryClient();
 
   //------------------------------------------------------------------------------
 
@@ -189,6 +192,9 @@ const Cart = () => {
         if (paymentMethod === "crypto") {
           return router.push(res.url);
         }
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROFILE });
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TRANSACTIONS });
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ORDERS });
         router.replace(ROUTES.DASHBOARD);
       }
     });

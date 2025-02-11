@@ -35,8 +35,8 @@ const DepositModal: React.FC<DepositModalProps> = ({
 
   return (
     <Modal open={open} onOpenChange={setOpen}>
-      <Modal.Content>
-        <div className="flex flex-col w-[410px] bg-white p-6 shadow-modalShadow">
+      <Modal.Content className="">
+        <div className="flex flex-col w-full md:w-[410px] bg-white p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
             <h3 className="text-lg leading-[18px] font-medium">
               Balance deposit
@@ -86,7 +86,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
             <div className="grid grid-cols-2 gap-[10px]">
               <Button
                 className="!py-3 !px-[18px]"
-                variant={method === "crypto" ? "secondary" : "ghost"}
+                variant={method === "crypto" ? "primary" : "ghost"}
                 onClick={handleChangeMethod}
                 name="crypto"
               >
@@ -94,7 +94,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
               </Button>
               <Button
                 className="!py-3 !px-[18px]"
-                variant={method === "stripe" ? "secondary" : "ghost"}
+                variant={method === "stripe" ? "primary" : "ghost"}
                 onClick={handleChangeMethod}
                 name="stripe"
               >

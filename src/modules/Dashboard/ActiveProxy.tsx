@@ -6,8 +6,11 @@ import TextSmall from "@/components/TextSmall";
 import { QUERY_KEYS } from "@/constants/keys";
 import { useQuery } from "@tanstack/react-query";
 import RotatingIcon from "public/icons/rotating-bg.svg";
+import SettingsIcon from "public/icons/settings-4-fill.svg";
 import Loader from "@/components/Loader";
 import { getResidentialDetails } from "@/services/residential";
+import Link from "next/link";
+import { ROUTES } from "@/constants/routes";
 
 const ActiveProxy = () => {
   const { data, isLoading } = useQuery({
@@ -18,6 +21,7 @@ const ActiveProxy = () => {
   const proxies = [
     {
       icon: RotatingIcon,
+      generator: ROUTES.ROTATING_RESIDENTIAL_GENERATOR,
       name: "Rotating\n Residential",
       trafficLeft: isLoading ? (
         <Loader />
@@ -30,6 +34,7 @@ const ActiveProxy = () => {
     {
       icon: RotatingIcon,
       name: "Budget\n Residential",
+      generator: ROUTES.BUDGET_RESIDENTIAL_GENERATOR,
       trafficLeft: isLoading ? (
         <Loader />
       ) : (
@@ -51,6 +56,13 @@ const ActiveProxy = () => {
                 {item.name}
               </p>
             </div>
+
+            <Link
+              className="p-[10px] bg-active rounded-[4px]"
+              href={item.generator}
+            >
+              <SettingsIcon className="text-grey" />
+            </Link>
           </div>
 
           <div className="flex justify-between mt-10">
@@ -89,7 +101,7 @@ const ActiveProxy = () => {
           <div className="flex items-end">
             <p className="text-xl leading-5 font-medium">$2.00</p>
             <p className="text-sm leading-[14px] font-semibold text-grey">
-              /Day
+              /Week
             </p>
           </div>
         </div>
@@ -98,8 +110,9 @@ const ActiveProxy = () => {
           Scrape any data with real residential proxies to avoid getting
           blocked.
         </Text>
-
-        <Button variant="tertiary">Buy now</Button>
+        <Link href={ROUTES.STATIC_RESIDENTIAL_PLANS}>
+          <Button variant="tertiary">Buy now</Button>
+        </Link>
       </div>
     </div>
   );

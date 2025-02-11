@@ -32,21 +32,23 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
       </div>
 
       <div className="w-full overflow-x-auto sm:overflow-visible">
+        {!(orders && orders?.length) && (
+          <div className="bg-white py-10 flex items-center justify-center">
+            No Orders!
+          </div>
+        )}
         <div className="w-fit lg:w-full flex flex-col gap-3.5">
-          {!(orders && orders?.length) && (
-            <div className="bg-white py-10 flex items-center justify-center">
-              No Orders!
-            </div>
-          )}
           {orders.map((item, index) => (
             <div
               key={index}
               className="bg-white p-5 lg:text-base flex flex-col"
             >
-              <div className="grid grid-cols-12 min-w-[600px]">
+              <div
+                className="grid grid-cols-12 min-w-[600px] cursor-pointer"
+                onClick={() => toggleRow(item.id)}
+              >
                 <div className="flex items-center gap-1.5 col-span-2">
                   <ChevronIcon
-                    onClick={() => toggleRow(item.id)}
                     className={`cursor-pointer transition-transform duration-300 ${
                       expandedRow === item.id
                         ? "rotate-180 text-black"
@@ -59,7 +61,9 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                   {new Date(+item.created).toDateString()}
                 </TextSmall>
                 <TextSmall className="text-grey col-span-3" responsive>
-                  {new Date(+item.expire).toDateString()}
+                  {item.status === 0
+                    ? "Pending..."
+                    : new Date(+item.expire).toDateString()}
                 </TextSmall>
                 <TextSmall responsive>
                   {item.product.amount ?? item.product.plan.quantity}

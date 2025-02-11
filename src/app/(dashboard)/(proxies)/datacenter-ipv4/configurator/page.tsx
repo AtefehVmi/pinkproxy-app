@@ -115,7 +115,9 @@ const Configurator = () => {
       >
         <div className="bg-white p-8">
           <div className="mb-7 flex gap-3.5 items-center">
-            <Rotating />
+            <div className="w-fit">
+              <Rotating />
+            </div>
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-none">
                 Static Residential

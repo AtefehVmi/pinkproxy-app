@@ -40,7 +40,7 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
       <div className="bg-active p-3.5 mt-5 flex justify-between items-center">
         <TextSmall>Auto Topup</TextSmall>
         <div className="flex gap-[10px]">
-          <TextSmall className="text-grey">$ 0 / Month</TextSmall>
+          <TextSmall className="text-grey">Coming Soon...</TextSmall>
           <ChevronRightIcon />
         </div>
       </div>

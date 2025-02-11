@@ -61,7 +61,7 @@ const SIDEBAR_ITEMS = [
     ],
   },
   {
-    name: "Wallet",
+    name: "Billing",
     icon: WalletIcon,
     href: "/profile",
   },
@@ -77,7 +77,7 @@ export default function SidebarContent() {
   const router = useRouter();
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
 
-  const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(false);
+  const [isProxiesMenuOpen, setIsProxiesMenuOpen] = useState(true);
 
   const toggleProxiesMenu = () => {
     setIsProxiesMenuOpen((open) => !open);
