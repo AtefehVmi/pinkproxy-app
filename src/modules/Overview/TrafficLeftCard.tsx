@@ -16,8 +16,8 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
 
   const availableTraffic =
     type === "budget"
-      ? data?.budget?.availableTraffic
-      : data?.premium?.unused_gb_sum;
+      ? data?.budget?.availableTraffic?.toFixed(2)
+      : data?.premium?.unused_gb_sum?.toFixed(2);
 
   return (
     <div className="bg-white p-6 flex flex-col h-full">

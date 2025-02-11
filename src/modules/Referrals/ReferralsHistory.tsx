@@ -12,45 +12,44 @@ const ReferralsHistory = () => {
   });
 
   return (
-    <div className="flex flex-col gap-3.5 lg:col-span-2">
-      <div className="flex flex-col gap-5 px-5 pt-6 pb-3.5 bg-white">
+    <div className="flex flex-col gap-3.5 lg:col-span-2 overflow-auto items-stretch">
+      <div className="flex flex-col gap-5 px-5 pt-6 pb-3.5 flex-grow bg-white min-w-[640px]">
         <h3 className="text-lg leading-[18px] font-medium">Referral list</h3>
-
-        <div className="w-full overflow-x-auto sm:overflow-visible">
-          <div className="grid grid-cols-12 text-sm leading-none font-medium text-grey min-w-[600px]">
-            <p className="col-span-4">Username</p>
-            <p className="col-span-6">Register Date</p>
-            <p># Of Purchase</p>
-            <p>Earned</p>
-          </div>
+        <div className="grid grid-cols-12 items-center text-sm leading-none font-medium text-grey">
+          <p className="col-span-4">Username</p>
+          <p className="col-span-3 lg:col-span-6">Register Date</p>
+          <p className="col-span-3 lg:col-span-1"># Of Purchase</p>
+          <p className="col-span-2 lg:col-span-1">Earned</p>
         </div>
       </div>
-
-      <div className="w-full overflow-x-auto sm:overflow-visible">
-        {!(data && data?.length) && (
-          <div className="flex items-center justify-center py-10 bg-white">
-            No Earnings Yet!
-          </div>
-        )}
-        <div className="w-fit lg:w-full flex flex-col gap-3.5">
-          {data &&
-            data?.map((item, index) => (
-              <div key={index} className="bg-white p-5">
-                <div className="grid grid-cols-12 min-w-[600px]">
-                  <div className="flex items-center gap-3.5 col-span-4">
-                    <Profile />
-                    <TextSmall>{item.email}</TextSmall>
-                  </div>
-                  <TextSmall className="text-grey col-span-6">
-                    {new Date(+item.register).toLocaleDateString()}
-                  </TextSmall>
-
-                  <TextSmall>{item.count}</TextSmall>
-                  <TextSmall>${item.total.toFixed(3)}</TextSmall>
-                </div>
-              </div>
-            ))}
+      {!(data && data?.length) && (
+        <div className="flex min-w-[640px] items-center justify-center py-10 bg-white">
+          No Earnings Yet!
         </div>
+      )}
+      <div className="min-w-[640px] lg:w-full flex flex-col gap-3.5">
+        {data &&
+          data?.map((item, index) => (
+            <div
+              className="grid grid-cols-12 min-w-[640px] bg-white p-5"
+              key={index}
+            >
+              <div className="flex items-center gap-3.5 col-span-4">
+                <Profile />
+                <TextSmall>{item.email}</TextSmall>
+              </div>
+              <TextSmall className="text-grey col-span-3 lg:col-span-6">
+                {new Date(+item.register).toLocaleDateString()}
+              </TextSmall>
+
+              <TextSmall className="col-span-3 lg:col-span-1">
+                {item.count}
+              </TextSmall>
+              <TextSmall className="col-span-2 lg:col-span-1">
+                ${item.total.toFixed(3)}
+              </TextSmall>
+            </div>
+          ))}
       </div>
     </div>
   );

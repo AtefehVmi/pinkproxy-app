@@ -66,7 +66,7 @@ const ExpandedRows = ({ details }: { details: Order }) => {
   };
 
   return (
-    <div>
+    <div className="col-span-full">
       <div className="bg-borderColor h-px mt-[22px]"></div>
 
       <div className="mt-[22px] flex flex-col gap-3">
@@ -74,18 +74,18 @@ const ExpandedRows = ({ details }: { details: Order }) => {
           Protocol type
         </p>
         {details?.product.id !== ProductIdEnum.LTE_MOBILE && (
-          <div className="w-full flex gap-2.5">
+          <div className="w-full flex flex-col lg:flex-row gap-2.5">
             <Button
               variant={port === "HTTPS" ? "primary" : "ghost"}
               onClick={() => handleChangeType("http|https")}
-              className="w-1/2"
+              className="w-full lg:w-1/2"
             >
               HTTP / HTTPS
             </Button>
             <Button
               variant={port === "SOCKS5" ? "primary" : "ghost"}
               onClick={() => handleChangeType("socks5")}
-              className="w-1/2"
+              className="w-full lg:w-1/2"
             >
               SOCKS5
             </Button>

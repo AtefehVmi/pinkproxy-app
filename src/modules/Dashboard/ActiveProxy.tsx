@@ -26,10 +26,10 @@ const ActiveProxy = () => {
       trafficLeft: isLoading ? (
         <Loader />
       ) : (
-        `${data?.premium?.unused_gb_sum ?? 0} GB`
+        `${data?.premium?.unused_gb_sum?.toFixed(2) ?? 0} GB`
       ),
       orders: 24,
-      trafficUsage: `${data?.premium?.used_gb_sum ?? 0} GB`,
+      trafficUsage: `${data?.premium?.used_gb_sum?.toFixed(2) ?? 0} GB`,
     },
     {
       icon: RotatingIcon,
@@ -38,10 +38,10 @@ const ActiveProxy = () => {
       trafficLeft: isLoading ? (
         <Loader />
       ) : (
-        `${data?.budget?.availableTraffic ?? 0} GB`
+        `${data?.budget?.availableTraffic?.toFixed(2) ?? 0} GB`
       ),
       orders: 24,
-      trafficUsage: `${data?.budget?.usedTraffic ?? 0} GB`,
+      trafficUsage: `${data?.budget?.usedTraffic?.toFixed(2) ?? 0} GB`,
     },
   ];
 
