@@ -2,6 +2,7 @@ import TransactionsTable from "@/modules/Overview/TransactionsTable";
 import TrafficLeftCard from "@/modules/Overview/TrafficLeftCard";
 import TrafficUsage from "@/modules/Shared/TrafficUsage";
 import { ProductIdEnum } from "@/constants/enums";
+import RequestsCard from "@/modules/Shared/RequestsCard";
 
 const Overview = () => {
   return (
@@ -11,7 +12,7 @@ const Overview = () => {
           <TrafficLeftCard type="budget" />
         </div>
         <div className="col-span-5 lg:col-span-3">
-          <TrafficUsage />
+          <RequestsCard productId={ProductIdEnum.BUDGET_RESIDENTIAL} />
         </div>
       </div>
 
