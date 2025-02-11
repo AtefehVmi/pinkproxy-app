@@ -21,14 +21,14 @@ const DateRangeSection = ({
   return (
     <div className="flex gap-2 w-full">
       <input
-        type="text"
+        type="date"
         placeholder="From"
         value={startDate}
         onChange={(e) => handleStartDateChange(e.target.value)}
         className="border p-2 rounded w-1/2"
       />
       <input
-        type="text"
+        type="date"
         placeholder="To"
         value={endDate}
         onChange={(e) => handleEndDateChange(e.target.value)}

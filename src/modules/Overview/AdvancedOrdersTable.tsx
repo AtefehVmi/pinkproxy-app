@@ -31,7 +31,7 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
             <p className="col-span-4">Date</p>
             <p className="col-span-2 lg:col-span-2">Expire</p>
             <p>IPS</p>
-            <p className="col-span-2 lg:col-span-1">Amount</p>
+            <p className="col-span-2 lg:col-span-1">Price</p>
             <p className="col-span-2">Status</p>
           </div>
         </div>
