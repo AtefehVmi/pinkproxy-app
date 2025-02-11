@@ -75,6 +75,11 @@ export type Order = {
   isAutorenewEnabled: boolean;
 };
 
+export type OrdersAggregate = {
+  date: string;
+  [key: string]: any;
+};
+
 export type Notification = {
   id: number;
   type: string;

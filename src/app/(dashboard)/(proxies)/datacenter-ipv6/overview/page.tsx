@@ -11,7 +11,7 @@ const Overview = () => {
           <TrafficUsageCard productId={ProductIdEnum.IPV6_DATACENTER} />
         </div>
         <div className="col-span-5 lg:col-span-3">
-          <RequestsCard />
+          <RequestsCard productId={ProductIdEnum.IPV6_DATACENTER} />
         </div>
       </div>
 
