@@ -11,6 +11,10 @@ export async function getProfile(): Promise<User> {
   return await instance.get("/accounts/me");
 }
 
+export async function logOut(): Promise<any> {
+  return await instance.post("/auth/logout", {});
+}
+
 export async function getNotifications(): Promise<Array<Notification>> {
   return await instance.get("/notifications");
 }

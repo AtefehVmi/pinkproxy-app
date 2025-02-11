@@ -1,9 +1,13 @@
 import TextSmall from "@/components/TextSmall";
 import React, { useState } from "react";
 import ChevronIcon from "public/icons/chevron-down.svg";
+import InfoIcon from "public/icons/information-fill.svg";
+import NoteIcon from "public/icons/sticky-note-fill.svg";
 import ExpandedRows from "./ExpandedRows";
 import { Order } from "@/services/user/models";
 import StatusText from "@/constants/status";
+import NoteModal from "@/components/NoteModal";
+import useDisclosure from "@/hooks/useDisclosure";
 
 interface OrdersTableProps {
   orders: Order[];
@@ -11,6 +15,7 @@ interface OrdersTableProps {
 
 const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
+  const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
 
   const toggleRow = (id: number) => {
     setExpandedRow((prev) => (prev === id ? null : id));
@@ -23,10 +28,10 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
           <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey min-w-[600px]">
             <p className="col-span-2">ID</p>
             <p className="col-span-4">Date</p>
-            <p className="col-span-2 lg:col-span-3">Expire</p>
+            <p className="col-span-2 lg:col-span-2">Expire</p>
             <p>IPS</p>
             <p className="col-span-2 lg:col-span-1">Amount</p>
-            <p>Status</p>
+            <p className="col-span-2">Status</p>
           </div>
         </div>
       </div>
@@ -55,12 +60,14 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                         : "text-grey"
                     }`}
                   />
-                  <TextSmall responsive>{item.id}</TextSmall>
+                  <TextSmall responsive className="flex gap-1.5">
+                    {item.id} <InfoIcon />
+                  </TextSmall>
                 </div>
                 <TextSmall className="text-grey col-span-4" responsive>
                   {new Date(+item.created).toDateString()}
                 </TextSmall>
-                <TextSmall className="text-grey col-span-3" responsive>
+                <TextSmall className="text-grey col-span-2" responsive>
                   {item.status === 0
                     ? "Pending..."
                     : new Date(+item.expire).toDateString()}
@@ -69,14 +76,18 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                   {item.product.amount ?? item.product.plan.quantity}
                 </TextSmall>
                 <TextSmall responsive>${item.price.toFixed(2)}</TextSmall>
-                <TextSmall className="text-primary" responsive>
+                <TextSmall className="flex text-primary col-span-2" responsive>
                   {StatusText[item.status]}
+                  <NoteIcon className="cursor-pointer" onClick={onOpen} />
                 </TextSmall>
               </div>
 
               {expandedRow === item.id && <ExpandedRows details={item} />}
             </div>
           ))}
+          {isOpen && (
+            <NoteModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
+          )}
         </div>
       </div>
     </div>

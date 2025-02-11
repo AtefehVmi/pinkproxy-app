@@ -41,7 +41,6 @@ const RequestsCard = ({ productId }: { productId?: ProductIdEnum }) => {
               (acc, [key, val]) => (key !== "date" ? acc + val : acc),
               0
             );
-            console.log(total);
 
             return { date: el.date, total: total };
           }
@@ -50,8 +49,6 @@ const RequestsCard = ({ productId }: { productId?: ProductIdEnum }) => {
         .filter(Boolean);
     },
   });
-
-  console.log(data);
 
   const total = data?.reduce((acc, curr) => {
     if (!productId) {

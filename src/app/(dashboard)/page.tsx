@@ -1,5 +1,4 @@
 import WalletBalanceCart from "@/components/WalletBalanceCart";
-import { ProductIdEnum } from "@/constants/enums";
 import ActiveProxy from "@/modules/Dashboard/ActiveProxy";
 import Hero from "@/modules/Dashboard/Hero";
 import LastOrders from "@/modules/Dashboard/LastOrders";

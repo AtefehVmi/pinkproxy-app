@@ -114,7 +114,7 @@ const SpentCard = () => {
         </div>
       </div>
 
-      <BarCharts data={data} />
+      <BarCharts data={data} dataKey={"uv"} XdataKey={"name"} />
     </div>
   );
 };

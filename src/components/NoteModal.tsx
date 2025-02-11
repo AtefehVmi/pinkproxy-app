@@ -9,17 +9,13 @@ interface StatusModalProps {
   onClose?: () => void;
 }
 
-const StatusModal: React.FC<StatusModalProps> = ({
-  open,
-  setOpen,
-  onClose,
-}) => {
+const NoteModal: React.FC<StatusModalProps> = ({ open, setOpen, onClose }) => {
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
         <div className="flex flex-col w-[410px] bg-white p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg leading-[18px] font-medium">Status</h3>
+            <h3 className="text-lg leading-[18px] font-medium">Note</h3>
             <button onClick={onClose}>
               <Cross className="text-grey" />
             </button>
@@ -28,7 +24,7 @@ const StatusModal: React.FC<StatusModalProps> = ({
           <textarea
             className="border border-borderColor mt-30 rounded-s py-3 px-4"
             rows={3}
-            placeholder="Write your suggestions..."
+            placeholder="Add Note"
           />
 
           <div className="grid grid-cols-2 gap-[14px] mt-5">
@@ -48,4 +44,4 @@ const StatusModal: React.FC<StatusModalProps> = ({
     </Modal>
   );
 };
-export default StatusModal;
+export default NoteModal;
