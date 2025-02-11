@@ -1,6 +1,6 @@
 import axios from "axios";
 import { isServer } from "@/utils/isServer";
-import { Country, ProxyData } from "./ApiModels";
+import { Announcement, Country, ProxyData } from "./ApiModels";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { toast } from "react-toastify";
 
@@ -81,6 +81,10 @@ export async function resetPassword(payload: {
 
 export async function logout(): Promise<any> {
   return await instance.post("/auth/logout");
+}
+
+export async function getAnnouncements(): Promise<Announcement[]> {
+  return await instance.get("/announcements/all");
 }
 
 export async function registerUser(payload: {

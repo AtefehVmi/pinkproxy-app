@@ -1,16 +1,19 @@
 import Cross from "public/icons/cross.svg";
 import DashboardImage from "public/dashboard-image.png";
 import Image from "next/image";
+import { getAnnouncements } from "@/services/Api";
 
-const Hero = () => {
+const Hero = async () => {
+  const data = await getAnnouncements();
+
   return (
     <div className="bg-hero relative pt-2.5 px-2.5 flex flex-col md:flex-row justify-between">
       <div className="py-5 md:py-[30px] px-5">
         <h4 className="text-sm leading-none font-semibold text-primary">
-          GET NEW PRODUCTS
+          {data?.[0].title.en}
         </h4>
-        <h2 className="text-2xl leading-6 font-semibold text-deepRed mt-3.5">
-          DigiProxy Powers the Highest Quality Proxies
+        <h2 className="text-xl leading-6 font-semibold text-deepRed mt-3.5">
+          {data?.[0].description.en}
         </h2>
       </div>
       <Image

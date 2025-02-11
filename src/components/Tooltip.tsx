@@ -1,0 +1,29 @@
+import React, { useState } from "react";
+
+interface TooltipProps {
+  children: React.ReactNode;
+  content: React.ReactNode;
+}
+
+const Tooltip: React.FC<TooltipProps> = ({ children, content }) => {
+  const [isVisible, setIsVisible] = useState(false);
+  console.log(isVisible);
+
+  return (
+    <div className="relative inline-block">
+      <div
+        onMouseEnter={() => setIsVisible(true)}
+        onMouseLeave={() => setIsVisible(false)}
+      >
+        {children}
+      </div>
+      {isVisible && (
+        <div className="absolute z-10 rounded-md bg-white border border-borderColor shadow-sm p-2 text-sm bottom-0 left-0 -translate-x-1/2 mb-5">
+          {content}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Tooltip;

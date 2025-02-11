@@ -237,7 +237,7 @@ const Configurator = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white p-[30px] flex flex-col gap-[36px]">
+          <div className="bg-white p-[30px] flex flex-col gap-9">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-none font-medium">Plan Details</h4>
               <div className="flex items-end">

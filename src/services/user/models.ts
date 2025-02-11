@@ -62,6 +62,7 @@ export type Product = {
   info?: any;
   plan: ProxyPlan;
   proxies?: string;
+  port?: "http|https" | "socks5";
   location?: any;
 };
 
@@ -72,6 +73,7 @@ export type Order = {
   price: number;
   created: string;
   expire: string;
+  note?: string;
   isAutorenewEnabled: boolean;
 };
 

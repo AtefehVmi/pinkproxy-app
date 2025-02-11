@@ -15,6 +15,21 @@ export type Country = {
   states: State[];
 };
 
+export type Announcement = {
+  begin: string;
+  end: string;
+  description: {
+    en: string;
+    ru: string;
+  };
+  id: number;
+  image: string;
+  title: {
+    en: string;
+    ru: string;
+  };
+};
+
 export type ProxyData = {
   default_autorenewal: boolean;
   hide: number;
@@ -35,6 +50,4 @@ export type ProxyData = {
       final: string;
     };
   }>;
-}
-
-
+};

@@ -8,6 +8,7 @@ import { Order } from "@/services/user/models";
 import StatusText from "@/constants/status";
 import NoteModal from "@/components/NoteModal";
 import useDisclosure from "@/hooks/useDisclosure";
+import Tooltip from "@/components/Tooltip";
 
 interface OrdersTableProps {
   orders: Order[];
@@ -60,8 +61,11 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                         : "text-grey"
                     }`}
                   />
-                  <TextSmall responsive className="flex gap-1.5">
-                    {item.id} <InfoIcon />
+                  <TextSmall responsive className="flex items-center gap-2">
+                    {item.id}{" "}
+                    <Tooltip content={item.note}>
+                      <InfoIcon />
+                    </Tooltip>
                   </TextSmall>
                 </div>
                 <TextSmall className="text-grey col-span-4" responsive>
@@ -76,18 +80,27 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                   {item.product.amount ?? item.product.plan.quantity}
                 </TextSmall>
                 <TextSmall responsive>${item.price.toFixed(2)}</TextSmall>
-                <TextSmall className="flex text-primary col-span-2" responsive>
+                <TextSmall
+                  className="flex items-center gap-2 text-primary col-span-2"
+                  responsive
+                >
                   {StatusText[item.status]}
                   <NoteIcon className="cursor-pointer" onClick={onOpen} />
                 </TextSmall>
               </div>
 
               {expandedRow === item.id && <ExpandedRows details={item} />}
+              {isOpen && (
+                <NoteModal
+                  open={isOpen}
+                  id={item.id}
+                  onClose={onClose}
+                  setOpen={setIsOpen}
+                  initialNote={item.note}
+                />
+              )}
             </div>
           ))}
-          {isOpen && (
-            <NoteModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
-          )}
         </div>
       </div>
     </div>

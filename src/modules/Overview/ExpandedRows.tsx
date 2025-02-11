@@ -8,10 +8,17 @@ import { changeProxyType } from "../../services/Api";
 import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
+import { ProductIdEnum } from "@/constants/enums";
+
+const portMap = {
+  "http|https": "HTTPS",
+  socks5: "SOCKS5",
+};
 
 const ExpandedRows = ({ details }: { details: Order }) => {
   const port = (details?.product?.plan?.port ||
     details?.product?.info?.port ||
+    (details?.product?.port && portMap[details?.product?.port]) ||
     "HTTPS") as "HTTPS" | "SOCKS5";
 
   const [copyIsSuccess, setCopyIsSuccess] = useState(false);
@@ -66,22 +73,24 @@ const ExpandedRows = ({ details }: { details: Order }) => {
         <p className="text-sm leading-none font-medium text-grey">
           Protocol type
         </p>
-        <div className="w-full flex gap-2.5">
-          <Button
-            variant={port === "HTTPS" ? "primary" : "ghost"}
-            onClick={() => handleChangeType("http|https")}
-            className="w-1/2"
-          >
-            HTTP / HTTPS
-          </Button>
-          <Button
-            variant={port === "SOCKS5" ? "primary" : "ghost"}
-            onClick={() => handleChangeType("socks5")}
-            className="w-1/2"
-          >
-            SOCKS5
-          </Button>
-        </div>
+        {details?.product.id !== ProductIdEnum.LTE_MOBILE && (
+          <div className="w-full flex gap-2.5">
+            <Button
+              variant={port === "HTTPS" ? "primary" : "ghost"}
+              onClick={() => handleChangeType("http|https")}
+              className="w-1/2"
+            >
+              HTTP / HTTPS
+            </Button>
+            <Button
+              variant={port === "SOCKS5" ? "primary" : "ghost"}
+              onClick={() => handleChangeType("socks5")}
+              className="w-1/2"
+            >
+              SOCKS5
+            </Button>
+          </div>
+        )}
       </div>
 
       <div className="mt-[22px] rounded border border-borderColor px-4 py-3">
@@ -105,10 +114,12 @@ const ExpandedRows = ({ details }: { details: Order }) => {
             {copyIsSuccess ? "Copied!" : "Copy"}
           </Button>
         </div>
-        <div className="flex gap-3.5">
-          <Button>Auto renewal</Button>
-          <Button>Extend order</Button>
-        </div>
+        {details?.product.id !== ProductIdEnum.LTE_MOBILE && (
+          <div className="flex gap-3.5">
+            <Button>Auto renewal</Button>
+            <Button>Extend order</Button>
+          </div>
+        )}
       </div>
     </div>
   );

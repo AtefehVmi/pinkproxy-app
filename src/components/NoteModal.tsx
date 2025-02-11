@@ -1,15 +1,45 @@
-import React from "react";
+import React, { useState } from "react";
 import Button from "./Button";
 import Modal from "./Modal";
 import Cross from "public/icons/cross.svg";
+import { toast } from "react-toastify";
+import { changeNote } from "@/services/purchase";
+import { useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 interface StatusModalProps {
   open?: boolean;
+  id: number;
+  initialNote?: string;
   setOpen?: (v: boolean) => void;
   onClose?: () => void;
 }
 
-const NoteModal: React.FC<StatusModalProps> = ({ open, setOpen, onClose }) => {
+const NoteModal: React.FC<StatusModalProps> = ({
+  open,
+  id,
+  initialNote,
+  setOpen,
+  onClose,
+}) => {
+  const [note, setNote] = useState(initialNote ?? "");
+  const queryClient = useQueryClient();
+
+  const handleSubmitNote = () => {
+    if (note?.length > 150) {
+      toast.error("Note can only be 150 characters.");
+    }
+    changeNote(id, note).then((resp) => {
+      if (resp.error) {
+        return toast.error(resp.message);
+      }
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ORDERS });
+      if (onClose) {
+        onClose();
+      }
+    });
+  };
+
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
@@ -24,11 +54,17 @@ const NoteModal: React.FC<StatusModalProps> = ({ open, setOpen, onClose }) => {
           <textarea
             className="border border-borderColor mt-30 rounded-s py-3 px-4"
             rows={3}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
             placeholder="Add Note"
           />
 
           <div className="grid grid-cols-2 gap-[14px] mt-5">
-            <Button className="!py-3 !px-[18px]" variant="primary">
+            <Button
+              className="!py-3 !px-[18px]"
+              variant="primary"
+              onClick={handleSubmitNote}
+            >
               Continue
             </Button>
             <Button

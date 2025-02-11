@@ -110,8 +110,10 @@ const ActiveProxy = () => {
           Scrape any data with real residential proxies to avoid getting
           blocked.
         </Text>
-        <Link href={ROUTES.STATIC_RESIDENTIAL_PLANS}>
-          <Button variant="tertiary">Buy now</Button>
+        <Link href={ROUTES.STATIC_RESIDENTIAL_PLANS} className="w-full">
+          <Button variant="tertiary" className="w-full">
+            Buy now
+          </Button>
         </Link>
       </div>
     </div>
