@@ -26,7 +26,9 @@ const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
           <div>
             <h3 className="text-lg leading-[18px] font-medium">Active IPS</h3>
             {isLoading ? (
-              <Loader />
+              <div className="mt-[22px]">
+                <Loader />
+              </div>
             ) : (
               <p className="text-[28px] leading-7 font-medium mt-[22px]">
                 {data?.length}

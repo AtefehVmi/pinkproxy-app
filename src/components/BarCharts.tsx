@@ -2,17 +2,28 @@
 
 import React from "react";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
-
-interface ChartData {
-  name: string;
-  uv: number;
-}
+import Loader from "./Loader";
 
 interface AreaChartProps {
-  data: ChartData[];
+  data: any[];
+  dataKey: string | number;
+  XdataKey: string | number;
+  isLoading?: boolean;
 }
 
-const BarCharts: React.FC<AreaChartProps> = ({ data }) => {
+const BarCharts: React.FC<AreaChartProps> = ({
+  data,
+  dataKey,
+  XdataKey,
+  isLoading,
+}) => {
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-full w-full">
+        <Loader />
+      </div>
+    );
+  }
   return (
     <ResponsiveContainer height={"60%"} width={"98%"} className={""}>
       <BarChart
@@ -27,7 +38,7 @@ const BarCharts: React.FC<AreaChartProps> = ({ data }) => {
           </linearGradient>
         </defs>
         <XAxis
-          dataKey="name"
+          dataKey={XdataKey}
           tickLine={false}
           tickMargin={10}
           padding={{ left: 14 }}
@@ -35,7 +46,8 @@ const BarCharts: React.FC<AreaChartProps> = ({ data }) => {
           tick={{ fill: "#6F777A", fontSize: 14, fontWeight: 500 }}
         />
         <YAxis
-          ticks={[0, 50, 100, 150, 200]}
+          domain={[0, 1]}
+          allowDecimals={false}
           tickCount={5}
           axisLine={false}
           tickLine={false}
@@ -48,7 +60,7 @@ const BarCharts: React.FC<AreaChartProps> = ({ data }) => {
           }}
         />
         <Bar
-          dataKey="uv"
+          dataKey={dataKey}
           fill="#FF31C5"
           barSize={6.6}
           shape={(props: any) => {

@@ -1,5 +1,11 @@
 import { instance } from "../Api";
-import { Notification, Order, Transaction, User } from "./models";
+import {
+  Notification,
+  Order,
+  OrdersAggregate,
+  Transaction,
+  User,
+} from "./models";
 
 export async function getProfile(): Promise<User> {
   return await instance.get("/accounts/me");
@@ -19,6 +25,10 @@ export async function getTransactions(): Promise<Array<Transaction>> {
 
 export async function getOrders(active: boolean = true): Promise<Array<Order>> {
   return await instance.get("/accounts/orders", { params: { active } });
+}
+
+export async function getOrdersChart(): Promise<Array<OrdersAggregate>> {
+  return await instance.get("/accounts/orders/aggregate");
 }
 
 export async function enableEmailTFA(): Promise<any> {
