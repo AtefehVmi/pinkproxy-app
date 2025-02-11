@@ -14,10 +14,13 @@ export default function AutoTopup(props: PropsType) {
   return (
     <div
       className={cn(
-        "bg-white p-5 flex justify-center items-stretch flex-col md:flex-row gap-8",
+        "relative bg-white p-5 flex justify-center items-stretch flex-col md:flex-row gap-8",
         className
       )}
     >
+      <div className="absolute left-0 right-0 top-0 bottom-0 z-10 bg-white/50 flex justify-center items-center text-primary">
+        Coming Soon...
+      </div>
       <div className="w-full flex flex-col gap-6">
         <p className="font-medium text-lg">Auto Top-up</p>
         <InputText

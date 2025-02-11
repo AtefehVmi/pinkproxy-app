@@ -1,6 +1,5 @@
 import TransactionsTable from "@/modules/Overview/TransactionsTable";
 import TrafficLeftCard from "@/modules/Overview/TrafficLeftCard";
-import TrafficUsage from "@/modules/Shared/TrafficUsage";
 import { ProductIdEnum } from "@/constants/enums";
 import RequestsCard from "@/modules/Shared/RequestsCard";
 
