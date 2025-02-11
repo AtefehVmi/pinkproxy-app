@@ -18,3 +18,10 @@ export async function estimatePrice(
 export async function changeNote(id: number, note: string): Promise<any> {
   return await instance.post(`/payments/order/${id}/change-note`, { note });
 }
+
+export async function deposit(
+  amount: number,
+  gateway: "cryptomus" | "stripe"
+): Promise<any> {
+  return await instance.post(`/payments/deposit`, { amount, gateway });
+}

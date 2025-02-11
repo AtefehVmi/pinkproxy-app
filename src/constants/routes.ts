@@ -24,6 +24,7 @@ export const ROUTES = {
   DATACENTER_PLANS: "/datacenter-ipv4/plans",
   CART: "/cart",
   SETTINGS: "/settings",
+  REFERRALS: "/referrals",
 
   //
   TELEGRAM: "https://t.me/handsomewife",

@@ -116,8 +116,8 @@ const ExpandedRows = ({ details }: { details: Order }) => {
         </div>
         {details?.product.id !== ProductIdEnum.LTE_MOBILE && (
           <div className="flex gap-3.5">
-            <Button>Auto renewal</Button>
-            <Button>Extend order</Button>
+            <Button disabled>Auto renewal</Button>
+            <Button disabled>Extend order</Button>
           </div>
         )}
       </div>

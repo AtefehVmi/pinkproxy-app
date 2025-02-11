@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getProfile } from "@/services/user";
 import Loader from "./Loader";
+import { ROUTES } from "@/constants/routes";
 
 const WalletBalanceCart = () => {
   const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
@@ -49,7 +50,7 @@ const WalletBalanceCart = () => {
       <div className="h-px w-full bg-borderColor mt-10"></div>
 
       <Link
-        href={""}
+        href={ROUTES.REFERRALS}
         className="p-3.5 flex justify-between items-center bg-active mt-30 mx-30"
       >
         <TextSmall>Referral Earned</TextSmall>
@@ -67,7 +68,7 @@ const WalletBalanceCart = () => {
       >
         <TextSmall>Auto renewal</TextSmall>
         <div className="flex items-center gap-2.5">
-          <TextSmall className="text-grey">$ 0 / Month</TextSmall>
+          <TextSmall className="text-grey">Coming Soon...</TextSmall>
           <ChevronRight />
         </div>
       </Link>

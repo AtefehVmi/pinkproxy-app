@@ -4,10 +4,11 @@ import React, { useState } from "react";
 import Modal from "./Modal";
 
 import Cross from "public/icons/cross.svg";
-import Info from "public/icons/information-fill.svg";
 import cn from "@/utils/cn";
 import Button from "./Button";
-import Text from "./Text";
+import useFetch from "@/hooks/useFetch";
+import { deposit } from "@/services/purchase";
+import { toast } from "react-toastify";
 
 interface DepositModalProps {
   open?: boolean;
@@ -23,7 +24,9 @@ const DepositModal: React.FC<DepositModalProps> = ({
   onClose,
 }) => {
   const [amount, setAmount] = useState<number>(5);
-  const [method, setMethod] = useState<string>("crypto");
+  const [method, setMethod] = useState<string>("cryptomus");
+
+  const { loading, fetch } = useFetch(deposit, false, { toastOnError: true });
 
   const handleChangeAmount = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(+e.target.value);
@@ -31,6 +34,15 @@ const DepositModal: React.FC<DepositModalProps> = ({
 
   const handleChangeMethod = (e: React.MouseEvent<HTMLButtonElement>) => {
     setMethod(e.currentTarget.name);
+  };
+
+  const handleDeposit = () => {
+    fetch(amount, method).then((resp) => {
+      if (resp.error) {
+        return toast.error(resp.message);
+      }
+      window.location.href = resp.url;
+    });
   };
 
   return (
@@ -86,9 +98,9 @@ const DepositModal: React.FC<DepositModalProps> = ({
             <div className="grid grid-cols-2 gap-[10px]">
               <Button
                 className="!py-3 !px-[18px]"
-                variant={method === "crypto" ? "primary" : "ghost"}
+                variant={method === "cryptomus" ? "primary" : "ghost"}
                 onClick={handleChangeMethod}
-                name="crypto"
+                name="cryptomus"
               >
                 Cryptocurrency
               </Button>
@@ -105,23 +117,13 @@ const DepositModal: React.FC<DepositModalProps> = ({
 
           <div className="bg-borderColor h-[1px] w-full mt-[30px]"></div>
 
-          <div className="flex items-start gap-[10px] mt-5">
-            <Info className="min-w-5 min-h-5" />
-            <Text>
-              Description example for deposit modal page example for deposit
-              modal page
-            </Text>
-          </div>
-
-          <div className="mt-[50px] flex items-center gap-2">
-            <input type="checkbox" className="w-5 h-5 accent-primary" />
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              I agree documents for deposit
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] mt-5">
-            <Button className="!py-3 !px-[18px]" variant="primary">
+            <Button
+              className="!py-3 !px-[18px]"
+              variant="primary"
+              onClick={handleDeposit}
+              loading={loading}
+            >
               Continue
             </Button>
             <Button

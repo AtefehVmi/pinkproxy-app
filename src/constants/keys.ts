@@ -11,6 +11,7 @@ export const QUERY_KEYS = {
   ORDERS_CHARTS: ["orders", "orders_charts"],
   ORDERS: ["orders"],
   TRANSACTIONS: ["transactions"],
+  TRANSACTIONS_CHARTS: ["transactions", "transactions_charts"],
   REFERRAL_INFO: ["referral_info"],
   REFERRAL_EARNED_HISTORY: ["referral_history"],
   NOTIFICATIONS: ["notifications"],
