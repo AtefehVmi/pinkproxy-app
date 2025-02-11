@@ -43,7 +43,7 @@ const NavTabs = ({ className, options }: PropsType) => {
 
   return (
     <nav className={cn("overflow-x-auto [scrollbar-width:none]", className)}>
-      <ul className="max-w-[80vw] lg:max-w-880 mx-auto flex flex-nowrap whitespace-nowrap justify-start items-center gap-2">
+      <ul className="max-w-[80vw] lg:max-w-880 flex flex-nowrap whitespace-nowrap justify-start items-center gap-2">
         {defaultOptions.map((item, i) => {
           const itemPathname = `/${params?.base}/${item.value}`;
           const isActive = pathname === itemPathname;

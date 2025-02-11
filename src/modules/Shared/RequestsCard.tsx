@@ -14,8 +14,8 @@ type FilterMap = {
   [key: string]: number;
 };
 
-const RequestsCard = ({ productId }: { productId: ProductIdEnum }) => {
-  const [activeFilter, setActiveFilter] = useState<string>(filterData[2]);
+const RequestsCard = ({ productId }: { productId?: ProductIdEnum }) => {
+  const [activeFilter, setActiveFilter] = useState<string>("1M");
   const { data, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.ORDERS_CHARTS, activeFilter],
     queryFn: () => getOrdersChart(),
@@ -28,17 +28,37 @@ const RequestsCard = ({ productId }: { productId: ProductIdEnum }) => {
         "1Y": 365,
         All: Infinity,
       };
-      return data.filter(
-        (el) =>
-          el[productId] &&
-          (now.getTime() - new Date(el.date).getTime()) /
-            (1000 * 60 * 60 * 24) <=
+      return data
+        .filter(
+          (el) =>
+            (now.getTime() - new Date(el.date).getTime()) /
+              (1000 * 60 * 60 * 24) <=
             filterMap[activeFilter]
-      );
+        )
+        .map((el) => {
+          if (!productId) {
+            const total = Object.entries(el).reduce(
+              (acc, [key, val]) => (key !== "date" ? acc + val : acc),
+              0
+            );
+            console.log(total);
+
+            return { date: el.date, total: total };
+          }
+          return el[productId] ? el : null;
+        })
+        .filter(Boolean);
     },
   });
 
-  const total = data?.reduce((acc, curr) => acc + (curr?.[productId] ?? 0), 0);
+  console.log(data);
+
+  const total = data?.reduce((acc, curr) => {
+    if (!productId) {
+      return acc + curr?.total;
+    }
+    return acc + (curr?.[productId] ?? 0);
+  }, 0);
 
   return (
     <div className="w-full h-[19.375rem] bg-white">
@@ -72,7 +92,7 @@ const RequestsCard = ({ productId }: { productId: ProductIdEnum }) => {
 
       <BarCharts
         data={data ?? []}
-        dataKey={productId}
+        dataKey={productId || "total"}
         XdataKey="date"
         isLoading={isLoading}
       />

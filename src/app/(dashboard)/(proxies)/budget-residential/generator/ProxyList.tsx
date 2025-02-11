@@ -61,18 +61,19 @@ export default function ProxyList(props: PropsType) {
       rotation,
       country: country ?? "",
       city: city ?? "",
-      ...(rotation === "sticky" ? { lifetime } : {})
-    }).then(res => {
+      ...(rotation === "sticky" ? { lifetime } : {}),
+    }).then((res) => {
       if (res?.error) {
-        toast.error(res.message)
+        toast.error(res.message);
       }
-    })
+    });
   }, [quantity, format]);
-
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(Array.isArray(proxies) ? proxies.join("\n") : proxies); // Copy the input value to the clipboard
+      await navigator.clipboard.writeText(
+        Array.isArray(proxies) ? proxies.join("\n") : proxies
+      ); // Copy the input value to the clipboard
       toast.success("Copied!");
     } catch (error) {
       console.error("Failed to copy text", error);
@@ -88,8 +89,7 @@ export default function ProxyList(props: PropsType) {
     a.download = "DigiProxy-Proxies.txt";
     a.click();
     a.remove();
-  }
-
+  };
 
   return (
     <div className={cn("bg-white p-5", className)}>
@@ -120,7 +120,10 @@ export default function ProxyList(props: PropsType) {
             <>
               {proxies?.length > 0 &&
                 proxies.map((proxy: string, i: number) => (
-                  <li className="text-base font-medium" key={`${id}-${i}`}>
+                  <li
+                    className="text-base font-medium break-words break-all"
+                    key={`${id}-${i}`}
+                  >
                     {proxy}
                   </li>
                 ))}
@@ -129,7 +132,12 @@ export default function ProxyList(props: PropsType) {
         </ul>
 
         <div className="flex justify-start items-center gap-3">
-          <Button onClick={handleDownload} className="!py-3" variant="primary" Icon={DownloadIcon}>
+          <Button
+            onClick={handleDownload}
+            className="!py-3"
+            variant="primary"
+            Icon={DownloadIcon}
+          >
             Download
           </Button>
           <Button onClick={handleCopy} variant="tertiary" Icon={CopyIcon}>
