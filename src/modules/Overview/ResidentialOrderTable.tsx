@@ -1,12 +1,17 @@
 import TextSmall from "@/components/TextSmall";
 import { Order } from "@/services/user/models";
 import React from "react";
+import InfoIcon from "public/icons/information-fill.svg";
+import NoteIcon from "public/icons/sticky-note-fill.svg";
+import useDisclosure from "@/hooks/useDisclosure";
+import StatusModal from "@/components/StatusModal";
 
 interface OrdersTableProps {
   ordersHistory: Order[];
 }
 
 const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
+  const { onOpen, isOpen, onClose, setIsOpen } = useDisclosure();
   return (
     <div className="flex flex-col gap-3.5">
       <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white">
@@ -38,11 +43,14 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
               <TextSmall responsive className="text-grey">
                 {item.id}
               </TextSmall>
-              <div className="flex items-center col-span-5 lg:col-span-3">
-                <TextSmall responsive>{item.product.name}</TextSmall>
+              <div className="flex flex-wrap gap-1.5 items-center col-span-5 lg:col-span-3">
+                <TextSmall responsive>
+                  {item.product.name}
+                  <InfoIcon />
+                </TextSmall>
               </div>
               <TextSmall
-                className="text-grey col-span-2 lg:col-span-5"
+                className="text-grey col-span-2 lg:col-span-4 xl:col-span-5"
                 responsive
               >
                 {new Date(+item.created).toLocaleDateString()}
@@ -55,7 +63,16 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
               <div className="flex gap-2.5">
                 <TextSmall className="text-primary" responsive>
                   {item.status === 1 ? "Completed" : "Pending"}
+                  <NoteIcon className="cursor-pointer" onClick={onOpen} />
                 </TextSmall>
+
+                {isOpen && (
+                  <StatusModal
+                    open={isOpen}
+                    onClose={onClose}
+                    setOpen={setIsOpen}
+                  />
+                )}
               </div>
             </div>
           ))}

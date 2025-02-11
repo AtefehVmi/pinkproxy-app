@@ -85,11 +85,13 @@ const SpentCard = () => {
   const [activeFilter, setActiveFilter] = useState("1M");
 
   return (
-    <div className="w-full h-[19.375rem] bg-white">
-      <div className="flex justify-between px-6">
+    <div className="w-full flex flex-col h-[19.375rem] bg-white">
+      <div className="flex justify-between px-4 md:px-6">
         <div>
-          <h2 className="text-lg leading-[18px] font-medium pt-6">Spent</h2>
-          <h3 className="text-[28px] leading-7 font-medium mt-[22px]">
+          <h2 className="text-base md:text-lg leading-none font-medium pt-6">
+            Spent
+          </h2>
+          <h3 className="text-2xl md:text-[28px] leading-7 whitespace-nowrap font-medium mt-[22px]">
             2,854 $
           </h3>
         </div>
@@ -100,7 +102,7 @@ const SpentCard = () => {
               onClick={() => setActiveFilter(filter)}
               key={`${index}-${filter}`}
               className={cn(
-                "p-[10px] rounded cursor-pointer text-sm leading-[14px] font-semibold",
+                "p-2 md:p-2.5 rounded cursor-pointer text-xs md:text-sm leading-none font-semibold",
                 activeFilter === filter
                   ? "bg-deepRed text-white"
                   : "bg-active text-grey"

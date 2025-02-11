@@ -33,22 +33,23 @@ const ReferralsHistory = () => {
           </div>
         )}
         <div className="w-fit lg:w-full flex flex-col gap-3.5">
-          {data?.map((item, index) => (
-            <div key={index} className="bg-white p-5">
-              <div className="grid grid-cols-12 min-w-[600px]">
-                <div className="flex items-center gap-3.5 col-span-4">
-                  <Profile />
-                  <TextSmall>{item.email}</TextSmall>
-                </div>
-                <TextSmall className="text-grey col-span-6">
-                  {new Date(+item.register).toLocaleDateString()}
-                </TextSmall>
+          {data &&
+            data?.map((item, index) => (
+              <div key={index} className="bg-white p-5">
+                <div className="grid grid-cols-12 min-w-[600px]">
+                  <div className="flex items-center gap-3.5 col-span-4">
+                    <Profile />
+                    <TextSmall>{item.email}</TextSmall>
+                  </div>
+                  <TextSmall className="text-grey col-span-6">
+                    {new Date(+item.register).toLocaleDateString()}
+                  </TextSmall>
 
-                <TextSmall>{item.count}</TextSmall>
-                <TextSmall>${item.total.toFixed(3)}</TextSmall>
+                  <TextSmall>{item.count}</TextSmall>
+                  <TextSmall>${item.total.toFixed(3)}</TextSmall>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </div>

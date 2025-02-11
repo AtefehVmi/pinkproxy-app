@@ -14,7 +14,7 @@ import Loader from "@/components/Loader";
 
 const Break = () => {
   return (
-    <div className="hidden lg:block bg-borderColor mt-[30px] h-[1px] w-full"></div>
+    <div className="hidden lg:block bg-borderColor mt-30 h-[1px] w-full"></div>
   );
 };
 
@@ -28,11 +28,11 @@ const EarnedBalance = () => {
 
   return (
     <div className="bg-white flex flex-col">
-      <p className="text-lg leading-[18px] font-medium pt-[30px] px-[30px]">
+      <p className="text-lg leading-[18px] font-medium pt-30 px-5 lg:px-30">
         Current balance
       </p>
 
-      <div className="mt-[14px] flex items-center justify-between px-[30px]">
+      <div className="mt-[14px] flex items-center justify-between px-5 lg:px-30">
         <div className="flex items-center gap-[10px]">
           <WalletIcon />
           <p className="flex items-center text-[28px] leading-7 font-medium">
@@ -40,7 +40,7 @@ const EarnedBalance = () => {
           </p>
         </div>
 
-        <Button onClick={onOpen} variant="primary" className="!px-[18px] !py-3">
+        <Button onClick={onOpen} variant="primary">
           Withdraw
         </Button>
 
@@ -49,7 +49,7 @@ const EarnedBalance = () => {
         )}
       </div>
 
-      <div className="mx-[30px] mt-6 p-[14px] bg-active">
+      <div className="flex justify-between mx-5 lg:mx-30 mt-6 p-2 lg:p-[14px] bg-active">
         <div className="flex gap-1">
           <TextSmall>Earn Percentage:</TextSmall>
           <TextSmall className="text-grey">
@@ -57,7 +57,7 @@ const EarnedBalance = () => {
           </TextSmall>
         </div>
 
-        <div className="flex gap-[10px] items-center cursor-pointer mt-1">
+        <div className="flex lg:gap-[10px] items-center cursor-pointer lg:mt-1">
           <Link href={"https://digiproxy.cc/referrals"} target="_blank">
             <TextSmall className="text-grey">Learn more</TextSmall>
           </Link>
@@ -67,7 +67,7 @@ const EarnedBalance = () => {
 
       <Break />
 
-      <div className="flex flex-wrap lg:flex-nowrap gap-y-5 lg:gap-[30px] justify-start items-center p-[30px] *:basis-1/2 *:lg:basis-auto">
+      <div className="flex flex-wrap lg:flex-nowrap gap-y-5 lg:gap-30 justify-start items-center p-30 *:basis-1/2 *:lg:basis-auto">
         <div className="flex flex-col gap-[10px]">
           <p className="flex items-center text-[22px] leading-none font-medium">
             ${isLoading ? <Loader /> : referrals?.purchases.amount ?? 0}
