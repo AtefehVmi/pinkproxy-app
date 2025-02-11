@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
-import { ROUTES } from "@/constants/routes";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import useFetch from "@/hooks/useFetch";
@@ -34,8 +33,6 @@ const ForgotPasswordPage: React.FC = () => {
   const { fetch: forgotPasswordFetch } = useFetch(forgotPassword, false, {
     toastOnError: true,
   });
-
-  const router = useRouter();
 
   // const updateCaptcha = (token: string) => {
   //   setValue("challenge", token, { shouldValidate: true });
