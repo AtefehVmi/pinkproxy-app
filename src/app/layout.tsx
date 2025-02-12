@@ -2,7 +2,7 @@ import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ThemeProvider } from "@/contexts/themeProvider";
+import { ThemeProvider } from "next-themes";
 import { DM_Sans } from "next/font/google";
 import { ReactQueryClientProvider } from "./providers";
 import { ToastContainer } from "react-toastify";
