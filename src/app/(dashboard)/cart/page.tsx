@@ -25,16 +25,6 @@ import { ROUTES } from "@/constants/routes";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 
-const features = [
-  "Precise Geo-Targeting",
-  "Multi-Protocol Compatibility",
-  "Dynamic Proxy Rotation",
-  "Unlimited Scalability",
-  "24/7 Expert Support",
-  "Lightning-Fast Performance",
-  "24/7 support",
-];
-
 const paymentOptions: Option<string>[] = [
   {
     label: "Balance",
@@ -110,6 +100,80 @@ const productInfo: Record<ProductIdEnum, JSX.Element> = {
       websites, and services.
     </>
   ),
+};
+
+const productFeatures: Record<ProductIdEnum, string[]> = {
+  [ProductIdEnum.RESIDENTIAL]: [
+    "85M+ Residential Proxies",
+    "SOCKS5/HTTPS",
+    "Automatic Rotation",
+    "Precise Geo-Targeting",
+    "Zero IP Blocks",
+    "120 Days Expiry",
+    "24/7 Expert Support",
+    "Sticky/Rotating Option",
+  ],
+  [ProductIdEnum.ROTATING_RESIDENTIAL]: [
+    "85M+ Residential Proxies",
+    "SOCKS5/HTTPS",
+    "Automatic Rotation",
+    "Precise Geo-Targeting",
+    "Zero IP Blocks",
+    "120 Days Expiry",
+    "24/7 Expert Support",
+    "Sticky/Rotating Option",
+  ],
+  [ProductIdEnum.BUDGET_RESIDENTIAL]: [
+    "15M+ Residential Proxies",
+    "City-level targeting",
+    "Automatic Rotation",
+    "Zero IP Blocks",
+    "No Expiry Date",
+    "24/7 Expert Support",
+    "Sticky/Rotating Option",
+    "Lightning-Fast Performance",
+  ],
+  [ProductIdEnum.DATACENTER]: [
+    "20M+ Datacenter Proxies",
+    "City-level targeting",
+    "SOCKS5 Supported",
+    "Zero IP Blocks",
+    "Dedicated",
+    "Up to 1GBps",
+    "Unlimited Bandwith",
+    "Dedicated",
+  ],
+  [ProductIdEnum.IPV6_DATACENTER]: [
+    "20M+ Datacenter Proxies",
+    "99% Uptime",
+    "SOCKS5/HTTPS Supported",
+    "24/7 Expert Support",
+    "Up to 1Gbps",
+    "Unlimited Bandwith",
+    "Dedicated",
+    "Lightning-Fast Performance",
+  ],
+
+  [ProductIdEnum.STATIC_RESIDENTIAL]: [
+    "99% Uptime",
+    "Premium ISP Providers",
+    "Not Shared",
+    "SOCKS5/HTTPS Supported",
+    "Lightning-Fast Performance",
+    "24/7 Expert Support",
+    "Precise Geo-Targeting",
+    "Unlimited Bandwith",
+  ],
+  [ProductIdEnum.LTE_MOBILE]: [
+    "200K+ Available Proxies",
+    "Static",
+    "Fastest Speed",
+    "Unlimited Bandwith",
+    "Lightning-Fast Performance",
+    "SOCKS5/HTTPS Supported",
+    "99% Uptime",
+    "Dedicated",
+  ],
 };
 
 const Cart = () => {
@@ -290,7 +354,7 @@ const Cart = () => {
               </div>
 
               <ul className="bg-white p-5 gap-[14px] flex flex-col">
-                {features.map((item, index) => (
+                {productFeatures[productId].map((item, index) => (
                   <li className="flex items-center gap-2" key={index}>
                     <CheckboxIcon className="flex-shrink-0" />
                     <p className="text-sm leading-[14px] font-medium">{item}</p>

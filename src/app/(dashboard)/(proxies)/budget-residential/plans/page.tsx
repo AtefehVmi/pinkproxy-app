@@ -67,13 +67,14 @@ export default async function BudgetResidential() {
         />
         <Features
           features={[
-            "Precise Geo-Targeting",
-            "Multi-Protocol Compatibility",
-            "Dynamic Proxy Rotation",
-            "Unlimited Scalability",
+            "15M+ Residential Proxies",
+            "City-level targeting",
+            "Automatic Rotation",
+            "Zero IP Blocks",
+            "No Expiry Date",
             "24/7 Expert Support",
+            "Sticky/Rotating Option",
             "Lightning-Fast Performance",
-            "24/7 support",
           ]}
         />
       </div>

@@ -17,13 +17,14 @@ import { estimatePrice } from "@/services/purchase";
 import Loader from "@/components/Loader";
 
 const features = [
+  "85M+ Residential Proxies",
+  "SOCKS5/HTTPS",
+  "Automatic Rotation",
   "Precise Geo-Targeting",
-  "Multi-Protocol Compatibility",
-  "Dynamic Proxy Rotation",
-  "Unlimited Scalability",
+  "Zero IP Blocks",
+  "120 Days Expiry",
   "24/7 Expert Support",
-  "Lightning-Fast Performance",
-  "24/7 support",
+  "Sticky/Rotating Option",
 ];
 
 const Configurator = () => {

@@ -26,13 +26,14 @@ import {
 } from "@/services/lte";
 
 const features = [
-  "Precise Geo-Targeting",
-  "Multi-Protocol Compatibility",
-  "Dynamic Proxy Rotation",
-  "Unlimited Scalability",
-  "24/7 Expert Support",
+  "200K+ Available Proxies",
+  "Static",
+  "Fastest Speed",
+  "Unlimited Bandwith",
   "Lightning-Fast Performance",
-  "24/7 support",
+  "SOCKS5/HTTPS Supported",
+  "99% Uptime",
+  "Dedicated",
 ];
 
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });

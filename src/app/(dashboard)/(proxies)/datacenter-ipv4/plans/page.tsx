@@ -104,13 +104,14 @@ export default async function DatacenterIPV4() {
         />
         <Features
           features={[
-            "Precise Geo-Targeting",
-            "Multi-Protocol Compatibility",
-            "Dynamic Proxy Rotation",
-            "Unlimited Scalability",
-            "24/7 Expert Support",
-            "Lightning-Fast Performance",
-            "24/7 support",
+            "20M+ Datacenter Proxies",
+            "City-level targeting",
+            "SOCKS5 Supported",
+            "Zero IP Blocks",
+            "Dedicated",
+            "Up to 1GBps",
+            "Unlimited Bandwith",
+            "Dedicated",
           ]}
         />
       </div>

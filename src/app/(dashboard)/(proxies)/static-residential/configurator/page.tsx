@@ -23,13 +23,14 @@ import Loader from "@/components/Loader";
 import HorizontalScroll from "@/components/HorizontalScroll";
 
 const features = [
-  "Precise Geo-Targeting",
-  "Multi-Protocol Compatibility",
-  "Dynamic Proxy Rotation",
-  "Unlimited Scalability",
-  "24/7 Expert Support",
+  "99% Uptime",
+  "Premium ISP Providers",
+  "Not Shared",
+  "SOCKS5/HTTPS Supported",
   "Lightning-Fast Performance",
-  "24/7 support",
+  "24/7 Expert Support",
+  "Precise Geo-Targeting",
+  "Unlimited Bandwith",
 ];
 
 const schema = z.object({
