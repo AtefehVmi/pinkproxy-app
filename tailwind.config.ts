@@ -17,6 +17,7 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         dark: {
+          100: "#141414",
           200: "#181818",
           300: "#232323",
           400: "#3A3A3A",

@@ -1,24 +1,19 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Logo from "public/logo.svg";
 import UserIcon from "public/icons/user-line.svg";
 import Link from "next/link";
 import UserBalance from "@/modules/Dashboard/UserBalance";
 import Notifications from "@/modules/Shared/Notifications";
-import ChevronIcon from "public/icons/chevron-down.svg";
 import cn from "@/utils/cn";
 import NavbarMenu from "./NavbarMenu";
 
 const Navbar = ({ className }: { className?: string }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
-
   return (
     <header
       className={cn(
         className,
-        "relative flex py-6 px-[18px] md:px-7 bg-deepPurple overflow-visible"
+        "relative flex py-6 px-[18px] md:px-7 bg-deepPurple dark:bg-dark-100 overflow-visible"
       )}
     >
       <div className="flex grow gap-5 items-center">
@@ -34,23 +29,7 @@ const Navbar = ({ className }: { className?: string }) => {
           <Link href={"/settings/general"}>
             <UserIcon />
           </Link>
-          <ChevronIcon
-            onClick={toggleMenu}
-            className={cn(
-              "text-white cursor-pointer",
-              isMenuOpen && "rotate-180"
-            )}
-          />
-          {isMenuOpen && (
-            <div
-              className={cn(
-                "absolute right-0 top-full mt-6 mr-2 w-72 z-50",
-                "bg-white shadow-md"
-              )}
-            >
-              <NavbarMenu />
-            </div>
-          )}
+          <NavbarMenu />
         </div>
       </div>
     </header>

@@ -7,13 +7,19 @@ import { ROUTES } from "@/constants/routes";
 import { toast } from "react-toastify";
 import MoonIcon from "public/icons/moon-icon.svg";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AddIcon from "public/icons/add-circle-line.svg";
 import SunIcon from "public/icons/sun-icon.svg";
+import ChevronIcon from "public/icons/chevron-down.svg";
+import cn from "@/utils/cn";
+import useDisclosure from "@/hooks/useDisclosure";
 
 const NavbarMenu = () => {
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
+  const { isOpen, onToggle } = useDisclosure();
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const { theme, setTheme } = useTheme();
 
   const toggleTheme = () => {
@@ -26,6 +32,25 @@ const NavbarMenu = () => {
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        onToggle();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen, onToggle]);
 
   if (!isMounted) return null;
 
@@ -41,33 +66,54 @@ const NavbarMenu = () => {
   };
 
   return (
-    <div className="flex flex-col py-2 border border-borderColor">
-      <button className="py-3 px-5 flex items-center gap-3.5 hover:bg-active">
-        <AddIcon className="text-black" />
-        <div className="text-base leading-4 font-medium">Deposit balance</div>
-      </button>
-      <button
-        onClick={toggleTheme}
-        className="py-3 px-5 flex items-center justify-between hover:bg-active text-base leading-4 font-medium"
-      >
-        <div className="flex items-center gap-3.5">
-          {theme === "light" ? (
-            <SunIcon />
-          ) : (
-            <MoonIcon className="text-black" />
+    <>
+      <ChevronIcon
+        onClick={onToggle}
+        className={cn(
+          "text-white cursor-pointer transition-transform duration-300",
+          isOpen && "rotate-180"
+        )}
+      />
+      {isOpen && (
+        <div
+          ref={dropdownRef}
+          className={cn(
+            "absolute right-0 top-full mt-6 mr-2 w-72 z-50",
+            "bg-white dark:bg-dark-300 shadow-md"
           )}
-          <div className="text-black">Dark theme</div>
+        >
+          <div className="flex flex-col py-2 border border-borderColor dark:border-dark-500">
+            <button className="py-3 px-5 flex items-center gap-3.5 hover:bg-active dark:hover:bg-dark-600">
+              <AddIcon className="text-black dark:text-dark-800" />
+              <div className="text-base leading-4 font-medium">
+                Deposit balance
+              </div>
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="py-3 px-5 flex items-center justify-between hover:bg-active dark:hover:bg-dark-600 text-base leading-4 font-medium"
+            >
+              <div className="flex items-center gap-3.5">
+                {theme === "light" ? (
+                  <SunIcon />
+                ) : (
+                  <MoonIcon className="text-black" />
+                )}
+                <div>Dark theme</div>
+              </div>
+              <div>{theme === "light" ? "Off" : "On"}</div>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="py-3 px-5 flex items-center gap-3.5 hover:bg-active dark:hover:bg-dark-600"
+            >
+              <LogOutIcon className="text-black" />
+              <div className="text-base leading-4 font-medium">Logout</div>
+            </button>
+          </div>
         </div>
-        <div>{theme === "light" ? "Off" : "On"}</div>
-      </button>
-      <button
-        onClick={handleLogout}
-        className="py-3 px-5 flex items-center gap-3.5 hover:bg-active"
-      >
-        <LogOutIcon className="text-black" />
-        <div className="text-base leading-4 font-medium">Logout</div>
-      </button>
-    </div>
+      )}
+    </>
   );
 };
 export default NavbarMenu;

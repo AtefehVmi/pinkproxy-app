@@ -17,7 +17,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
   children,
 }) => {
   return (
-    <div className="bg-[#F5F8F9] dark:bg-dark-200 flex flex-col w-full h-screen">
+    <div className="bg-[#F5F8F9] dark:bg-dark-200 flex flex-col w-full h-screen text-black dark:text-dark-800">
       <Navbar />
       <div className="flex overflow-hidden">
         <MobileSidebar className="block md:hidden" />
