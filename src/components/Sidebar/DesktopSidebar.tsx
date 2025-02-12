@@ -9,7 +9,7 @@ const DesktopSidebar = ({ className }: { className?: string }) => {
     <div
       className={cn("max-w-[20rem] w-full overflow-hidden bg-white", className)}
     >
-      <div className="max-h-[calc(100vh_-_77px)] h-full">
+      <div className="max-h-[calc(100vh_-_77px)] h-screen">
         <SidebarContent />
       </div>
     </div>

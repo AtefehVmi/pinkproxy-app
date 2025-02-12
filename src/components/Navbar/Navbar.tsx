@@ -10,8 +10,9 @@ import { logOut } from "../../services/user";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
 import { toast } from "react-toastify";
+import cn from "@/utils/cn";
 
-const Navbar = () => {
+const Navbar = ({ className }: { className?: string }) => {
   const router = useRouter();
 
   const handleLogout = () => {
@@ -25,7 +26,12 @@ const Navbar = () => {
       .catch(() => {});
   };
   return (
-    <header className="relative flex py-6 px-[18px] md:px-7 bg-deepPurple overflow-visible">
+    <header
+      className={cn(
+        className,
+        "relative flex py-6 px-[18px] md:px-7 bg-deepPurple overflow-visible"
+      )}
+    >
       <div className="flex grow gap-5 items-center">
         <Link href={"https://digiproxy.cc"}>
           <Logo />
