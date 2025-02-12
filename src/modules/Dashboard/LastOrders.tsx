@@ -1,9 +1,21 @@
 "use client";
 import TextSmall from "@/components/TextSmall";
+import { ProductIdEnum } from "@/constants/enums";
 import { QUERY_KEYS } from "@/constants/keys";
 import StatusText from "@/constants/status";
 import { getOrders } from "@/services/user";
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+
+const productRoutes: Record<ProductIdEnum, string> = {
+  [ProductIdEnum.RESIDENTIAL]: "/rotating-residential/overview",
+  [ProductIdEnum.BUDGET_RESIDENTIAL]: "/budget-residential/overview",
+  [ProductIdEnum.ROTATING_RESIDENTIAL]: "/rotating-residential/overview",
+  [ProductIdEnum.DATACENTER]: "/datacenter-ipv4/overview",
+  [ProductIdEnum.IPV6_DATACENTER]: "/datacenter-ipv6/overview",
+  [ProductIdEnum.STATIC_RESIDENTIAL]: "/static-residential/overview",
+  [ProductIdEnum.LTE_MOBILE]: "/lte/overview",
+};
 
 const LastOrders = () => {
   const { data } = useQuery({
@@ -29,9 +41,10 @@ const LastOrders = () => {
       <div className="w-full overflow-x-auto sm:overflow-visible">
         <div className="flex flex-col gap-3.5">
           {data?.slice(0, 3).map((item, index) => (
-            <div
+            <Link
+              href={productRoutes[item.product.id as ProductIdEnum] ?? "#"}
               key={index}
-              className="bg-white p-5 lg:text-base flex flex-col"
+              className="bg-white cursor-pointer p-5 lg:text-base flex flex-col"
             >
               <div key={index} className="grid grid-cols-12 min-w-[600px]">
                 <TextSmall className="col-span-3">
@@ -53,7 +66,7 @@ const LastOrders = () => {
                   {StatusText[item.status]}
                 </TextSmall>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
