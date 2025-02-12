@@ -58,7 +58,7 @@ const RequestsCard = ({ productId }: { productId?: ProductIdEnum }) => {
   }, 0);
 
   return (
-    <div className="w-full h-[19.375rem] bg-white">
+    <div className="w-full h-[19.375rem] bg-white dark:bg-dark-300">
       <div className="flex justify-between px-6">
         <div>
           <h2 className="text-base md:text-lg leading-none font-medium pt-6">
@@ -77,8 +77,8 @@ const RequestsCard = ({ productId }: { productId?: ProductIdEnum }) => {
               className={cn(
                 "p-2 md:p-2.5 rounded cursor-pointer text-xs md:text-sm leading-none font-semibold",
                 activeFilter === filter
-                  ? "bg-deepRed text-white"
-                  : "bg-active text-grey"
+                  ? "bg-deepRed dark:bg-white text-white dark:text-dark-300"
+                  : "bg-active dark:bg-dark-400 text-grey dark:text-dark-700"
               )}
             >
               {filter}

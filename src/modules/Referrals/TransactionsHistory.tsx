@@ -6,7 +6,7 @@ const balanceHistory: any = [];
 const TransactionsHistory = () => {
   return (
     <div className="col-span-1 lg:col-span-2 flex flex-col gap-[14px] overflow-auto">
-      <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white min-w-[600px]">
+      <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white dark:bg-dark-300 min-w-[600px]">
         <h3 className="text-lg leading-[18px] font-medium">
           Withdrawal history
         </h3>

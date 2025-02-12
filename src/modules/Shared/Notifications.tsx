@@ -84,7 +84,7 @@ const Notifications = () => {
         <NotificationIcon />
       </button>
       {isOpen && (
-        <div className="absolute bg-white p-5 left-0 lg:left-auto right-20 top-[77px] lg:right-1/3 lg:top-[52.5px] z-10 min-w-[100vw] sm:min-w-[402px]">
+        <div className="absolute bg-white dark:bg-dark-300 p-5 left-0 lg:left-auto right-20 top-[77px] lg:right-1/3 lg:top-[52.5px] z-10 min-w-[100vw] sm:min-w-[402px]">
           <div className="flex justify-between">
             <p className="font-medium">Notifications</p>
             <Link href={ROUTES.SETTINGS + "/notifications"}>

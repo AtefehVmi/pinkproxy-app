@@ -27,7 +27,10 @@ const Pricing: React.FC<PricingProps> = ({ products, plans }) => {
       {products?.length === 6 && (
         <div className="grid grid-cols-3 gap-4">
           {products.map((product, index) => (
-            <div className="flex flex-col bg-white gap-[30px] p-6" key={index}>
+            <div
+              className="flex flex-col bg-white dark:bg-dark-300 gap-[30px] p-6"
+              key={index}
+            >
               <div className="flex flex-col gap-5 items-start">
                 <div
                   className={cn(
@@ -67,7 +70,7 @@ const Pricing: React.FC<PricingProps> = ({ products, plans }) => {
         <div className="grid grid-cols-4 gap-[14px]">
           {products.map((product, index) => (
             <div
-              className="flex bg-white flex-col gap-[30px] p-6 justify-between"
+              className="flex bg-white dark:bg-dark-300 flex-col gap-[30px] p-6 justify-between"
               key={index}
             >
               <div className="flex flex-col gap-5 items-start">
@@ -111,7 +114,7 @@ const Pricing: React.FC<PricingProps> = ({ products, plans }) => {
         <div className="">
           {products.map((product, index) => (
             <div
-              className="p-10 bg-white gap-20 flex justify-between"
+              className="p-10 bg-white dark:bg-dark-300 gap-20 flex justify-between"
               key={index}
             >
               <div className="flex flex-col justify-between flex-grow">

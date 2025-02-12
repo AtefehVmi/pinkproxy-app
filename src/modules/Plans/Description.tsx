@@ -16,7 +16,7 @@ const Description: React.FC<DescriptionProps> = ({
   href,
 }) => {
   return (
-    <div className="flex flex-col gap-5 bg-white p-6 w-full">
+    <div className="flex flex-col gap-5 bg-white dark:bg-dark-300 p-6 w-full">
       <div className="flex gap-[14px] items-center">
         <Icon />
         <h2 className="text-[22px] leading-[28.64px] font-medium">{title}</h2>

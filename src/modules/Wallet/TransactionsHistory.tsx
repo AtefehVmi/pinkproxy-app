@@ -31,7 +31,7 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
   return (
     <div className="flex flex-col gap-[14px]">
       <div className="overflow-auto">
-        <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] w-fit md:w-full bg-white">
+        <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] w-fit md:w-full bg-white dark:bg-dark-300">
           <h3 className="text-lg leading-[18px] font-medium">
             Transaction history
           </h3>

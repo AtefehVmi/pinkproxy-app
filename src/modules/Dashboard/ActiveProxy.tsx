@@ -48,7 +48,10 @@ const ActiveProxy = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-[14px]">
       {proxies.map((item, index) => (
-        <div key={index} className="bg-white flex flex-col p-6">
+        <div
+          key={index}
+          className="bg-white dark:bg-dark-300 flex flex-col p-6"
+        >
           <div className="flex justify-between items-center">
             <div className="flex gap-[14px] items-center">
               <item.icon />
@@ -58,7 +61,7 @@ const ActiveProxy = () => {
             </div>
 
             <Link
-              className="p-[10px] bg-active rounded-[4px]"
+              className="p-[10px] bg-active dark:bg-dark-400 rounded-[4px]"
               href={item.generator}
             >
               <SettingsIcon className="text-grey" />
@@ -89,8 +92,8 @@ const ActiveProxy = () => {
         </div>
       ))}
 
-      <div className="bg-white flex flex-col gap-5 p-6">
-        <div className="flex fro justify-between items-center">
+      <div className="bg-white dark:bg-dark-300 flex flex-col gap-5 p-6">
+        <div className="flex justify-between items-center">
           <div className="flex gap-[14px] items-center">
             <RotatingIcon />
             <p className="text-lg leading-[23.4px] font-medium whitespace-pre-line">

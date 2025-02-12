@@ -40,7 +40,7 @@ const SpentCard = () => {
   const total = data?.reduce((acc, curr) => acc + curr.total, 0);
 
   return (
-    <div className="w-full flex flex-col h-[19.375rem] bg-white">
+    <div className="w-full flex flex-col h-[19.375rem] bg-white dark:bg-dark-300">
       <div className="flex justify-between px-4 md:px-6">
         <div>
           <h2 className="text-base md:text-lg leading-none font-medium pt-6">

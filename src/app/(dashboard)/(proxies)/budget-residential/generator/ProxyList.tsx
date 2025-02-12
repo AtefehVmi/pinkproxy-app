@@ -87,7 +87,7 @@ export default function ProxyList(props: PropsType) {
   };
 
   return (
-    <div className={cn("bg-white p-5", className)}>
+    <div className={cn("bg-white dark:bg-dark-300 p-5", className)}>
       <p className="font-medium text-lg">Proxy access</p>
       <div className="mt-8 flex flex-col gap-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
@@ -108,7 +108,7 @@ export default function ProxyList(props: PropsType) {
           />
         </div>
 
-        <ul className="py-3 px-4 border border-solid border-borderColor rounded flex flex-col gap-2 overflow-y-auto min-h-44 max-h-44">
+        <ul className="py-3 px-4 border border-solid border-borderColor dark:border-dark-500 rounded flex flex-col gap-2 overflow-y-auto min-h-44 max-h-44">
           {isLoading ? (
             <Loader />
           ) : (

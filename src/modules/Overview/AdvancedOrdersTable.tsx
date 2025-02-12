@@ -44,7 +44,7 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
 
   return (
     <div className="flex flex-col gap-3.5 xl:overflow-visible overflow-x-auto items-stretch">
-      <div className="flex flex-col gap-5 px-5 pt-6 pb-3.5 bg-white min-w-[640px]">
+      <div className="flex flex-col gap-5 px-5 pt-6 pb-3.5 bg-white dark:bg-dark-300 min-w-[640px]">
         <h3 className="text-lg leading-none font-medium">Orders</h3>
         <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey">
           <p className="col-span-2">ID</p>

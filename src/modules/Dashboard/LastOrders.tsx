@@ -26,10 +26,10 @@ const LastOrders = () => {
 
   return (
     <div className="flex flex-col gap-3.5 w-fit sm:w-full">
-      <div className="flex flex-col gap-5 px-5 py-6 bg-white">
+      <div className="flex flex-col gap-5 px-5 py-6 bg-white dark:bg-dark-300">
         <h3 className="text-lg leading-none font-medium">Latest orders</h3>
         <div className="w-full overflow-x-auto sm:overflow-visible">
-          <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey min-w-[600px]">
+          <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey dark:text-dark-700 min-w-[600px]">
             <p className="col-span-3">Proxy</p>
             <p className="col-span-3">Date</p>
             <p className="col-span-3">Expire</p>
@@ -44,7 +44,7 @@ const LastOrders = () => {
             <Link
               href={productRoutes[item.product.id as ProductIdEnum] ?? "#"}
               key={index}
-              className="bg-white cursor-pointer p-5 lg:text-base flex flex-col"
+              className="bg-white dark:bg-dark-300 cursor-pointer p-5 lg:text-base flex flex-col"
             >
               <div key={index} className="grid grid-cols-12 min-w-[600px]">
                 <TextSmall className="col-span-3">

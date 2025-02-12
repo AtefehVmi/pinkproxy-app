@@ -19,7 +19,7 @@ const SuggestionModal: React.FC<SuggestionModalProps> = ({
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
-        <div className="flex flex-col w-[410px] bg-white p-6 shadow-modalShadow">
+        <div className="flex flex-col w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
             <h3 className="text-lg leading-[18px] font-medium">Suggestion</h3>
             <button onClick={onClose}>

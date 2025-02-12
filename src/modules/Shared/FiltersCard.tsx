@@ -54,7 +54,7 @@ const FiltersCard = () => {
   };
 
   return (
-    <div className="order-1 lg:order-2 bg-white col-span-7 lg:col-span-2 p-6 h-fit flex flex-col gap-[30px]">
+    <div className="order-1 lg:order-2 bg-white dark:bg-dark-300 col-span-7 lg:col-span-2 p-6 h-fit flex flex-col gap-[30px]">
       <div className="flex flex-col gap-5">
         <p className="text-lg leading-[18px] font-medium">Filters</p>
         <div className="flex flex-col">
@@ -79,8 +79,10 @@ const FiltersCard = () => {
             onClick={() => setShowStatusSection(!showStatusSection)}
             className="flex cursor-pointer items-center justify-between py-3.5"
           >
-            <TextSmall className="text-grey">Status</TextSmall>
-            <ChevronIcon className="text-grey" />
+            <TextSmall className="text-grey dark:text-dark-700">
+              Status
+            </TextSmall>
+            <ChevronIcon className="text-grey dark:text-dark-700" />
           </div>
           {showStatusSection && (
             <StatusSection

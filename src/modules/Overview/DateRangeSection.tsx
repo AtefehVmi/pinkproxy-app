@@ -25,7 +25,7 @@ const DateRangeSection = ({
         placeholder="From"
         value={startDate}
         onChange={(e) => handleStartDateChange(e.target.value)}
-        className="border p-2 rounded w-1/2"
+        className="border p-2 rounded w-1/2 dark:bg-dark-300 dark:border-dark-400"
       />
       <input
         type="date"

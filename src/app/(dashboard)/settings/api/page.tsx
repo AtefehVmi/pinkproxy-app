@@ -45,11 +45,11 @@ const Api = () => {
                 value={data?.token ?? "No Api Key"}
                 disabled
               />
-              <div className="absolute top-1/3 cursor-pointer right-8 p-1.5 bg-white">
+              <div className="absolute top-1/3 cursor-pointer right-8 p-1.5 bg-white dark:bg-dark-300">
                 <CopyIcon />
               </div>
               <div
-                className="absolute top-1/3 cursor-pointer right-1 p-1.5 bg-white"
+                className="absolute top-1/3 cursor-pointer right-1 p-1.5 bg-white dark:bg-dark-300"
                 onClick={handleResetApiKey}
               >
                 <RotateIcon />

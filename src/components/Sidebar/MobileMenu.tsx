@@ -65,7 +65,7 @@ const MobileMenu = ({ className }: { className?: string }) => {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 w-full bg-white shadow-md ${className} border-t border-borderColor`}
+      className={`fixed bottom-0 left-0 w-full bg-white dark:bg-dark-300 shadow-md ${className} border-t border-borderColor`}
     >
       <ul className="relative flex justify-around items-center p-4">
         {MENU_ITEMS.map((item) => {
@@ -101,7 +101,7 @@ const MobileMenu = ({ className }: { className?: string }) => {
               )}
 
               {hasChildren && isProxiesMenuOpen && (
-                <ul className="absolute bottom-[55px] left-0 w-full mb-2 bg-white whitespace-nowrap flex flex-col gap-2.5 p-5 border-t border-borderColor">
+                <ul className="absolute bottom-[55px] left-0 w-full mb-2 bg-white dark:bg-dark-300 whitespace-nowrap flex flex-col gap-2.5 p-5 border-t border-borderColor">
                   {item.children.map((child) => {
                     const isChildActive = pathname.includes(child.href);
                     return (

@@ -49,7 +49,7 @@ const MobileSidebar = ({ className }: { className?: string }) => {
         variants={Nav_animation}
         initial={{ x: -320 }}
         animate={open ? "open" : "closed"}
-        className="z-[999] min-w-[20rem] overflow-hidden fixed top-0 h-screen bg-white"
+        className="z-[999] min-w-[20rem] overflow-hidden fixed top-0 h-screen bg-white dark:bg-dark-300"
       >
         <SidebarContent />
       </motion.div>

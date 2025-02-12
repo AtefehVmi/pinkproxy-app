@@ -300,14 +300,14 @@ const Cart = () => {
     <div className="flex justify-center items-stretch">
       <Button
         onClick={() => router.back()}
-        className="hidden md:inline-block rotate-180 h-fit w-fit hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
+        className="hidden md:inline-block rotate-180 h-fit w-fit hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white dark:bg-dark-300"
       >
         <Chevron />
       </Button>
       <div className="grid grid-cols-3 gap-5">
         <div className="col-span-3 lg:col-span-2">
           <div className="flex flex-col gap-10">
-            <div className="flex flex-col gap-10 p-6 bg-white">
+            <div className="flex flex-col gap-10 p-6 bg-white dark:bg-dark-300">
               <div className="flex flex-col gap-[10px]">
                 <div className="flex gap-[10px] items-center">
                   <Settings />
@@ -365,7 +365,7 @@ const Cart = () => {
           </div>
         </div>
 
-        <div className="col-span-3 lg:col-span-1 bg-white p-6 flex gap-6 flex-col justify-between">
+        <div className="col-span-3 lg:col-span-1 bg-white dark:bg-dark-300 p-6 flex gap-6 flex-col justify-between">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-[30px]">
               <h4 className="text-lg font-semibold leading-[18px]">

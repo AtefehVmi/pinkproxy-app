@@ -7,7 +7,7 @@ interface FeaturesProps {
 
 const Features: React.FC<FeaturesProps> = ({ features }) => {
   return (
-    <div className="flex bg-white flex-col justify-between p-6 w-full">
+    <div className="flex bg-white dark:bg-dark-300 flex-col justify-between p-6 w-full">
       <h3 className="text-lg leading-[18px] font-semibold">
         All plans include
       </h3>

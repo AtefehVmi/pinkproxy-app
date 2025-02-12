@@ -48,7 +48,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content className="p-5 lg:p-0">
-        <div className="flex flex-col w-full md:w-[410px] bg-white p-6 shadow-modalShadow">
+        <div className="flex flex-col w-full md:w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
             <h3 className="text-lg leading-[18px] font-medium">
               Balance deposit
@@ -59,7 +59,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
           </div>
 
           <div className="mt-[30px] flex flex-col gap-2">
-            <label className="text-sm leading-[14px] font-medium text-grey">
+            <label className="text-sm leading-[14px] font-medium text-grey dark:text-dark-700">
               Amount
             </label>
             <input
@@ -67,7 +67,11 @@ const DepositModal: React.FC<DepositModalProps> = ({
               placeholder="Enter amount"
               value={amount}
               onChange={handleChangeAmount}
-              className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4"
+              className={cn(
+                "w-full border-[1px] border-borderColor dark:border-dark-500 rounded-[4px] py-3 px-4",
+                "placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey",
+                "dark:bg-dark-300"
+              )}
             />
           </div>
 
@@ -81,8 +85,8 @@ const DepositModal: React.FC<DepositModalProps> = ({
                 className={cn(
                   "text-base leading-4 font-semibold px-[18px] py-3 rounded-md text-center cursor-pointer",
                   item === amount
-                    ? "bg-deepRed text-white"
-                    : "bg-white border-[1px] border-borderColor text-deepRed"
+                    ? "bg-deepRed dark:bg-dark-800 text-white dark:text-dark-300"
+                    : "bg-white dark:bg-dark-300 border-[1px] border-borderColor dark:border-dark-500 text-deepRed dark:text-white"
                 )}
               >
                 {item}$

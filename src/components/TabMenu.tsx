@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId } from "react";
-import { Field, Label } from '@headlessui/react'
+import { Field, Label } from "@headlessui/react";
 import cn from "@/utils/cn";
 
 export type TabMenuProps<A, B> = {
@@ -13,11 +13,13 @@ export type TabMenuProps<A, B> = {
   colorVariant: "primary" | "tertiary";
   options: Option<A, B>[];
   value: A;
-  onChange: ({ value, option }: { value: A, option: Option<A, B> }) => void;
+  onChange: ({ value, option }: { value: A; option: Option<A, B> }) => void;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-constraint
-const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A, B>) => {
+const TabMenu = <A extends string | number, B extends any>(
+  props: TabMenuProps<A, B>
+) => {
   const {
     className,
     fullWidth,
@@ -26,34 +28,47 @@ const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A
     variant,
     colorVariant,
     value,
-    onChange
+    onChange,
   } = props;
 
   const id = useId();
 
   const classes = {
-    root: cn("flex flex-col justify-start items-start gap-2", fullWidth && "w-full", className),
+    root: cn(
+      "flex flex-col justify-start items-start gap-2",
+      fullWidth && "w-full",
+      className
+    ),
     label: "font-medium text-sm text-grey",
     list: "overflow-x-auto [scrollbar-width:none] md:beautifulScrollbar p-2 w-full flex justify-start items-stretch gap-2 rounded-md",
-    listItem: "whitespace-nowrap w-full flex gap-2 justify-center items-center rounded-md p-2 font-semibold text-base border border-solid",
-    activeItem: ""
+    listItem:
+      "whitespace-nowrap w-full flex gap-2 justify-center items-center rounded-md p-2 font-semibold text-base border border-solid",
+    activeItem: "",
   };
 
   if (colorVariant === "primary") {
     switch (variant) {
       case "fill":
-        classes.listItem = cn(classes.listItem, "text-deepRed border-borderColor");
-        classes.activeItem = cn(classes.activeItem, "text-white bg-deepRed");
+        classes.listItem = cn(
+          classes.listItem,
+          "text-deepRed dark:text-white border-borderColor dark:border-dark-500"
+        );
+        classes.activeItem = cn(
+          classes.activeItem,
+          "text-white dark:text-dark-300 bg-deepRed dark:bg-dark-800"
+        );
         break;
       default:
     }
-  }
-  else if (colorVariant === "tertiary") {
+  } else if (colorVariant === "tertiary") {
     switch (variant) {
       case "fill":
         classes.list = cn(classes.list, "bg-active");
         classes.listItem = cn(classes.listItem, "text-grey border-transparent");
-        classes.activeItem = cn(classes.activeItem, "text-black bg-white border-borderColor");
+        classes.activeItem = cn(
+          classes.activeItem,
+          "text-black bg-white dark:bg-dark-300 border-borderColor"
+        );
         break;
       default:
     }
@@ -70,7 +85,8 @@ const TabMenu = <A extends string | number, B extends any>(props: TabMenuProps<A
               <button
                 type="button"
                 className={cn(classes.listItem, isActive && classes.activeItem)}
-                onClick={() => onChange({ value: item.value, option: item })}>
+                onClick={() => onChange({ value: item.value, option: item })}
+              >
                 {item.icon && item.icon}
                 {item.label}
               </button>

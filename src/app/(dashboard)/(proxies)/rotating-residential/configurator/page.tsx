@@ -53,7 +53,7 @@ const Configurator = () => {
     <div className="flex items-start justify-center">
       <Link
         href={ROUTES.ROTATING_RESIDENTIAL_PLANS}
-        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
+        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white dark:bg-dark-300"
       >
         <Chevron />
       </Link>

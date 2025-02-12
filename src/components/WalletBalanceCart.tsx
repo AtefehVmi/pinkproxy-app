@@ -23,7 +23,7 @@ const WalletBalanceCart = () => {
   });
 
   return (
-    <div className="bg-white py-5 md:py-30">
+    <div className="bg-white dark:bg-dark-300 py-5 md:py-30">
       <h3 className="text-lg leading-none font-medium pl-5 md:pl-30">
         Wallet balance
       </h3>
@@ -51,11 +51,11 @@ const WalletBalanceCart = () => {
 
       <Link
         href={ROUTES.REFERRALS}
-        className="p-3.5 flex justify-between items-center bg-active mt-30 mx-30"
+        className="p-3.5 flex justify-between items-center bg-active dark:bg-dark-400 mt-30 mx-30"
       >
         <TextSmall>Referral Earned</TextSmall>
         <div className="flex items-center gap-2.5">
-          <TextSmall className="text-grey">
+          <TextSmall className="text-grey dark:text-dark-700">
             ${data?.referral_balance ?? 0}
           </TextSmall>
           <ChevronRight />
@@ -64,11 +64,13 @@ const WalletBalanceCart = () => {
 
       <Link
         href={""}
-        className="p-3.5 flex justify-between items-center bg-active mt-4 mx-30"
+        className="p-3.5 flex justify-between items-center bg-active dark:bg-dark-400 mt-4 mx-30"
       >
         <TextSmall>Auto renewal</TextSmall>
         <div className="flex items-center gap-2.5">
-          <TextSmall className="text-grey">Coming Soon...</TextSmall>
+          <TextSmall className="text-grey dark:text-dark-700">
+            Coming Soon...
+          </TextSmall>
           <ChevronRight />
         </div>
       </Link>

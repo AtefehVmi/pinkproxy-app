@@ -9,6 +9,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getOrders } from "@/services/user";
 import FiltersCard from "../Shared/FiltersCard";
 import { useSearchParams } from "next/navigation";
+import Pagination from "@/components/Pagination/Pagination";
 
 const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
   const [filteredOrders, setFilteredOrders] = useState<Order[]>();
@@ -21,7 +22,7 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
   const { data } = useQuery({
-    queryKey: QUERY_KEYS.TRANSACTIONS,
+    queryKey: [...QUERY_KEYS.TRANSACTIONS, limit, offset],
     queryFn: () => getOrders(false, limit, offset),
     select: (data) =>
       data.filter(
@@ -41,6 +42,11 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
     <div className="grid grid-cols-7 gap-5 mt-10">
       <div className="order-2 lg:order-1 col-span-7 lg:col-span-5">
         <OrdersTable ordersHistory={filteredOrders ?? []} />
+        <Pagination
+          limit={limit}
+          offset={offset}
+          isDataAvailable={filteredOrders?.length === 0}
+        />
       </div>
 
       <FiltersCard />

@@ -53,7 +53,9 @@ const NavTabs = ({ className, options }: PropsType) => {
                 href={itemPathname}
                 className={cn(
                   "inline-block px-4 py-3 cursor-pointer rounded-[4px] text-base leading-4 font-semibold",
-                  isActive ? "text-white bg-deepRed" : "bg-white text-grey"
+                  isActive
+                    ? "text-white dark:text-dark-300 bg-deepRed dark:bg-dark-800"
+                    : "bg-white dark:bg-dark-300 text-grey dark:text-dark-700"
                 )}
               >
                 {item.label}

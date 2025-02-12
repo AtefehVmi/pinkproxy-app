@@ -83,7 +83,7 @@ const EditPasswordField = () => {
           <Modal.Content className="p-5">
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex flex-col w-[320px] lg:w-[410px] bg-white p-6 shadow-modalShadow"
+              className="flex flex-col w-[320px] lg:w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow"
             >
               <div className="flex justify-between items-center">
                 <h3 className="text-lg leading-[18px] font-medium">

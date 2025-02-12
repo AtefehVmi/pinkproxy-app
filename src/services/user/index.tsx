@@ -38,8 +38,8 @@ export async function getTransactionsChart(): Promise<Array<OrdersAggregate>> {
 
 export async function getOrders(
   active: boolean = true,
-  count: string | number,
-  current: string | number
+  count: string | number = 10,
+  current: string | number = 0
 ): Promise<Array<Order>> {
   return await instance.get("/accounts/orders", {
     params: { active, count: count ?? 10, current: current ?? 0 },

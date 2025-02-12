@@ -85,7 +85,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     root: cn("w-[32ch] flex flex-col gap-2", fullWidth && "w-full", className),
     label: cn(
       "font-medium text-sm text-grey",
-      focus && "",
+      focus && "dark:text-white",
       error && "",
       success && ""
     ),
@@ -160,14 +160,15 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           anchor="bottom"
           transition
           className={cn(
-            "z-40 w-[var(--input-width)] rounded-b-[4px] border border-solid border-borderColor bg-white text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
+            "border border-solid border-borderColor dark:border-dark-500 bg-white dark:!bg-dark-300",
+            "z-40 w-[var(--input-width)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
             "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0"
           )}
         >
           {({ option }) => (
             <ComboboxOption
               value={option}
-              className="flex gap-2 justify-start items-center px-2 py-4 w-full cursor-pointer hover:bg-borderColor"
+              className="flex gap-2 justify-start items-center px-2 py-4 w-full cursor-pointer hover:bg-borderColor dark:hover:bg-dark-500"
             >
               {option.icon && option.icon}
               {option.label}

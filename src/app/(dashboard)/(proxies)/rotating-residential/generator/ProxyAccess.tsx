@@ -224,8 +224,8 @@ export default function ProxyAccess({
   };
 
   return (
-    <div className={cn("bg-white p-5", className)}>
-      <p className="font-medium text-lg">Proxy access</p>
+    <div className={cn("bg-white dark:bg-dark-300 p-5", className)}>
+      <p className="font-medium text-lg">Proxy Settings</p>
       <div className="mt-8 flex flex-col gap-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <Autocomplete

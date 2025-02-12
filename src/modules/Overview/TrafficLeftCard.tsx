@@ -20,7 +20,7 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
       : data?.premium?.unused_gb_sum?.toFixed(2);
 
   return (
-    <div className="bg-white p-6 flex flex-col h-full">
+    <div className="bg-white dark:bg-dark-300 p-6 flex flex-col h-full">
       <h3 className="text-lg leading-[18px] font-medium">Traffic left</h3>
 
       <div className="mt-[22px] flex items-center justify-between">
@@ -37,18 +37,22 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
         </div>
       </div>
 
-      <div className="bg-active p-3.5 mt-5 flex justify-between items-center">
+      <div className="bg-active dark:bg-dark-400 p-3.5 mt-5 flex justify-between items-center">
         <TextSmall>Auto Topup</TextSmall>
         <div className="flex gap-[10px]">
-          <TextSmall className="text-grey">Coming Soon...</TextSmall>
+          <TextSmall className="text-grey dark:text-dark-600">
+            Coming Soon...
+          </TextSmall>
           <ChevronRightIcon />
         </div>
       </div>
-      <Link href={"./plans"} className="w-full">
-        <Button variant="tertiary" className="w-full mt-[52px]">
-          Purchase Traffic
-        </Button>
-      </Link>
+      <div className="grow flex items-end">
+        <Link href={"./plans"} className="w-full">
+          <Button variant="tertiary" className="w-full mt-[52px]">
+            Purchase Traffic
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 };

@@ -37,17 +37,18 @@ const Button = ({
   disabled,
   ...props
 }: PropsType) => {
-  const baseStyle = "flex items-center justify-center gap-2.5 text-center rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold disabled:cursor-not-allowed";
+  const baseStyle =
+    "flex items-center justify-center gap-2.5 text-center rounded-[6px] px-[18px] text-[16px] lg:text-base leading-4 lg:leading-4 font-semibold disabled:cursor-not-allowed";
 
   const variantStyle = cn(
     variant === "primary" &&
-    "bg-deepRed text-white py-3 hover:bg-deepRed/80 disabled:bg-deepRed/80  border-[1px] border-borderColor",
+      "bg-deepRed dark:bg-white text-white dark:text-dark-300 py-3 hover:opacity-80 disabled:opacity-80 border-[1px] border-borderColor",
     variant === "tertiary" &&
-    "bg-tertiary py-3 text-black hover:bg-tertiary/80 disabled:bg-tertiary/80",
+      "bg-tertiary dark:bg-dark-600 py-3 text-black dark:text-white hover:opacity-80 disabled:opacity-80",
     variant === "ghost" &&
-    "bg-transparent py-[14px] text-deepRed border-[1px] border-borderColor hover:bg-grey/20 disabled:bg-grey/20",
+      "bg-transparent py-[14px] text-deepRed dark:text-white border-[1px] border-borderColor dark:border-dark-500 hover:bg-grey/20 disabled:bg-grey/20",
     variant === "outlined" &&
-    "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50 disabled:bg-grey/50"
+      "bg-white py-[10px] text-primary border-[1px] border-primary hover:bg-grey/50 disabled:bg-grey/50"
   );
 
   const isDisabled = loading || disabled;
@@ -63,7 +64,7 @@ const Button = ({
         {children}
       </Link>
     );
-  };
+  }
 
   return (
     <button

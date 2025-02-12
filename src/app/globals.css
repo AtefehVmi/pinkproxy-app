@@ -5,7 +5,22 @@
 :root {
   --background: #f5f8f9;
   --foreground: #000000;
+  --color-deep-purple: #280539;
   --max-width: 90rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #181818;
+    --foreground: white;
+    --color-deep-purple: #141414;
+    --max-width: 90rem;
+  }
+
+  input {
+    background-color: #232323;
+    border-color: #3F3F3F!important;
+  }
 }
 
 body {

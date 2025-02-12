@@ -98,15 +98,19 @@ export default function SidebarContent() {
             <li
               key={item.name}
               className={cn(
-                !hasChildren && "hover:bg-active/50 rounded-lg",
-                isActive && !hasChildren && "bg-active"
+                !hasChildren &&
+                  "hover:bg-active/50 dark:hover:bg-dark-400 rounded-lg",
+                isActive &&
+                  !hasChildren &&
+                  "bg-active dark:bg-dark-400 dark:text-dark-700"
               )}
             >
               <div
                 onClick={hasChildren ? toggleProxiesMenu : undefined} // Only toggle menu if the item has children
                 className={cn(
                   "flex items-center justify-between cursor-pointer",
-                  hasChildren && "hover:bg-active/50"
+                  hasChildren &&
+                    "hover:bg-active/50 dark:hover:bg-dark-400 rounded-lg"
                 )}
               >
                 <Link
@@ -120,7 +124,9 @@ export default function SidebarContent() {
                   }}
                   className={cn(
                     `flex items-center gap-4 px-5 py-4 grow`,
-                    isActive && !hasChildren ? "text-black" : "text-grey"
+                    isActive && !hasChildren
+                      ? "text-black dark:text-dark-800"
+                      : "text-grey"
                   )}
                 >
                   <span
@@ -154,15 +160,15 @@ export default function SidebarContent() {
                     const childHref = child.href.split("/")[1];
                     const isChildActive = pathname.includes(childHref);
                     return (
-                      <li key={child.name}>
+                      <li key={child.name} className="rounded-lg">
                         <Link
                           href={child.href}
                           onClick={(e) => e.stopPropagation()} // Prevent parent `onClick` from firing
                           className={cn(
-                            "flex items-center pl-10 gap-[14px] py-[17px]",
+                            "flex items-center pl-10 gap-[14px] py-[17px] rounded-lg",
                             isChildActive
-                              ? "text-black bg-active"
-                              : "text-grey hover:bg-active/50"
+                              ? "text-black dark:bg-dark-400 dark:text-dark-800 bg-active"
+                              : "text-grey hover:bg-active/50 dark:hover:bg-dark-400"
                           )}
                         >
                           <span

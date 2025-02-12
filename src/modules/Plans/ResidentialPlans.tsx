@@ -22,7 +22,7 @@ const ResidentialPlans = ({ plans, productID }: PlansProps) => {
     <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       {plans?.map((item, i) => (
         <li
-          className="flex bg-white flex-col gap-[30px] p-6 justify-between"
+          className="flex bg-white dark:bg-dark-300 flex-col gap-[30px] p-6 justify-between"
           key={`rotating-residential-plan-${i}`}
         >
           <div className="flex flex-col gap-5 items-start">
