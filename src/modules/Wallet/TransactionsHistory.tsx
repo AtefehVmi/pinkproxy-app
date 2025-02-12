@@ -1,11 +1,29 @@
 import TextSmall from "@/components/TextSmall";
 import { Transaction } from "@/services/user/models";
 import AddIcon from "public/icons/add-circle-line.svg";
+import RemoveIcon from "public/icons/remove.svg";
 import React from "react";
 
 interface TransactionsHistoryProps {
   balanceHistory: Transaction[];
 }
+
+const getName = (transaction: Transaction) => {
+  if (transaction.order.type === "deposit") {
+    return (
+      <>
+        <AddIcon className="text-primary" />
+        <TextSmall>Balance Deposit</TextSmall>
+      </>
+    );
+  }
+  return (
+    <>
+      <RemoveIcon />
+      <TextSmall>{transaction.order.product.name}</TextSmall>
+    </>
+  );
+};
 
 const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
   balanceHistory,
@@ -42,8 +60,7 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
               className="bg-white p-5 grid grid-cols-12 min-w-[600px]"
             >
               <div className="flex items-center gap-[14px] col-span-3">
-                <AddIcon className="text-primary" />
-                <TextSmall>Balance Deposit</TextSmall>
+                {getName(item)}
               </div>
               <TextSmall className="text-grey col-span-6">
                 {new Date(+item.created).toLocaleDateString()}
@@ -52,7 +69,7 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
               <TextSmall className="text-primary text-left col-span-2">
                 {item.status === 1 ? "Completed" : "Pending"}
               </TextSmall>
-              <TextSmall>{item.amount.final}$</TextSmall>
+              <TextSmall>${item.amount.final.toFixed(2)}</TextSmall>
             </div>
           ))}
         </div>

@@ -17,10 +17,12 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
   const startDate = params.get("startDate");
   const endDate = params.get("endDate");
   const status = params.get("status");
+  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
   const { data } = useQuery({
     queryKey: QUERY_KEYS.TRANSACTIONS,
-    queryFn: () => getOrders(false),
+    queryFn: () => getOrders(false, limit, offset),
     select: (data) =>
       data.filter(
         (order) =>

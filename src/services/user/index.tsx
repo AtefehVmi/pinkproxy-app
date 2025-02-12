@@ -23,16 +23,27 @@ export async function readAllNotifications(): Promise<{ success: boolean }> {
   return await instance.patch("/notifications/mark-read", { all: true });
 }
 
-export async function getTransactions(): Promise<Array<Transaction>> {
-  return await instance.get("/payments/all");
+export async function getTransactions(
+  count: string | number,
+  current: string | number
+): Promise<Array<Transaction>> {
+  return await instance.get("/payments/all", {
+    params: { count: count ?? 10, current: current ?? 0 },
+  });
 }
 
 export async function getTransactionsChart(): Promise<Array<OrdersAggregate>> {
   return await instance.get("/accounts/deposits/aggregate");
 }
 
-export async function getOrders(active: boolean = true): Promise<Array<Order>> {
-  return await instance.get("/accounts/orders", { params: { active } });
+export async function getOrders(
+  active: boolean = true,
+  count: string | number,
+  current: string | number
+): Promise<Array<Order>> {
+  return await instance.get("/accounts/orders", {
+    params: { active, count: count ?? 10, current: current ?? 0 },
+  });
 }
 
 export async function getOrdersChart(): Promise<Array<OrdersAggregate>> {

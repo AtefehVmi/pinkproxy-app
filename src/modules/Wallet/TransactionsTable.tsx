@@ -16,14 +16,18 @@ const TransactionsTable = () => {
   const startDate = params.get("startDate");
   const endDate = params.get("endDate");
   const status = params.get("status");
+  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
   const { data } = useQuery({
-    queryKey: QUERY_KEYS.TRANSACTIONS,
-    queryFn: () => getTransactions(),
+    queryKey: [
+      ...QUERY_KEYS.TRANSACTIONS,
+      { startDate, endDate, status, limit, offset },
+    ],
+    queryFn: () => getTransactions(limit, offset),
     select: (data) =>
       data.filter(
         (transaction: any) =>
-          transaction?.order.type === "deposit" &&
           (!status || transaction.status === +status) &&
           (!startDate ||
             new Date(+transaction.created) >= new Date(startDate)) &&
