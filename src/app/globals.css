@@ -23,7 +23,6 @@ body {
   }
 }
 
-
 @layer utilities {
   .beautifulScrollbar {
     scrollbar-width: thin;

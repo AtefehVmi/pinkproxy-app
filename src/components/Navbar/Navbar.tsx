@@ -1,30 +1,19 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Logo from "public/logo.svg";
 import UserIcon from "public/icons/user-line.svg";
-import LogOutIcon from "public/icons/logout.svg";
 import Link from "next/link";
 import UserBalance from "@/modules/Dashboard/UserBalance";
 import Notifications from "@/modules/Shared/Notifications";
-import { logOut } from "../../services/user";
-import { useRouter } from "next/navigation";
-import { ROUTES } from "@/constants/routes";
-import { toast } from "react-toastify";
+import ChevronIcon from "public/icons/chevron-down.svg";
 import cn from "@/utils/cn";
+import NavbarMenu from "./NavbarMenu";
 
 const Navbar = ({ className }: { className?: string }) => {
-  const router = useRouter();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleLogout = () => {
-    logOut()
-      .then((resp) => {
-        if (resp.error) {
-          return toast.error(resp.message);
-        }
-        router.push(ROUTES.DASHBOARD);
-      })
-      .catch(() => {});
-  };
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+
   return (
     <header
       className={cn(
@@ -41,12 +30,28 @@ const Navbar = ({ className }: { className?: string }) => {
         <UserBalance />
 
         <Notifications />
-        <Link href={"/settings/general"}>
-          <UserIcon />
-        </Link>
-        <button onClick={handleLogout}>
-          <LogOutIcon />
-        </button>
+        <div className="flex items-center gap-1">
+          <Link href={"/settings/general"}>
+            <UserIcon />
+          </Link>
+          <ChevronIcon
+            onClick={toggleMenu}
+            className={cn(
+              "text-white cursor-pointer",
+              isMenuOpen && "rotate-180"
+            )}
+          />
+          {isMenuOpen && (
+            <div
+              className={cn(
+                "absolute right-0 top-full mt-6 mr-2 w-72 z-50",
+                "bg-white shadow-md"
+              )}
+            >
+              <NavbarMenu />
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
