@@ -35,7 +35,7 @@ export default function RootLayout({
           }}
           className={"toast-container"}
         />
-        <ThemeProvider>
+        <ThemeProvider attribute="class">
           <Suspense>
             <ReactQueryClientProvider>{children}</ReactQueryClientProvider>
           </Suspense>
