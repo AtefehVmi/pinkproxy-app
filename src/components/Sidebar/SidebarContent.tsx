@@ -126,12 +126,14 @@ export default function SidebarContent() {
                     `flex items-center gap-4 px-5 py-4 grow`,
                     isActive && !hasChildren
                       ? "text-black dark:text-dark-800"
-                      : "text-grey"
+                      : "text-grey dark:text-dark-700"
                   )}
                 >
                   <span
                     className={cn(
-                      isActive && !hasChildren ? "text-primary" : "text-grey"
+                      isActive && !hasChildren
+                        ? "text-primary"
+                        : "text-grey dark:text-dark-700"
                     )}
                   >
                     <item.icon />
@@ -146,7 +148,9 @@ export default function SidebarContent() {
                     <ChevronIcon
                       className={cn(
                         "transition-transform duration-300",
-                        isActive ? "text-primary" : "text-grey",
+                        isActive
+                          ? "text-primary"
+                          : "text-grey dark:text-dark-700",
                         isProxiesMenuOpen && "rotate-180"
                       )}
                     />
@@ -173,7 +177,9 @@ export default function SidebarContent() {
                         >
                           <span
                             className={cn(
-                              isChildActive ? "text-primary" : "text-grey"
+                              isChildActive
+                                ? "text-primary"
+                                : "text-grey dark:text-dark-700"
                             )}
                           >
                             <child.icon />
@@ -192,14 +198,14 @@ export default function SidebarContent() {
         })}
       </ul>
 
-      <div className="text-grey">
+      <div className="text-grey dark:text-dark-700">
         <button
           onClick={onOpen}
           className={cn(
             "flex gap-4 items-center justify-between cursor-pointer px-5 py-4"
           )}
         >
-          <span className={cn("text-grey")}>
+          <span className={cn("text-grey dark:text-dark-700")}>
             <BulbIcon />
           </span>
           <span className="text-lg leading-none font-medium">Suggestions</span>
@@ -217,7 +223,7 @@ export default function SidebarContent() {
             }
           }}
         >
-          <span className={cn("text-grey")}>
+          <span className={cn("text-grey dark:text-dark-700")}>
             <SupportIcon />
           </span>
           <span className="text-lg leading-[18px] font-medium">Support</span>
@@ -225,7 +231,7 @@ export default function SidebarContent() {
         <button
           className={cn(
             "flex items-center justify-between cursor-pointer w-full",
-            pathname.includes("/settings") && "bg-active/50"
+            pathname.includes("/settings") && "bg-active/50 dark:bg-dark-400"
           )}
         >
           <Link
@@ -234,7 +240,9 @@ export default function SidebarContent() {
           >
             <span
               className={cn(
-                pathname.includes("/settings") ? "text-primary" : "text-grey"
+                pathname.includes("/settings")
+                  ? "text-primary"
+                  : "text-grey dark:text-dark-700"
               )}
             >
               <SettingsIcon />
@@ -242,7 +250,9 @@ export default function SidebarContent() {
             <span
               className={cn(
                 "text-lg leading-[18px] font-medium",
-                pathname.includes("/settings") ? "text-black" : "text-grey"
+                pathname.includes("/settings")
+                  ? "text-black dark:text-dark-800"
+                  : "text-grey dark:text-dark-700"
               )}
             >
               Settings

@@ -29,7 +29,7 @@ const Api = () => {
 
   return (
     <div>
-      <div className="bg-white lg:max-w-880 mx-auto">
+      <div className="bg-white dark:bg-dark-300 lg:max-w-880 mx-auto">
         <div className="p-5 lg:p-30 w-full flex flex-col">
           <h2 className="text-lg leading-[18px] font-medium">API settings</h2>
 

@@ -9,7 +9,12 @@ const Text = ({
   className?: string;
 }) => {
   return (
-    <p className={cn("text-sm leading-[19.6px] text-grey", className)}>
+    <p
+      className={cn(
+        "text-sm leading-[19.6px] text-grey dark:text-dark-700",
+        className
+      )}
+    >
       {children}
     </p>
   );

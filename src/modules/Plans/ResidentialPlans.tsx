@@ -28,8 +28,8 @@ const ResidentialPlans = ({ plans, productID }: PlansProps) => {
           <div className="flex flex-col gap-5 items-start">
             <div
               className={cn(
-                `py-2 px-2.5 rounded-md text-white text-sm leading-none font-semibold`,
-                item.popular ? "bg-black" : "bg-primary"
+                `py-2 px-2.5 rounded-md text-white dark:text-dark-300 text-sm leading-none font-semibold`,
+                item.popular ? "bg-black dark:bg-white" : "bg-primary"
               )}
             >
               {item.popular ? "Most Popular" : `Save ${item.discount}%`}
@@ -47,7 +47,7 @@ const ResidentialPlans = ({ plans, productID }: PlansProps) => {
 
           <div className="flex flex-col gap-[30px]">
             <div className="flex items-end">
-              <p className="text-black text-end text-[28px] leading-none font-medium">
+              <p className="text-black dark:text-white text-end text-[28px] leading-none font-medium">
                 ${item.price.toFixed(2)}
               </p>
             </div>

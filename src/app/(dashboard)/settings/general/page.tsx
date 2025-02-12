@@ -35,7 +35,7 @@ const General = () => {
   });
 
   return (
-    <div className="bg-white lg:max-w-880 mx-auto">
+    <div className="bg-white dark:bg-dark-300 lg:max-w-880 mx-auto">
       <div className="flex flex-col p-5 lg:p-[30px] w-full">
         <h2 className="text-lg leading-[18px] font-medium">General settings</h2>
 

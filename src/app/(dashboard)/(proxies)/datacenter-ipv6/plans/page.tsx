@@ -144,7 +144,7 @@ export default async function DatacenterIPV6() {
 
             <div className="flex flex-col gap-[30px]">
               <div className="flex items-end">
-                <p className="text-black text-end text-[28px] leading-[28px] font-medium">
+                <p className="text-black dark:text-white text-end text-[28px] leading-[28px] font-medium">
                   ${item.price}
                 </p>
                 <p className="font-semibold pl-1 text-end text-grey text-lg leading-[18px]">

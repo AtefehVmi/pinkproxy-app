@@ -2,6 +2,7 @@ import Link from "next/link";
 import Text from "@/components/Text";
 import Custom from "public/icons/custom.svg";
 import { UrlObject } from "url";
+import cn from "@/utils/cn";
 
 type PropsType = {
   url: string | UrlObject;
@@ -9,7 +10,7 @@ type PropsType = {
 
 const CustomPlan = (props: PropsType) => {
   return (
-    <div className="bg-white flex flex-col p-6 gap-10">
+    <div className="bg-white dark:bg-dark-300 flex flex-col p-6 gap-10">
       <div className="flex items-center gap-5">
         <Custom className="min-w-[60px] min-h-[60px]" />
         <div className="flex flex-col gap-2.5">
@@ -23,7 +24,10 @@ const CustomPlan = (props: PropsType) => {
 
       <Link
         href={props.url}
-        className="rounded-md] px-5 text-base text-center font-semibold bg-tertiary py-2.5 text-black hover:bg-tertiary/80"
+        className={cn(
+          "bg-tertiary dark:bg-dark-600 hover:opacity-80",
+          "rounded-md px-5 text-base text-center font-semibold py-2.5 text-black dark:text-dark-800"
+        )}
       >
         Custom Plan
       </Link>

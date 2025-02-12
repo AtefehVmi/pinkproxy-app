@@ -1,5 +1,6 @@
 import TextSmall from "@/components/TextSmall";
 import AddIcon from "public/icons/add-circle-line-minus.svg";
+import FolderIcon from "public/icons/folder.svg";
 
 const balanceHistory: any = [];
 
@@ -18,8 +19,14 @@ const TransactionsHistory = () => {
         </div>
       </div>
       {!balanceHistory.length && (
-        <div className="bg-white min-w-[600px] w-full flex items-center justify-center grow text-grey py-10">
-          No Withdrawals to show!
+        <div className="bg-white dark:bg-dark-300 py-20 flex flex-col gap-3 items-center justify-center">
+          <div className="flex gap-2 items-center">
+            <FolderIcon />
+            <p className="dark:text-dark-800 font-medium">No data to display</p>
+          </div>
+          <p className="text-grey dark:text-dark-700">
+            Looks like you dont have any withdrawals yet!
+          </p>
         </div>
       )}
       <div className="w-fit lg:w-full flex flex-col gap-3.5">

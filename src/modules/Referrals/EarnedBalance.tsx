@@ -27,7 +27,7 @@ const EarnedBalance = () => {
   });
 
   return (
-    <div className="bg-white flex flex-col">
+    <div className="bg-white dark:bg-dark-300 flex flex-col">
       <p className="text-lg leading-[18px] font-medium pt-30 px-5 lg:px-30">
         Current balance
       </p>
@@ -49,7 +49,7 @@ const EarnedBalance = () => {
         )}
       </div>
 
-      <div className="flex justify-between mx-5 lg:mx-30 mt-6 p-2 lg:p-[14px] bg-active">
+      <div className="flex justify-between mx-5 lg:mx-30 mt-6 p-2 lg:p-[14px] bg-active dark:bg-dark-400">
         <div className="flex gap-1">
           <TextSmall>Earn Percentage:</TextSmall>
           <TextSmall className="text-grey">

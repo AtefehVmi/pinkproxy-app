@@ -31,7 +31,7 @@ const HowItWorks = () => {
   };
 
   return (
-    <div className="bg-white flex flex-col gap-30 lg:gap-0 justify-between p-5 lg:p-6">
+    <div className="bg-white dark:bg-dark-300 flex flex-col gap-30 lg:gap-0 justify-between p-5 lg:p-6">
       <div className="flex flex-col">
         <h4 className="text-lg leading-[18px] font-medium">How it works?</h4>
         <Text className="text-grey mt-3">

@@ -9,6 +9,7 @@ import StatusText from "@/constants/status";
 import NoteModal from "@/components/NoteModal";
 import useDisclosure from "@/hooks/useDisclosure";
 import Tooltip from "@/components/Tooltip";
+import FolderIcon from "public/icons/folder.svg";
 
 interface OrdersTableProps {
   orders: Order[];
@@ -56,8 +57,14 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
         </div>
       </div>
       {!(orders && orders?.length) && (
-        <div className="bg-white py-10 flex items-center justify-center">
-          No Orders!
+        <div className="bg-white dark:bg-dark-300 py-20 flex flex-col gap-3 items-center justify-center">
+          <div className="flex gap-2 items-center">
+            <FolderIcon />
+            <p className="dark:text-dark-800 font-medium">No data to display</p>
+          </div>
+          <p className="text-grey dark:text-dark-700">
+            Looks like you dont have any orders yet!
+          </p>
         </div>
       )}
       <div className="min-w-[640px] lg:w-full flex flex-col gap-3.5">

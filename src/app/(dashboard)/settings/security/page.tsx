@@ -46,7 +46,7 @@ const Security = () => {
   };
 
   return (
-    <div className="bg-white lg:max-w-880 mx-auto">
+    <div className="bg-white dark:bg-dark-300 lg:max-w-880 mx-auto">
       <div className="flex flex-col p-5 lg:p-[30px] w-full">
         <h2 className="text-lg leading-[18px] font-medium">
           Security settings
@@ -77,7 +77,7 @@ const Security = () => {
               <Text>An Email will be sent to you each time you log in</Text>
             </div>
 
-            <div className="flex gap-[10px] bg-active rounded-md p-2">
+            <div className="flex gap-[10px] bg-active dark:bg-dark-400 rounded-md p-2">
               <button
                 onClick={() => handleToggleTfa(true)}
                 className={cn(

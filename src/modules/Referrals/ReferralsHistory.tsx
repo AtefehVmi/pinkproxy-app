@@ -4,6 +4,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getReferralEarns } from "@/services/referrals";
 import { useQuery } from "@tanstack/react-query";
 import Profile from "public/icons/account-circle-fill.svg";
+import FolderIcon from "public/icons/folder.svg";
 
 const ReferralsHistory = () => {
   const { data } = useQuery({
@@ -23,8 +24,14 @@ const ReferralsHistory = () => {
         </div>
       </div>
       {!(data && data?.length) && (
-        <div className="flex min-w-[640px] items-center justify-center py-10 bg-white dark:bg-dark-300">
-          No Earnings Yet!
+        <div className="bg-white dark:bg-dark-300 py-20 flex flex-col gap-3 items-center justify-center">
+          <div className="flex gap-2 items-center">
+            <FolderIcon />
+            <p className="dark:text-dark-800 font-medium">No data to display</p>
+          </div>
+          <p className="text-grey dark:text-dark-700">
+            Looks like you dont have any earnings yet!
+          </p>
         </div>
       )}
       <div className="min-w-[640px] lg:w-full flex flex-col gap-3.5">

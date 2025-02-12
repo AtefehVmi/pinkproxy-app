@@ -24,6 +24,7 @@ import { toast } from "react-toastify";
 import { ROUTES } from "@/constants/routes";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
+import cn from "@/utils/cn";
 
 const paymentOptions: Option<string>[] = [
   {
@@ -300,7 +301,10 @@ const Cart = () => {
     <div className="flex justify-center items-stretch">
       <Button
         onClick={() => router.back()}
-        className="hidden md:inline-block rotate-180 h-fit w-fit hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white dark:bg-dark-300"
+        className={cn(
+          "border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300",
+          "hidden md:inline-block rotate-180 h-fit w-fit hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5"
+        )}
       >
         <Chevron />
       </Button>
@@ -332,7 +336,7 @@ const Cart = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div className="bg-white p-[30px] flex flex-col gap-[36px]">
+              <div className="bg-white dark:bg-dark-300 p-[30px] flex flex-col gap-[36px]">
                 <div className="flex flex-col gap-5">
                   <h4 className="text-lg leading-[18px] font-medium">
                     {productName}
@@ -353,7 +357,7 @@ const Cart = () => {
                 </div>
               </div>
 
-              <ul className="bg-white p-5 gap-[14px] flex flex-col">
+              <ul className="bg-white dark:bg-dark-300 p-5 gap-[14px] flex flex-col">
                 {productFeatures[productId].map((item, index) => (
                   <li className="flex items-center gap-2" key={index}>
                     <CheckboxIcon className="flex-shrink-0" />
