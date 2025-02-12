@@ -149,6 +149,7 @@ const Pagination: React.FC<PaginationProps> = ({
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const currentPage = Math.floor(currentOffset / currentLimit) + 1;
 
   return (
