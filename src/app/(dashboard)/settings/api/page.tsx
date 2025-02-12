@@ -9,12 +9,23 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getProfile } from "@/services/user";
 import Link from "next/link";
+import { resetApiKey } from "@/services/apiKey";
+import RotateIcon from "public/icons/rotate-icon.svg";
 
 const Api = () => {
-  const { data } = useQuery({
+  const { data, refetch } = useQuery({
     queryKey: QUERY_KEYS.PROFILE,
     queryFn: () => getProfile(),
   });
+
+  const handleResetApiKey = async () => {
+    try {
+      await resetApiKey();
+      refetch();
+    } catch (err) {
+      console.log("Error resetting apiKey:", err);
+    }
+  };
 
   return (
     <div>
@@ -27,13 +38,23 @@ const Api = () => {
               <TextSmall>Api key</TextSmall>
               <Text>Use this api key to use our reseller api</Text>
             </div>
-            <InputText
-              className="w-full md:w-[20rem]"
-              name="apiKey"
-              value={data?.token ?? "No Api Key"}
-              disabled
-              endAdornment={<CopyIcon />}
-            />
+            <div className="relative w-full md:w-[20rem] h-6">
+              <InputText
+                className="w-full md:w-[20rem]"
+                name="apiKey"
+                value={data?.token ?? "No Api Key"}
+                disabled
+              />
+              <div className="absolute top-1/3 cursor-pointer right-8 p-1.5 bg-white">
+                <CopyIcon />
+              </div>
+              <div
+                className="absolute top-1/3 cursor-pointer right-1 p-1.5 bg-white"
+                onClick={handleResetApiKey}
+              >
+                <RotateIcon />
+              </div>
+            </div>
           </div>
 
           <div className="my-30 h-[1px] bg-borderColor"></div>
