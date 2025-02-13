@@ -16,8 +16,8 @@ const CustomPlan = (props: PropsType) => {
         <div className="flex flex-col gap-2.5">
           <h4 className="text-xl leading-5 font-medium">Custom Plan</h4>
           <Text>
-            Your business, your rules. Get a tailored plan and unlock limitless
-            growth.
+            If none of the above plans meet your needs, you can use our Custom
+            Plan Configurator to select a personalized amount of GB.
           </Text>
         </div>
       </div>

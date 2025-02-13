@@ -18,7 +18,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Reliable for low-volume, limited data tasks.",
       price: "0",
-      tag: "Most Popular",
+      tag: "Started Plan",
       unit: "PCS",
     },
     {
@@ -26,7 +26,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
-      tag: "Save 14%",
+      tag: "Started Plan",
       unit: "PCS",
     },
     {
@@ -34,7 +34,8 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
-      tag: "Save 14%",
+      popular: true,
+      tag: "Most Popular",
       unit: "PCS",
     },
     {
@@ -128,7 +129,9 @@ export default async function StaticResidential() {
               <div
                 className={cn(
                   `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
-                  i === 0 ? "bg-black" : "bg-primary"
+                  item.popular
+                    ? "bg-black dark:bg-dark-800 dark:text-black"
+                    : "bg-primary"
                 )}
               >
                 {item.tag}

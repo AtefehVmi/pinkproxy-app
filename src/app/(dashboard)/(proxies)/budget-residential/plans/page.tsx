@@ -25,7 +25,7 @@ export default async function BudgetResidential() {
 
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: 0,
-      popluar: true,
+      popular: true,
       discount: 0,
       unit: "GB",
     },

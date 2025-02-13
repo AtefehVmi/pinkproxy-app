@@ -33,6 +33,11 @@ const paymentOptions: Option<string>[] = [
     icon: <BalanceIcon />,
   },
   {
+    label: "Credit Card",
+    value: "credit",
+    icon: <BalanceIcon />,
+  },
+  {
     label: "Crypto",
     value: "crypto",
     icon: <CryptoIcon />,
@@ -254,7 +259,7 @@ const Cart = () => {
         toast.error(res.message);
       } else {
         toast.success(res.message);
-        if (paymentMethod === "crypto") {
+        if (paymentMethod === "crypto" || paymentMethod === "credit") {
           return router.push(res.url);
         }
         queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROFILE });

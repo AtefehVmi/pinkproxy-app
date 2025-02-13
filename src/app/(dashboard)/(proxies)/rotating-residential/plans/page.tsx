@@ -16,13 +16,11 @@ export default async function RotatingResidential() {
       amount: 0,
       desc: "Reliable for low-volume, limited data tasks.",
       price: 0,
-
       discount: 0,
       unit: "GB",
     },
     {
       amount: 0,
-
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: 0,
       popular: true,

@@ -18,7 +18,7 @@ export default async function DatacenterIPV4() {
       name: "Plan 0 Month",
       desc: "Reliable for low-volume, limited data tasks.",
       price: "0",
-      tag: "Most Popular",
+      tag: "Starter Plan",
       unit: "PCS",
     },
     {
@@ -26,7 +26,7 @@ export default async function DatacenterIPV4() {
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
-      tag: "Save 14%",
+      tag: "Starter Plan",
       unit: "PCS",
     },
     {
@@ -34,7 +34,8 @@ export default async function DatacenterIPV4() {
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
-      tag: "Save 14%",
+      tag: "Most Popular",
+      popular: true,
       unit: "PCS",
     },
     {
@@ -126,7 +127,7 @@ export default async function DatacenterIPV4() {
               <div
                 className={cn(
                   `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
-                  i === 0
+                  item.popular
                     ? "bg-black dark:bg-dark-800 dark:text-dark-300"
                     : "bg-primary"
                 )}

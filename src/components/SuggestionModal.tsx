@@ -30,7 +30,7 @@ const SuggestionModal: React.FC<SuggestionModalProps> = ({
           </div>
 
           <textarea
-            className="border border-borderColor mt-30 rounded-s py-3 px-4"
+            className="border border-borderColor dark:border-dark-600 dark:text-dark-800 mt-30 rounded-s py-3 px-4"
             rows={3}
             placeholder="Write your suggestions..."
           />
