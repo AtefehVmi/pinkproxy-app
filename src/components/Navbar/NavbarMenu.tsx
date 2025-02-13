@@ -9,7 +9,6 @@ import MoonIcon from "public/icons/moon-icon.svg";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import UserIcon from "public/icons/user-line.svg";
-import AddIcon from "public/icons/add-circle-line.svg";
 import SunIcon from "public/icons/sun-icon.svg";
 import ChevronIcon from "public/icons/chevron-down.svg";
 import cn from "@/utils/cn";
