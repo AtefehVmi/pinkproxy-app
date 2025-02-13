@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Logo from "public/logo.svg";
-import UserIcon from "public/icons/user-line.svg";
 import Link from "next/link";
 import UserBalance from "@/modules/Dashboard/UserBalance";
 import Notifications from "@/modules/Shared/Notifications";
@@ -25,12 +24,7 @@ const Navbar = ({ className }: { className?: string }) => {
         <UserBalance />
 
         <Notifications />
-        <div className="flex items-center gap-1">
-          <Link href={"/settings/general"}>
-            <UserIcon />
-          </Link>
-          <NavbarMenu />
-        </div>
+        <NavbarMenu />
       </div>
     </header>
   );

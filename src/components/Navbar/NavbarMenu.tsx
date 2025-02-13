@@ -8,6 +8,7 @@ import { toast } from "react-toastify";
 import MoonIcon from "public/icons/moon-icon.svg";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
+import UserIcon from "public/icons/user-line.svg";
 import AddIcon from "public/icons/add-circle-line.svg";
 import SunIcon from "public/icons/sun-icon.svg";
 import ChevronIcon from "public/icons/chevron-down.svg";
@@ -66,8 +67,9 @@ const NavbarMenu = () => {
   };
 
   return (
-    <div className="flex items-center" ref={dropdownRef}>
-      <button onClick={onToggle}>
+    <div className="flex gap-1 items-center" ref={dropdownRef}>
+      <button onClick={onToggle} className="flex gap-1 items-center">
+        <UserIcon />
         <ChevronIcon
           className={cn(
             "text-white cursor-pointer transition-transform duration-300",
@@ -84,10 +86,8 @@ const NavbarMenu = () => {
         >
           <div className="flex flex-col py-2 border border-borderColor dark:border-dark-500">
             <button className="py-3 px-5 flex items-center gap-3.5 hover:bg-active dark:hover:bg-dark-600">
-              <AddIcon className="text-black dark:text-dark-800" />
-              <div className="text-base leading-4 font-medium">
-                Deposit balance
-              </div>
+              <UserIcon className="text-black dark:text-dark-800" />
+              <div className="text-base leading-4 font-medium">Profile</div>
             </button>
             <button
               onClick={toggleTheme}
