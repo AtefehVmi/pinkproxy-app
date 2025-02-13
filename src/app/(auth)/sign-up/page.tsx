@@ -68,7 +68,7 @@ const RegisterPage: React.FC = () => {
       toast.success(
         "Account created successfully. Please check your email to activate your account."
       );
-      router.replace(ROUTES.DASHBOARD);
+      router.replace(ROUTES.ACTIVATION);
     } catch (error) {
       console.log("failed", error);
     }

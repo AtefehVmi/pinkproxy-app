@@ -50,6 +50,12 @@ export async function getOrdersChart(): Promise<Array<OrdersAggregate>> {
   return await instance.get("/accounts/orders/aggregate");
 }
 
+export async function enableAppTFA(code?: string): Promise<any> {
+  return await instance.post(
+    `/accounts/tfa/totp/enable${code ? `/${code}` : ""}`
+  );
+}
+
 export async function enableEmailTFA(): Promise<any> {
   return await instance.post("/accounts/tfa/mail/enable");
 }

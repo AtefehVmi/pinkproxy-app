@@ -44,8 +44,8 @@ function useFetch<T extends ApiResponse>(
           setLoading(false);
           if (toastOnError) {
             if (data.error) {
+              toast.error(data.message || "An error occurred");
               reject({ data });
-              return toast.error(data.message || "An error occurred");
             }
           }
           let transformed = data;

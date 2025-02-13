@@ -6,15 +6,22 @@ import TextSmall from "@/components/TextSmall";
 import cn from "@/utils/cn";
 import { useEffect, useState } from "react";
 import UseMe from "@/services/hooks/UseMe";
-import { disableEmailTFA, enableEmailTFA } from "@/services/user";
+import { disableEmailTFA, enableAppTFA, enableEmailTFA } from "@/services/user";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { QUERY_KEYS } from "@/constants/keys";
 import EditPasswordField from "@/modules/Settings/EditPasswordFiled";
+import useDisclosure from "@/hooks/useDisclosure";
+import Enable2FaModal from "@/modules/Settings/Enable2FaModal";
+import useFetch from "@/hooks/useFetch";
 
 const Security = () => {
   const { user } = UseMe();
   const [mailTfa, setMailTfa] = useState(false);
+  const [twoFactorURL, setTwoFactorURL] = useState();
+  const { isOpen, onOpen, onToggle, onClose } = useDisclosure();
+
+  const { fetch, loading } = useFetch(enableAppTFA, false);
 
   const queryClient = useQueryClient();
 
@@ -23,6 +30,15 @@ const Security = () => {
       setMailTfa(true);
     }
   }, [user]);
+
+  const handleConnect2FA = () => {
+    fetch()
+      .then((resp) => {
+        setTwoFactorURL(resp.url);
+        onOpen();
+      })
+      .catch((err) => {});
+  };
 
   const handleToggleTfa = (value: boolean) => {
     setMailTfa(value);
@@ -66,9 +82,15 @@ const Security = () => {
           <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>2FA App confirmation</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <Text>With apps like google authenticator</Text>
             </div>
-            <Button variant="tertiary">Connect</Button>
+            <Button
+              variant="tertiary"
+              onClick={handleConnect2FA}
+              loading={loading}
+            >
+              Connect
+            </Button>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 justify-between">
@@ -103,7 +125,11 @@ const Security = () => {
             </div>
           </div>
         </div>
-
+        <Enable2FaModal
+          open={isOpen}
+          qrValue={twoFactorURL}
+          onToggle={onToggle}
+        />
         <div className="mt-[38px] flex flex-col lg:flex-row gap-[10px] w-full lg:w-1/3"></div>
       </div>
     </div>

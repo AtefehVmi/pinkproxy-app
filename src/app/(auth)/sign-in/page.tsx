@@ -51,6 +51,9 @@ const LoginPage: React.FC = () => {
         if (resp.next_step === "verify_otp") {
           return setIsTotpRequired(true);
         }
+        if (resp.next_stepp == "mail_otp") {
+          return router.push(ROUTES.ACTIVATION);
+        }
       });
       router.replace(ROUTES.DASHBOARD);
     } catch (error: any) {
