@@ -84,7 +84,10 @@ const NavbarMenu = () => {
           )}
         >
           <div className="flex flex-col py-2 border border-borderColor dark:border-dark-500">
-            <button className="py-3 px-5 flex items-center gap-3.5 hover:bg-active dark:hover:bg-dark-600">
+            <button
+              className="py-3 px-5 flex items-center gap-3.5 hover:bg-active dark:hover:bg-dark-600"
+              onClick={() => router.push(ROUTES.SETTINGS)}
+            >
               <UserIcon className="text-black dark:text-dark-800" />
               <div className="text-base leading-4 font-medium">Profile</div>
             </button>
