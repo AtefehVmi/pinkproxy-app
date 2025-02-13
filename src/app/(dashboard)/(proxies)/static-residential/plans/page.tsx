@@ -43,7 +43,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
-      tag: "Save 14%",
+      tag: "Save 5%",
       unit: "PCS",
     },
     {
@@ -51,7 +51,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
-      tag: "Save 14%",
+      tag: "Save 10%",
       unit: "PCS",
     },
     {
@@ -59,7 +59,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
-      tag: "Save 14%",
+      tag: "Save 15%",
       unit: "PCS",
     },
     {
@@ -67,7 +67,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
-      tag: "Save 14%",
+      tag: "Save 20%",
       unit: "PCS",
     },
     {
@@ -75,7 +75,7 @@ export default async function StaticResidential() {
       name: "Plan 0 Month",
       desc: "Efficient scaling for moderate, mid-sized data operations",
       price: "0",
-      tag: "Save 14%",
+      tag: "Save 25%",
       unit: "PCS",
     },
   ];
