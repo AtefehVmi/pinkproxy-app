@@ -57,7 +57,7 @@ const LoginPage: React.FC = () => {
 
   return (
     <div className="w-full">
-      <p className="mb-8 text-2xl font-semibold">Login account</p>
+      <p className="mb-8 text-2xl font-semibold">Login</p>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="w-full flex flex-col gap-6"
@@ -90,7 +90,7 @@ const LoginPage: React.FC = () => {
           <InputCheckbox label="Remember me" />
           <Link
             href={ROUTES.FORGOT_PASSWORD}
-            className="text-sm font-medium text-grey"
+            className="text-sm font-medium text-grey dark:text-dark-700"
           >
             Forgot password?
           </Link>
@@ -113,7 +113,7 @@ const LoginPage: React.FC = () => {
           </Button>
           <Link
             href="/sign-up"
-            className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]"
+            className="text-deepPurple dark:text-dark-800 rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]"
           >
             Create account
           </Link>

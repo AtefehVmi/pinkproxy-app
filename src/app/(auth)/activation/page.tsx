@@ -10,7 +10,7 @@ const ActivationPage = () => {
           <MailOpenIcon />
           <h1 className="font-semibold text-xl">Confirm email</h1>
         </div>
-        <p className="mt-5 text-sm font-normal text-grey">
+        <p className="mt-5 text-sm font-normal  dark:text-dark-700">
           You have been sent an email e....@mail.com to complete your
           registration by clicking on the link in the email.
         </p>

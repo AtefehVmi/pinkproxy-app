@@ -67,7 +67,7 @@ const Configurator = () => {
               <h3 className="font-medium text-lg leading-[18px]">
                 Budget Residential
               </h3>
-              <p className="text-sm leading-[14px] text-grey">
+              <p className="text-sm leading-[14px] text-grey dark:text-dark-700">
                 Creating new order
               </p>
             </div>

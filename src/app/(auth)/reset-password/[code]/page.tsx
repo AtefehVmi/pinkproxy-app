@@ -62,7 +62,7 @@ const RegisterPage: React.FC = () => {
   return (
     <div className="w-full">
       <h1 className="mb-3 text-2xl font-semibold">Password recovery</h1>
-      <p className="mb-8 font-medium text-sm text-grey">
+      <p className="mb-8 font-medium text-sm text-grey dark:text-dark-700">
         Recover your password if you&apos;ve forgotten it
       </p>
       <form onSubmit={handleSubmit(onSubmit)} className="w-full">

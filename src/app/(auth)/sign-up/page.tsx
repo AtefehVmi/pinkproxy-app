@@ -171,7 +171,7 @@ const RegisterPage: React.FC = () => {
             />
             <label
               htmlFor="terms"
-              className="text-grey text-sm font-medium ml-2"
+              className="text-grey dark:text-dark-700 text-sm font-medium ml-2"
             >
               By signing up i agree to digiproxy&apos;s terms of service
             </label>
@@ -198,7 +198,7 @@ const RegisterPage: React.FC = () => {
           </Button>
           <Link
             href="/sign-in"
-            className="text-deepPurple rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]"
+            className="text-deepPurple dark:text-dark-800 rounded-md flex justify-center items-center py-2.5 font-semibold text-base border border-solid border-[#DEDEDE]"
           >
             Have an account? Sign in
           </Link>
