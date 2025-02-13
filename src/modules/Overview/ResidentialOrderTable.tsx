@@ -13,7 +13,7 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
     <div className="flex flex-col gap-3.5 overflow-auto items-stretch">
       <div className="flex flex-col gap-5 px-5 pt-6 pb-[14px] bg-white dark:bg-dark-300 min-w-[650px]">
         <h3 className="text-lg leading-[18px] font-medium">Orders</h3>
-        <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey">
+        <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey dark:text-dark-700">
           <p className="col-span-1">ID</p>
           <p className="col-span-4 lg:col-span-3">Name</p>
           <p className="col-span-2 lg:col-span-5">Date</p>

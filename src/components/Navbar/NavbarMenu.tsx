@@ -66,19 +66,19 @@ const NavbarMenu = () => {
   };
 
   return (
-    <>
-      <ChevronIcon
-        onClick={onToggle}
-        className={cn(
-          "text-white cursor-pointer transition-transform duration-300",
-          isOpen && "rotate-180"
-        )}
-      />
+    <div className="flex items-center" ref={dropdownRef}>
+      <button onClick={onToggle}>
+        <ChevronIcon
+          className={cn(
+            "text-white cursor-pointer transition-transform duration-300",
+            isOpen && "rotate-180"
+          )}
+        />
+      </button>
       {isOpen && (
         <div
-          ref={dropdownRef}
           className={cn(
-            "absolute right-0 top-full mt-6 mr-2 w-72 z-50",
+            "absolute right-0 top-[52px] lg:top-full mt-6 mr-2 w-72 z-50",
             "bg-white dark:bg-dark-300 shadow-md"
           )}
         >
@@ -107,13 +107,13 @@ const NavbarMenu = () => {
               onClick={handleLogout}
               className="py-3 px-5 flex items-center gap-3.5 hover:bg-active dark:hover:bg-dark-600"
             >
-              <LogOutIcon className="text-black" />
+              <LogOutIcon className="" />
               <div className="text-base leading-4 font-medium">Logout</div>
             </button>
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };
 export default NavbarMenu;

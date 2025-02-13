@@ -3,7 +3,7 @@
 import Button from "@/components/Button";
 import Text from "@/components/Text";
 import TextSmall from "@/components/TextSmall";
-import ChevronRight from "public/icons/chevron-right-big (2).svg";
+import ChevronRight from "public/icons/chevron-right.svg";
 import PencilIcon from "public/icons/pencil-fill.svg";
 import CopyIcon from "public/icons/checkbox-multiple-blank-fill.svg";
 import { useQuery } from "@tanstack/react-query";
@@ -40,9 +40,9 @@ const HowItWorks = () => {
           management to referrals aggregation and analytics, our proxies
           combine.
         </Text>
-        <div className="flex gap-[10px] items-center mt-5 cursor-pointer">
+        <div className="flex gap-[10px] items-center mt-5 cursor-pointer text-deepRed dark:text-dark-800">
           <Link href={"https://digiproxy.cc/referrals"} target="_blank">
-            <TextSmall className="text-deepRed">Learn more</TextSmall>
+            <TextSmall>Learn more</TextSmall>
           </Link>
           <ChevronRight />
         </div>

@@ -49,14 +49,16 @@ const NoteModal: React.FC<StatusModalProps> = ({
       <Modal.Content>
         <div className="flex flex-col w-screen md:w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg leading-[18px] font-medium">Note</h3>
+            <h3 className="text-lg leading-[18px] font-medium dark:text-dark-800">
+              Note
+            </h3>
             <button onClick={onClose}>
               <Cross className="text-grey" />
             </button>
           </div>
 
           <textarea
-            className="border border-borderColor mt-30 rounded-s py-3 px-4"
+            className="border dark:text-dark-800 border-borderColor dark:border-dark-500 mt-30 rounded-s py-3 px-4"
             rows={3}
             value={note}
             onChange={(e) => setNote(e.target.value)}

@@ -119,14 +119,16 @@ export default async function DatacenterIPV4() {
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {items?.map((item, i) => (
           <li
-            className="flex bg-white flex-col gap-[30px] p-6 justify-between"
+            className="flex bg-white dark:bg-dark-300 flex-col gap-[30px] p-6 justify-between"
             key={`rotating-residential-plan-${i}`}
           >
             <div className="flex flex-col gap-5 items-start">
               <div
                 className={cn(
                   `py-2 px-[10px] rounded-[6px] text-white text-sm leading-[14px] font-semibold`,
-                  i === 0 ? "bg-black" : "bg-primary"
+                  i === 0
+                    ? "bg-black dark:bg-dark-800 dark:text-dark-300"
+                    : "bg-primary"
                 )}
               >
                 {item.tag}
@@ -142,7 +144,7 @@ export default async function DatacenterIPV4() {
 
             <div className="flex flex-col gap-[30px]">
               <div className="flex items-end">
-                <p className="text-black text-end text-[28px] leading-[28px] font-medium">
+                <p className="text-end text-[28px] leading-[28px] font-medium">
                   ${item.price}
                 </p>
                 <p className="font-semibold pl-1 text-end text-grey text-lg leading-[18px]">

@@ -35,11 +35,11 @@ const TabMenu = <A extends string | number, B extends any>(
 
   const classes = {
     root: cn(
-      "flex flex-col justify-start items-start gap-2",
+      "flex flex-col justify-start items-start gap-2 dark:bg-dark-300",
       fullWidth && "w-full",
       className
     ),
-    label: "font-medium text-sm text-grey",
+    label: "font-medium text-sm text-grey dark:text-dark-700",
     list: "overflow-x-auto [scrollbar-width:none] md:beautifulScrollbar p-2 w-full flex justify-start items-stretch gap-2 rounded-md",
     listItem:
       "whitespace-nowrap w-full flex gap-2 justify-center items-center rounded-md p-2 font-semibold text-base border border-solid",
@@ -63,11 +63,14 @@ const TabMenu = <A extends string | number, B extends any>(
   } else if (colorVariant === "tertiary") {
     switch (variant) {
       case "fill":
-        classes.list = cn(classes.list, "bg-active");
-        classes.listItem = cn(classes.listItem, "text-grey border-transparent");
+        classes.list = cn(classes.list, "bg-active dark:bg-dark-400");
+        classes.listItem = cn(
+          classes.listItem,
+          "text-grey dark:text-dark-700 border-transparent"
+        );
         classes.activeItem = cn(
           classes.activeItem,
-          "text-black bg-white dark:bg-dark-300 border-borderColor"
+          "text-black dark:text-black bg-white border-borderColor"
         );
         break;
       default:

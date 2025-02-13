@@ -135,7 +135,8 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             aria-label="Assignee"
             className={cn(
               "w-full rounded-t-[4px] font-medium text-sm focus:outline-none px-2 py-2.5",
-              !borderLess && "border border-solid border-borderColor",
+              !borderLess &&
+                "border border-solid border-borderColor dark:border-dark-500",
               borderLess && "border-none focus:ring-0",
               focus && "",
               startAdornment && "pl-10",
@@ -160,7 +161,8 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           anchor="bottom"
           transition
           className={cn(
-            "border border-solid border-borderColor dark:border-dark-500 bg-white dark:!bg-dark-300",
+            "dark:text-dark-800",
+            "border border-solid border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300",
             "z-40 w-[var(--input-width)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
             "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0"
           )}

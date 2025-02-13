@@ -27,24 +27,26 @@ export default async function Generator({
   }
   let error;
   let proxies = [];
-
-  try {
-    proxies = await generatedPremiumResidential({
-      port: protocol,
-      count: +count,
-      format: format,
-      location: location ?? "",
-      rotation,
-    });
-  } catch {
-    error = "Something unexpected happened!";
-  }
-
-  if (proxies.error) {
-    if (proxies.message) {
-      error = proxies.message;
-    } else {
+  const isEmpty = Object.keys(searchparams).length === 0;
+  if (!isEmpty) {
+    try {
+      proxies = await generatedPremiumResidential({
+        port: protocol,
+        count: +count,
+        format: format,
+        location: location ?? "",
+        rotation,
+      });
+    } catch {
       error = "Something unexpected happened!";
+    }
+
+    if (proxies.error) {
+      if (proxies.message) {
+        error = proxies.message;
+      } else {
+        error = "Something unexpected happened!";
+      }
     }
   }
 

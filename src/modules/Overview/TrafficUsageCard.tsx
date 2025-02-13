@@ -20,7 +20,7 @@ const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
   });
 
   return (
-    <div className="bg-white h-full p-6 flex flex-col justify-between">
+    <div className="bg-white dark:bg-dark-300 h-full p-6 flex flex-col justify-between">
       <div>
         <div className="flex gap-10">
           <div>
@@ -37,7 +37,7 @@ const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
           </div>
         </div>
 
-        <div className="bg-active p-3.5 mt-[30px] flex justify-between items-center">
+        <div className="bg-active dark:bg-dark-400 p-3.5 mt-[30px] flex justify-between items-center">
           <TextSmall>Auto renewal</TextSmall>
           <div className="flex gap-[10px]">
             <TextSmall className="text-grey">Coming Soon...</TextSmall>

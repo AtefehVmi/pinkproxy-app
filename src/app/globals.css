@@ -10,10 +10,11 @@
 }
 
 
-.html.dark input {
+html.dark input {
   background-color: #232323;
   border-color: #3F3F3F!important;
 }
+
 
 [data-theme="dark"] input {
   background-color: #232323;

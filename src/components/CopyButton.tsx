@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import CopyIcon from "public/generator/copy.svg";
+import TickIcon from "public/icons/tick.svg";
 
 const CopyButton = ({ value }: { value: string }) => {
   const [copied, setCopied] = useState(false);
@@ -16,7 +17,9 @@ const CopyButton = ({ value }: { value: string }) => {
   };
 
   return (
-    <button onClick={handleCopy}>{copied ? <CopyIcon /> : <CopyIcon />}</button>
+    <button onClick={handleCopy} className="inline-block float-left align-top">
+      {copied ? <TickIcon /> : <CopyIcon />}
+    </button>
   );
 };
 

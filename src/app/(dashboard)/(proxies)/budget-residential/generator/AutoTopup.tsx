@@ -28,7 +28,9 @@ export default function AutoTopup(props: PropsType) {
           label="When to add"
           placeholder="Enter value"
           endAdornment={
-            <span className="text-grey font-medium text-base">GB</span>
+            <span className="text-grey dark:text-dark-700 font-medium text-base">
+              GB
+            </span>
           }
         />
         <InputText
@@ -36,7 +38,9 @@ export default function AutoTopup(props: PropsType) {
           label="Amount to add"
           placeholder="Enter value"
           endAdornment={
-            <span className="text-grey font-medium text-base">GB</span>
+            <span className="text-grey dark:text-dark-700 font-medium text-base">
+              GB
+            </span>
           }
         />
       </div>

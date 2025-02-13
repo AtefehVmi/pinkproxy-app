@@ -65,7 +65,7 @@ const MobileMenu = ({ className }: { className?: string }) => {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 w-full bg-white dark:bg-dark-300 shadow-md ${className} border-t border-borderColor`}
+      className={`fixed bottom-0 left-0 w-full bg-white dark:bg-dark-300 shadow-md ${className} border-t border-borderColor dark:border-dark-500`}
     >
       <ul className="relative flex justify-around items-center p-4">
         {MENU_ITEMS.map((item) => {
@@ -85,7 +85,7 @@ const MobileMenu = ({ className }: { className?: string }) => {
                   <item.icon
                     className={cn(
                       "w-6 h-6",
-                      isActive ? "text-primary" : "text-grey"
+                      isActive ? "text-primary" : "text-grey dark:text-dark-700"
                     )}
                   />
                 </button>
@@ -94,14 +94,18 @@ const MobileMenu = ({ className }: { className?: string }) => {
                   <item.icon
                     className={cn(
                       "w-6 h-6",
-                      isActive ? "text-primary" : "text-grey"
+                      isActive ? "text-primary" : "text-grey dark:text-dark-700"
                     )}
                   />
                 </Link>
               )}
 
               {hasChildren && isProxiesMenuOpen && (
-                <ul className="absolute bottom-[55px] left-0 w-full mb-2 bg-white dark:bg-dark-300 whitespace-nowrap flex flex-col gap-2.5 p-5 border-t border-borderColor">
+                <ul
+                  className={cn(
+                    "absolute bottom-[48px] left-0 w-full mb-2 bg-white dark:bg-dark-300 whitespace-nowrap flex flex-col gap-2.5 p-5 border-t border-borderColor dark:border-dark-500"
+                  )}
+                >
                   {item.children.map((child) => {
                     const isChildActive = pathname.includes(child.href);
                     return (
@@ -114,10 +118,12 @@ const MobileMenu = ({ className }: { className?: string }) => {
                           <child.icon
                             className={cn(
                               "w-6 h-6",
-                              isChildActive ? "text-primary" : "text-grey"
+                              isChildActive
+                                ? "text-primary"
+                                : "text-grey dark:text-dark-700"
                             )}
                           />
-                          <span className="text-sm text-black">
+                          <span className="text-sm text-black dark:text-dark-800">
                             {child.name}
                           </span>
                         </Link>

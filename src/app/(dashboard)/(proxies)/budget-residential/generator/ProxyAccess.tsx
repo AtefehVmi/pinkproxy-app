@@ -93,9 +93,11 @@ export default function ProxyAccess({
 
   useEffect(() => {
     setIsLoading(false);
-    if (!proxies) {
+
+    if (!proxies || proxies.length === 0) {
       return;
     }
+    toast.success("Proxies Generated.");
     if (proxies?.length) {
       const targetProxy = proxies[0].split(":");
       if (targetProxy.length === 4) {
@@ -184,6 +186,7 @@ export default function ProxyAccess({
   };
 
   const handleReset = () => {
+    const query = new URLSearchParams();
     setSettings({
       protocol: protocolOptions[0].value,
       rotation: rotationOptions[0].value,
@@ -192,6 +195,7 @@ export default function ProxyAccess({
       lifetime: "1",
     });
     setProxy({ hostname: "", username: "", port: "", password: "" });
+    router.replace(`?${query.toString()}`);
   };
 
   return (

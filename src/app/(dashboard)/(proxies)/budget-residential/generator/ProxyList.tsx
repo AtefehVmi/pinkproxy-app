@@ -7,8 +7,8 @@ import InputNumber from "@/components/InputNumber";
 import Loader from "@/components/Loader";
 import CopyIcon from "public/generator/copy.svg";
 import DownloadIcon from "public/icons/download-fill.svg";
+import TickIcon from "public/icons/tick.svg";
 import { GeneratorSearchParams } from "./ProxyAccess";
-import { toast } from "react-toastify";
 import cn from "@/utils/cn";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -42,34 +42,44 @@ export default function ProxyList(props: PropsType) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const id = useId();
-  const [quantity, setQuantity] = useState<number>(1);
+  const [quantity, setQuantity] = useState<number>();
   const [format, setFormat] = useState(formatOptions[0].value);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleChange = () => {
+  const changeQuantity = (value: number) => {
     const query = new URLSearchParams(searchParams);
-    query.set("count", quantity?.toString());
-    query.set("format", format);
+    query.set("count", value.toString());
+    setQuantity(value);
     setIsLoading(true);
     router.replace(`?${query.toString()}`, { scroll: false });
   };
 
-  useEffect(() => {
-    handleChange();
-  }, [quantity, format]);
+  const changeFormat = (value: string) => {
+    const query = new URLSearchParams(searchParams);
+    query.set("format", value);
+    setIsLoading(true);
+    setFormat(value);
+    router.replace(`?${query.toString()}`, { scroll: false });
+  };
 
   useEffect(() => {
     setIsLoading(false);
   }, [proxies]);
 
   //---------------------------------------------------------------------------------------------------------------
+  const [copyIsSuccess, setCopyIsSuccess] = useState(false);
+  const [downloadIsSuccess, setDownloadIsSuccess] = useState(false);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(
-        Array.isArray(proxies) ? proxies.join("\n") : proxies
-      ); // Copy the input value to the clipboard
-      toast.success("Copied!");
+      await navigator.clipboard
+        .writeText(Array.isArray(proxies) ? proxies.join("\n") : proxies)
+        .then(() => {
+          setCopyIsSuccess(true);
+        });
+      setTimeout(() => {
+        setCopyIsSuccess(false);
+      }, 5000);
     } catch (error) {
       console.error("Failed to copy text", error);
     }
@@ -84,6 +94,10 @@ export default function ProxyList(props: PropsType) {
     a.download = "DigiProxy-Proxies.txt";
     a.click();
     a.remove();
+    setDownloadIsSuccess(true);
+    setTimeout(() => {
+      setDownloadIsSuccess(false);
+    }, 5000);
   };
 
   return (
@@ -93,10 +107,11 @@ export default function ProxyList(props: PropsType) {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <Autocomplete
             fullWidth
+            searchable={false}
             label="Format"
             value={format}
             options={formatOptions}
-            onChange={({ value }) => setFormat(value)}
+            onChange={({ value }) => changeFormat(value)}
           />
 
           <InputNumber
@@ -104,7 +119,7 @@ export default function ProxyList(props: PropsType) {
             label="Quantity"
             placeholder="Quantity"
             value={quantity}
-            onChange={({ value }) => setQuantity(value ?? 1)}
+            onChange={({ value }) => changeQuantity(value ?? 1)}
           />
         </div>
 
@@ -132,12 +147,16 @@ export default function ProxyList(props: PropsType) {
             onClick={handleDownload}
             className="!py-3"
             variant="primary"
-            Icon={DownloadIcon}
+            Icon={downloadIsSuccess ? TickIcon : DownloadIcon}
           >
-            Download
+            {downloadIsSuccess ? "Downloaded!" : "Download"}
           </Button>
-          <Button onClick={handleCopy} variant="tertiary" Icon={CopyIcon}>
-            Copy
+          <Button
+            onClick={handleCopy}
+            variant="tertiary"
+            Icon={copyIsSuccess ? TickIcon : CopyIcon}
+          >
+            {copyIsSuccess ? "Copied!" : "Copy"}
           </Button>
         </div>
       </div>

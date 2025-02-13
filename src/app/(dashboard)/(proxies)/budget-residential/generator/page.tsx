@@ -24,25 +24,29 @@ export default async function Generator({
     location = `${location}-city-${city}`;
   }
 
+  const isEmpty = Object.keys(searchparams).length === 0;
+
   let proxies = [];
   let error;
-  try {
-    proxies = await generateBudgetResidential({
-      port: protocol,
-      count: +count,
-      format: format,
-      location: location ?? "",
-      rotation,
-      lifetime: lifetime,
-    });
-  } catch {
-    error = "Something unexpected happened!";
-  }
-  if (proxies.error) {
-    if (proxies.message) {
-      error = proxies.message;
-    } else {
+  if (!isEmpty) {
+    try {
+      proxies = await generateBudgetResidential({
+        port: protocol,
+        count: +count,
+        format: format,
+        location: location ?? "",
+        rotation,
+        lifetime: lifetime,
+      });
+    } catch {
       error = "Something unexpected happened!";
+    }
+    if (proxies.error) {
+      if (proxies.message) {
+        error = proxies.message;
+      } else {
+        error = "Something unexpected happened!";
+      }
     }
   }
 

@@ -74,7 +74,7 @@ const Configurator = () => {
           </div>
 
           <div className="mt-10 flex flex-grow flex-col gap-2">
-            <p className="text-sm leading-[14px] font-medium text-grey">
+            <p className="text-sm leading-[14px] font-medium text-grey dark:text-dark-700">
               Traffic
             </p>
 
@@ -88,7 +88,7 @@ const Configurator = () => {
                 } else setGigRange([1]);
               }}
               endAdornment={
-                <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">
+                <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey dark:text-dark-700 font-medium">
                   GB
                 </span>
               }

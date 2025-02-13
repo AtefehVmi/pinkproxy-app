@@ -72,7 +72,7 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
           <div
             key={index}
             onClick={() => toggleRow(item.id)}
-            className="bg-white p-5 lg:text-base grid grid-cols-12 items-center cursor-pointer"
+            className="bg-white dark:bg-dark-300 p-5 lg:text-base grid grid-cols-12 items-center cursor-pointer"
           >
             <div className="flex items-center gap-1.5 col-span-2">
               <ChevronIcon

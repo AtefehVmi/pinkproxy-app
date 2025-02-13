@@ -17,7 +17,7 @@ const Navbar = ({ className }: { className?: string }) => {
       )}
     >
       <div className="flex grow gap-5 items-center">
-        <Link href={"https://digiproxy.cc"}>
+        <Link href={"/"}>
           <Logo />
         </Link>
       </div>

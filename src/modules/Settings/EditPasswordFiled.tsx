@@ -86,7 +86,7 @@ const EditPasswordField = () => {
               className="flex flex-col w-[320px] lg:w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow"
             >
               <div className="flex justify-between items-center">
-                <h3 className="text-lg leading-[18px] font-medium">
+                <h3 className="dark:text-dark-800 text-lg leading-[18px] font-medium">
                   Password change
                 </h3>
                 <button onClick={handleClose}>

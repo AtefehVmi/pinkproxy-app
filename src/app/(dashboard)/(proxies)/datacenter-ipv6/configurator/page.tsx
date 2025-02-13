@@ -21,6 +21,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { estimatePrice } from "@/services/purchase";
 import Loader from "@/components/Loader";
 import HorizontalScroll from "@/components/HorizontalScroll";
+import cn from "@/utils/cn";
 
 const features = [
   "20M+ Datacenter Proxies",
@@ -112,7 +113,10 @@ const Configurator = () => {
     <div className="flex items-start justify-center">
       <Link
         href={ROUTES.IPV6_DATACENTER_PLANS}
-        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white dark:bg-dark-300"
+        className={cn(
+          "border-[1px] border-borderColor dark:border-dark-300",
+          "hidden md:inline-block rotate-180 hover:bg-grey/5 p-[10px]rounded-[4px] mr-5 bg-white dark:bg-dark-300"
+        )}
       >
         <ChevronIcon />
       </Link>
@@ -120,7 +124,7 @@ const Configurator = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="max-w-[90vw] md:max-w-[620px] flex flex-col gap-10 "
       >
-        <div className="bg-white p-8">
+        <div className="bg-white dark:bg-dark-300 p-8">
           <div className="mb-7 flex gap-[14px] items-center">
             <div className="w-fit">
               <Rotating />
@@ -197,7 +201,7 @@ const Configurator = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white p-[30px] flex flex-col gap-[36px]">
+          <div className="bg-white dark:bg-dark-300 p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-[18px] font-medium">
                 Plan Details
@@ -232,7 +236,7 @@ const Configurator = () => {
             </div>
           </div>
 
-          <div className="bg-white p-5 gap-[14px] flex flex-col">
+          <div className="bg-white dark:bg-dark-300 p-5 gap-[14px] flex flex-col">
             {features.map((item, index) => (
               <div className="flex items-center gap-2" key={index}>
                 <CheckboxIcon />
