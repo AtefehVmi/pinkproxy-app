@@ -104,12 +104,7 @@ const Security = () => {
           </div>
         </div>
 
-        <div className="mt-[38px] flex flex-col lg:flex-row gap-[10px] w-full lg:w-1/3">
-          <Button className="w-full lg:w-1/2">Save</Button>
-          <Button variant="tertiary" className="w-full lg:w-1/2">
-            Cancel
-          </Button>
-        </div>
+        <div className="mt-[38px] flex flex-col lg:flex-row gap-[10px] w-full lg:w-1/3"></div>
       </div>
     </div>
   );
