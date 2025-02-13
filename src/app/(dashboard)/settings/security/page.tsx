@@ -19,7 +19,7 @@ const Security = () => {
   const { user } = UseMe();
   const [mailTfa, setMailTfa] = useState(false);
   const [twoFactorURL, setTwoFactorURL] = useState();
-  const { isOpen, onOpen, onToggle, onClose } = useDisclosure();
+  const { isOpen, onOpen, onToggle } = useDisclosure();
 
   const { fetch, loading } = useFetch(enableAppTFA, false);
 
@@ -37,7 +37,7 @@ const Security = () => {
         setTwoFactorURL(resp.url);
         onOpen();
       })
-      .catch((err) => {});
+      .catch(() => {});
   };
 
   const handleToggleTfa = (value: boolean) => {
