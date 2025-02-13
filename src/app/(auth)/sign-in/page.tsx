@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
@@ -25,6 +25,7 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>;
 
 const LoginPage: React.FC = () => {
+  const [isTotpRequired, setIsTotpRequired] = useState(false);
   const {
     watch,
     handleSubmit,
@@ -46,9 +47,16 @@ const LoginPage: React.FC = () => {
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
     try {
-      await loginFetch(data);
+      await loginFetch(data).then((resp) => {
+        if (resp.next_step === "verify_otp") {
+          return setIsTotpRequired(true);
+        }
+      });
       router.replace(ROUTES.DASHBOARD);
-    } catch (error) {
+    } catch (error: any) {
+      if (error?.data?.next_step === "verify_otp") {
+        return setIsTotpRequired(true);
+      }
       console.log("Login failed", error);
     }
   };
@@ -84,6 +92,19 @@ const LoginPage: React.FC = () => {
             value={values.password}
             {...register("password")}
           />
+          {isTotpRequired && (
+            <InputText
+              allocateSpaceForDescription
+              error={!!errors.code?.message}
+              description={errors.code?.message}
+              fullWidth
+              label="Authenticator Code"
+              placeholder="Enter Authenticator Code"
+              type="text"
+              value={values.code}
+              {...register("code")}
+            />
+          )}
         </div>
 
         <div className="w-full flex justify-between items-center">

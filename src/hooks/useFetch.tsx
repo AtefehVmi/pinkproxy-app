@@ -44,6 +44,7 @@ function useFetch<T extends ApiResponse>(
           setLoading(false);
           if (toastOnError) {
             if (data.error) {
+              reject({ data });
               return toast.error(data.message || "An error occurred");
             }
           }
