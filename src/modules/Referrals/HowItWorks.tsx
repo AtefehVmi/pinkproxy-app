@@ -35,10 +35,9 @@ const HowItWorks = () => {
       <div className="flex flex-col">
         <h4 className="text-lg leading-[18px] font-medium">How it works?</h4>
         <Text className="text-grey mt-3">
-          DigiProxy delivers versatile proxy solutions crafted to support a wide
-          range of applications at any scale. From web scraping and social media
-          management to referrals aggregation and analytics, our proxies
-          combine.
+          Share your link, and when any user who signed up using your link
+          purchases a product, you will earn a percentage of tha price as bonus.
+          You can withdraw this earned money to your balance, or as crypto.
         </Text>
         <div className="flex gap-[10px] items-center mt-5 cursor-pointer text-deepRed dark:text-dark-800">
           <Link href={"https://digiproxy.cc/referrals"} target="_blank">

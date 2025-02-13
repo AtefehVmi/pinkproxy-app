@@ -10,7 +10,7 @@ import Autocomplete from "@/components/Autocomplete";
 import InputNumber from "@/components/InputNumber";
 import TabMenu from "@/components/TabMenu";
 import Text from "@/components/Text";
-import Rotating from "public/icons/rotating-bg.svg";
+import DatacenterIcon from "public/products/datacenter.svg";
 import CheckboxIcon from "public/icons/checkbox-circle-fill.svg";
 import Button from "@/components/Button";
 import ChevronIcon from "public/icons/chevron-right.svg";
@@ -121,7 +121,7 @@ const Configurator = () => {
         <div className="bg-white dark:bg-dark-300 p-8">
           <div className="mb-7 flex gap-3.5 items-center">
             <div className="w-fit">
-              <Rotating />
+              <DatacenterIcon width={"46"} height={"46"} />
             </div>
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-none">
@@ -184,7 +184,7 @@ const Configurator = () => {
           <div className="bg-white dark:bg-dark-300 p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-none font-medium">Plan Details</h4>
-              <div className="flex items-end">
+              <div className="flex gap-1.5 items-end">
                 {isLoading ? (
                   <Loader />
                 ) : (
@@ -193,7 +193,8 @@ const Configurator = () => {
                   </p>
                 )}
                 <p className="text-lg leading-none font-medium text-grey">
-                  /Piece
+                  {" "}
+                  Total Price
                 </p>
               </div>
               <p className="text-lg leading-none font-medium text-grey">

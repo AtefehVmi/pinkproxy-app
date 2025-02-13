@@ -3,7 +3,7 @@ import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
-import RotatingIcon from "public/icons/rotating-big.svg";
+import DatacenterIcon from "public/products/datacenter.svg";
 import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
@@ -95,7 +95,7 @@ export default async function DatacenterIPV4() {
     <div className="flex flex-col gap-10">
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
-          Icon={RotatingIcon}
+          Icon={DatacenterIcon}
           title={"Datacenter IPv4 pricing"}
           desc={
             "Our Datacenter IPv4 Proxies provide affordable proxy services, making them an excellent choice for businesses looking to reduce costs while still accessing the speed and performance of high-quality proxies. With low latency and consistent uptime, these proxies ensure a smooth experience even for high-volume tasks."

@@ -58,7 +58,7 @@ const Configurator = () => {
         <Chevron />
       </Link>
       <div className="md:max-w-[620px] flex flex-col gap-10 ">
-        <div className="bg-white p-8">
+        <div className="bg-white dark:bg-dark-300 p-8">
           <div className="flex gap-[14px] items-center">
             <div className="w-fit">
               <Rotating />
@@ -148,7 +148,7 @@ const Configurator = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white p-[30px] flex flex-col gap-[36px]">
+          <div className="bg-white dark:bg-dark-300 p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-[18px] font-medium">
                 Plan details
@@ -179,7 +179,7 @@ const Configurator = () => {
             </div>
           </div>
 
-          <div className="bg-white p-5 gap-[14px] flex flex-col">
+          <div className="bg-white dark:bg-dark-300 p-5 gap-[14px] flex flex-col">
             {features.map((item, index) => (
               <div className="flex items-center gap-2" key={index}>
                 <Checkbox />

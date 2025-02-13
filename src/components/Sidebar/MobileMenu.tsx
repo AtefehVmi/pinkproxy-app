@@ -52,7 +52,7 @@ const MENU_ITEMS = [
   },
   { name: "Billing", icon: WalletIcon, href: "/profile" },
   { name: "Referral", icon: ReferralsIcon, href: "/referrals" },
-  { name: "Settings", icon: SettingsIcon, href: "/settings" },
+  { name: "Settings", icon: SettingsIcon, href: "/settings/general" },
 ];
 
 const MobileMenu = ({ className }: { className?: string }) => {
@@ -69,12 +69,19 @@ const MobileMenu = ({ className }: { className?: string }) => {
     >
       <ul className="relative flex justify-around items-center p-4">
         {MENU_ITEMS.map((item) => {
+          const allHrefs = [
+            item.href,
+            ...(item.children?.map((child) => child.href) || []),
+          ];
+
           const isActive =
             item.href.length > 1
-              ? pathname.includes(item.href)
+              ? allHrefs.some((href) =>
+                  pathname.startsWith(href.split("/").slice(0, 2).join("/"))
+                )
               : item.href === pathname;
-          const hasChildren = !!item.children;
 
+          const hasChildren = !!item.children;
           return (
             <li key={item.name}>
               {hasChildren ? (

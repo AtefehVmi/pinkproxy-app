@@ -21,7 +21,9 @@ const SuggestionModal: React.FC<SuggestionModalProps> = ({
       <Modal.Content>
         <div className="flex flex-col w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg leading-[18px] font-medium">Suggestion</h3>
+            <h3 className="text-lg leading-[18px] font-medium dark:text-dark-800">
+              Suggestion
+            </h3>
             <button onClick={onClose}>
               <CrossIcon className="text-grey" />
             </button>
@@ -38,8 +40,8 @@ const SuggestionModal: React.FC<SuggestionModalProps> = ({
           <div className="flex items-start gap-[10px] mt-5">
             <Info className="min-w-5 min-h-5" />
             <Text>
-              Description example for deposit modal page
-              <br /> example for deposit modal page
+              Thank you for using DigiProxy, we greatly
+              <br /> appreciate your suggestions.
             </Text>
           </div>
 

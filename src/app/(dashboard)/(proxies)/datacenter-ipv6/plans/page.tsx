@@ -3,7 +3,7 @@ import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
-import RotatingIcon from "public/icons/rotating-big.svg";
+import DatacenterIcon from "public/products/datacenter.svg";
 import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
@@ -97,7 +97,7 @@ export default async function DatacenterIPV6() {
     <div className="flex flex-col gap-10">
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
-          Icon={RotatingIcon}
+          Icon={DatacenterIcon}
           title={"Datacenter IPv6 Pricing"}
           desc={
             "Our proxies are specifically optimized for high-volume data scraping, web crawling, and automation. By using a large pool of IPv6 addresses, DigiProxy minimizes the likelihood of IP bans, ensuring that your bulk tasks proceed smoothly and efficiently. This makes them a perfect choice for those needing IPv6 proxies for bulk tasks, such as collecting massive datasets from a variety of online sources."

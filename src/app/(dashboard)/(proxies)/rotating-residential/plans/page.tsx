@@ -2,7 +2,7 @@ import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
-import RotatingIcon from "public/icons/rotating-big.svg";
+import RotatingIcon from "public/products/rotating.svg";
 import { getRotatingResidentialPackages } from "@/services/Api";
 import { ROUTES } from "@/constants/routes";
 import { ProductIdEnum } from "@/constants/enums";

@@ -18,7 +18,7 @@ const Description: React.FC<DescriptionProps> = ({
   return (
     <div className="flex flex-col gap-5 bg-white dark:bg-dark-300 p-6 w-full">
       <div className="flex gap-[14px] items-center">
-        <Icon />
+        <Icon width={"35px"} height={"35px"} />
         <h2 className="text-[22px] leading-[28.64px] font-medium">{title}</h2>
       </div>
 

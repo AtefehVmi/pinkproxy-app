@@ -6,6 +6,8 @@ import TextSmall from "@/components/TextSmall";
 import { QUERY_KEYS } from "@/constants/keys";
 import { useQuery } from "@tanstack/react-query";
 import RotatingIcon from "public/icons/rotating-bg.svg";
+import BudgetIcon from "public/products/budget_resi.svg";
+import StaticIcon from "public/products/static_resi.svg";
 import SettingsIcon from "public/icons/settings-4-fill.svg";
 import Loader from "@/components/Loader";
 import { getResidentialDetails } from "@/services/residential";
@@ -32,7 +34,7 @@ const ActiveProxy = () => {
       trafficUsage: `${data?.premium?.used_gb_sum?.toFixed(2) ?? 0} GB`,
     },
     {
-      icon: RotatingIcon,
+      icon: BudgetIcon,
       name: "Budget\n Residential",
       generator: ROUTES.BUDGET_RESIDENTIAL_GENERATOR,
       trafficLeft: isLoading ? (
@@ -54,7 +56,7 @@ const ActiveProxy = () => {
         >
           <div className="flex justify-between items-center">
             <div className="flex gap-[14px] items-center">
-              <item.icon />
+              <item.icon width={46} height={46} />
               <p className="text-lg leading-[23.4px] font-medium whitespace-pre-line">
                 {item.name}
               </p>
@@ -95,7 +97,7 @@ const ActiveProxy = () => {
       <div className="bg-white dark:bg-dark-300 flex flex-col gap-5 p-6">
         <div className="flex justify-between items-center">
           <div className="flex gap-[14px] items-center">
-            <RotatingIcon />
+            <StaticIcon width={46} height={46} />
             <p className="text-lg leading-[23.4px] font-medium whitespace-pre-line">
               Static Residential
             </p>

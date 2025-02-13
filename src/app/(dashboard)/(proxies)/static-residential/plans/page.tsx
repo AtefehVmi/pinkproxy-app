@@ -3,7 +3,7 @@ import CustomPlan from "@/modules/Plans/CustomPlan";
 import Description from "@/modules/Plans/Description";
 import EnterprisePlan from "@/modules/Plans/EnterprisePlan";
 import Features from "@/modules/Plans/Features";
-import RotatingIcon from "public/icons/rotating-big.svg";
+import StaticResiIcon from "public/products/static_resi.svg";
 import { getProxiesData } from "@/services/Api";
 import { ProductIdEnum } from "@/constants/enums";
 import { ROUTES } from "@/constants/routes";
@@ -97,7 +97,7 @@ export default async function StaticResidential() {
     <div className="flex flex-col gap-10">
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
         <Description
-          Icon={RotatingIcon}
+          Icon={StaticResiIcon}
           title={"Static Residential pricing"}
           desc={
             "With static residential proxies, you get the same IP address throughout your session, which is essential for tasks like account management, ad fraud detection, and location-based research. This consistency helps avoid detection from websites and allows your activities to appear natural."

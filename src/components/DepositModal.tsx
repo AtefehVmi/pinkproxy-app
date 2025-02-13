@@ -50,7 +50,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
       <Modal.Content className="p-5 lg:p-0">
         <div className="flex flex-col w-full md:w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg leading-[18px] font-medium">
+            <h3 className="dark:text-dark-800 text-lg leading-[18px] font-medium">
               Balance deposit
             </h3>
             <button onClick={onClose}>
@@ -70,7 +70,7 @@ const DepositModal: React.FC<DepositModalProps> = ({
               className={cn(
                 "w-full border-[1px] border-borderColor dark:border-dark-500 rounded-[4px] py-3 px-4",
                 "placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey",
-                "dark:bg-dark-300"
+                "dark:bg-dark-300 dark:text-dark-800"
               )}
             />
           </div>

@@ -62,7 +62,7 @@ const InputText = (props: InputTextProps) => {
     ),
     description: cn(
       "text-sm font-normal",
-      error && "text-deepRed",
+      error && "text-deep dark:text-dark-800",
       // success && "text-others-o9",
       description ? "visible" : "invisible"
     ),

@@ -71,15 +71,17 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
         {orders.map((item, index) => (
           <div
             key={index}
-            onClick={() => toggleRow(item.id)}
             className="bg-white dark:bg-dark-300 p-5 lg:text-base grid grid-cols-12 items-center cursor-pointer"
           >
-            <div className="flex items-center gap-1.5 col-span-2">
+            <div
+              className="flex items-center gap-1.5 col-span-2"
+              onClick={() => toggleRow(item.id)}
+            >
               <ChevronIcon
                 className={`cursor-pointer transition-transform duration-300 ${
                   expandedRow === item.id
-                    ? "rotate-180 text-black"
-                    : "text-grey"
+                    ? "rotate-180 text-black dark:text-dark-800"
+                    : "text-grey dark:text-dark-700"
                 }`}
               />
               <div className="flex items-center gap-2">
@@ -87,7 +89,10 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
                   {item.id}{" "}
                 </TextSmall>
                 <Tooltip
-                  content={item.note ?? "Press paper on right to set note!"}
+                  content={
+                    item.note ??
+                    "Press on the paper icon on the right to set a note!"
+                  }
                 >
                   <InfoIcon />
                 </Tooltip>

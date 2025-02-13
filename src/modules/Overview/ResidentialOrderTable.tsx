@@ -16,10 +16,10 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
         <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey dark:text-dark-700">
           <p className="col-span-1">ID</p>
           <p className="col-span-4 lg:col-span-3">Name</p>
-          <p className="col-span-2 lg:col-span-5">Date</p>
+          <p className="col-span-2 lg:col-span-4">Date</p>
           <p>Traffic</p>
           <p className="col-span-2 lg:col-span-1">Amount</p>
-          <p className="col-span-2 lg:col-span-1">Status</p>
+          <p className="col-span-2 lg:col-span-2">Status</p>
         </div>
       </div>
 
@@ -47,7 +47,7 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
               <TextSmall responsive>{item.product.name}</TextSmall>
             </div>
             <TextSmall
-              className="text-grey col-span-2 lg:col-span-4 xl:col-span-5"
+              className="text-grey col-span-2 lg:col-span-4 xl:col-span-4"
               responsive
             >
               {new Date(+item.created).toLocaleDateString()}
@@ -60,7 +60,7 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ ordersHistory }) => {
               ${item.price.toFixed(2)}
             </TextSmall>
             <TextSmall
-              className="text-primary col-span-2 lg:col-span-1"
+              className="text-primary col-span-2 lg:col-span-2"
               responsive
             >
               {item.status === 1 ? "Completed" : "Pending"}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Text from "@/components/Text";
-import Rotating from "public/icons/rotating-bg.svg";
+import Rotating from "public/products/budget_resi.svg";
 import { Range } from "react-range";
 import Checkbox from "public/icons/checkbox-circle-fill.svg";
 import InputNumber from "@/components/InputNumber";
@@ -53,15 +53,15 @@ const Configurator = () => {
     <div className="flex items-start justify-center">
       <Link
         href={ROUTES.BUDGET_RESIDENTIAL_PLANS}
-        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor bg-white"
+        className="hidden md:inline-block rotate-180 hover:bg-grey/5 border-[1px] p-[10px] rounded-[4px] mr-5 border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300"
       >
         <Chevron />
       </Link>
       <div className="md:max-w-[620px] flex flex-col gap-10 ">
-        <div className="bg-white p-8">
+        <div className="bg-white dark:bg-dark-300 p-8">
           <div className="flex gap-[14px] items-center">
             <div className="w-fit">
-              <Rotating />
+              <Rotating width={"46"} height={"46"} />
             </div>
             <div className="flex flex-col gap-2">
               <h3 className="font-medium text-lg leading-[18px]">
@@ -145,7 +145,7 @@ const Configurator = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white p-[30px] flex flex-col gap-[36px]">
+          <div className="bg-white dark:bg-dark-300 p-[30px] flex flex-col gap-[36px]">
             <div className="flex flex-col gap-5">
               <h4 className="text-lg leading-[18px] font-medium">
                 Plan details
@@ -175,7 +175,7 @@ const Configurator = () => {
             </div>
           </div>
 
-          <div className="bg-white p-5 gap-[14px] flex flex-col">
+          <div className="bg-white dark:bg-dark-300 p-5 gap-[14px] flex flex-col">
             {features.map((item, index) => (
               <div className="flex items-center gap-2" key={index}>
                 <Checkbox />

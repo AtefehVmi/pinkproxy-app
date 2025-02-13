@@ -39,8 +39,8 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
 
           <div className="w-full">
             <div className="py-2 lg:py-0 grid grid-cols-12 text-sm leading-none font-medium text-grey dark:text-dark-700 min-w-[600px]">
-              <p className="col-span-3">Type</p>
-              <p className="col-span-6">Date</p>
+              <p className="col-span-5 lg:col-span-3">Type</p>
+              <p className="col-span-4 lg:col-span-6">Date</p>
               <p className="col-span-2">Status</p>
               <p className="col-span-1">Amount</p>
             </div>
@@ -68,10 +68,10 @@ const TransactionsHistory: React.FC<TransactionsHistoryProps> = ({
               key={index}
               className="bg-white dark:bg-dark-300 p-5 grid grid-cols-12 min-w-[600px]"
             >
-              <div className="flex items-center gap-[14px] col-span-3">
+              <div className="flex items-center gap-[14px] col-span-5 lg:col-span-3">
                 {getName(item)}
               </div>
-              <TextSmall className="text-grey dark:text-dark-700 col-span-6">
+              <TextSmall className="text-grey dark:text-dark-700 col-span-4 lg:col-span-6">
                 {new Date(+item.created).toLocaleDateString()}
               </TextSmall>
 
