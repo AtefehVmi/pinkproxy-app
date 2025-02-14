@@ -87,9 +87,16 @@ export default function SidebarContent() {
     <div className="p-5 flex flex-col h-full">
       <ul className="flex-1 flex flex-col grow">
         {SIDEBAR_ITEMS.map((item) => {
+          const allHrefs = [
+            item.href,
+            ...(item.children?.map((child) => child.href) || []),
+          ];
+
           const isActive =
             item.href.length > 1
-              ? pathname.includes(item.href)
+              ? allHrefs.some((href) =>
+                  pathname.startsWith(href.split("/").slice(0, 2).join("/"))
+                )
               : item.href === pathname;
 
           const hasChildren = !!item.children;

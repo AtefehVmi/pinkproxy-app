@@ -1,11 +1,12 @@
 import React from "react";
 import Button from "./Button";
 import Modal from "./Modal";
-import Text from "./Text";
 import Cross from "public/icons/cross.svg";
-import Info from "public/icons/information-fill.svg";
 import TextSmall from "./TextSmall";
 import ChevronDown from "public/icons/chevron-down.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getReferralInfo } from "@/services/referrals";
 
 interface WithdrawModalProps {
   open?: boolean;
@@ -18,20 +19,27 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   setOpen,
   onClose,
 }) => {
+  const { data: referrals } = useQuery({
+    queryKey: QUERY_KEYS.REFERRAL_INFO,
+    queryFn: () => getReferralInfo(),
+  });
+
   return (
     <Modal open={open} onOpenChange={setOpen}>
       <Modal.Content>
         <div className="flex flex-col w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg leading-[18px] font-medium">Withdrawal</h3>
+            <h3 className="text-lg dark:text-dark-800 leading-[18px] font-medium">
+              Withdrawal
+            </h3>
             <button onClick={onClose}>
               <Cross className="text-grey" />
             </button>
           </div>
 
-          <div className="mt-[30px] p-[14px] flex justify-between items-center bg-active">
+          <div className="mt-[30px] p-[14px] flex justify-between items-center bg-active dark:bg-dark-500">
             <TextSmall className="text-grey">Available balance</TextSmall>
-            <TextSmall className="text-grey">24 $</TextSmall>
+            <TextSmall className="text-grey">${referrals?.balance}</TextSmall>
           </div>
 
           <div className="mt-5 flex flex-col gap-2">
@@ -74,21 +82,6 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
           </div>
 
           <div className="bg-borderColor h-[1px] w-full mt-[30px]"></div>
-
-          <div className="flex items-start gap-[10px] mt-5">
-            <Info className="min-w-5 min-h-5" />
-            <Text>
-              Description example for deposit modal page
-              <br /> example for deposit modal page
-            </Text>
-          </div>
-
-          <div className="mt-[50px] flex items-center gap-2">
-            <input type="checkbox" className="w-5 h-5 accent-primary" />
-            <p className="text-sm leading-[14px] font-medium text-grey">
-              I agree documents for deposit
-            </p>
-          </div>
 
           <div className="grid grid-cols-2 gap-[14px] mt-5">
             <Button className="!py-3 !px-[18px]" variant="primary">

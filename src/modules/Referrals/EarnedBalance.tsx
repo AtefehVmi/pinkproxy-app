@@ -44,9 +44,7 @@ const EarnedBalance = () => {
           Withdraw
         </Button>
 
-        {isOpen && (
-          <WithdrawModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
-        )}
+        <WithdrawModal open={isOpen} onClose={onClose} setOpen={setIsOpen} />
       </div>
 
       <div className="flex justify-between mx-5 lg:mx-30 mt-6 p-2 lg:p-[14px] bg-active dark:bg-dark-400">
