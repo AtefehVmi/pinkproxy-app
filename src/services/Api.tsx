@@ -62,9 +62,9 @@ export async function login(
     challenge: string | null;
     remember: boolean;
   },
-  code?: string
+  params: { code?: string }
 ): Promise<any> {
-  return await instance.post(`/auth/login${code ? `/${code}` : ""}`, payload);
+  return await instance.post(`/auth/login`, payload, { params: params });
 }
 
 export async function forgotPassword(payload: {

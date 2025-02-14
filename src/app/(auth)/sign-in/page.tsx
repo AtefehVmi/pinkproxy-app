@@ -12,6 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import useFetch from "@/hooks/useFetch";
 import { login } from "@/services/Api";
+import { toast } from "react-toastify";
 // import { Turnstile } from "@marsidev/react-turnstile";
 
 const loginSchema = z.object({
@@ -48,7 +49,11 @@ const LoginPage: React.FC = () => {
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
     try {
-      await loginFetch(data, getValues("code")).then((resp) => {
+      const params = {} as { code?: string };
+      if (isTotpRequired) {
+        params.code = getValues("code");
+      }
+      await loginFetch(data, params).then((resp) => {
         if (resp.next_step === "verify_otp") {
           return setIsTotpRequired(true);
         }
