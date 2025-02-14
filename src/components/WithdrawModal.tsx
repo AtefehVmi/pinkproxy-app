@@ -43,7 +43,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
           </div>
 
           <div className="mt-5 flex flex-col gap-2">
-            <label className="text-sm leading-[14px] font-medium text-grey">
+            <label className="text-sm leading-[14px] font-medium text-grey dark:text-dark-700">
               Amount
             </label>
             <input
@@ -54,7 +54,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
           </div>
 
           <div className="mt-5 flex flex-col gap-2">
-            <label className="text-sm leading-[14px] font-medium text-grey">
+            <label className="text-sm leading-[14px] font-medium text-grey dark:text-dark-700">
               Currency
             </label>
 
@@ -62,7 +62,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
               <input
                 type="text"
                 placeholder="Select a cryptocurrency"
-                className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4 pr-12" // Added padding for the GB text
+                className="w-full border-[1px] border-borderColor dark:border-dark-300 rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4 pr-12" // Added padding for the GB text
               />
               <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">
                 <ChevronDown />
@@ -71,13 +71,13 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
           </div>
 
           <div className="mt-5 flex flex-col gap-2">
-            <label className="text-sm leading-[14px] font-medium text-grey">
+            <label className="text-sm leading-[14px] font-medium text-grey dark:text-dark-700">
               Address
             </label>
             <input
               type="text"
-              placeholder="Enter address for recieve"
-              className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4"
+              placeholder="Enter receiving address"
+              className="w-full border-[1px] border-borderColor dark:border-dark-300 rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4"
             />
           </div>
 
