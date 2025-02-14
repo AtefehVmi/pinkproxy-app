@@ -23,7 +23,7 @@ const registerSchema = z
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z.string().min(6),
     // challenge: z.string().nonempty("Captcha is required"),
-    referral: z.string().nullable(),
+    referral: z.string().nullable().optional(),
   })
   .refine((val) => val.password === val.confirmPassword, {
     message: "Passwords must match",
@@ -39,6 +39,7 @@ const RegisterPage: React.FC = () => {
     handleSubmit,
     trigger,
     setValue,
+    register,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
@@ -91,7 +92,7 @@ const RegisterPage: React.FC = () => {
               allocateSpaceForDescription
               fullWidth
               label="First Name"
-              name="firstName"
+              {...register("firstName")}
               placeholder="first name"
               value={values.firstName}
               onChange={({ target: { value } }) => {
@@ -106,7 +107,7 @@ const RegisterPage: React.FC = () => {
               allocateSpaceForDescription
               fullWidth
               label="Last Name"
-              name="lastName"
+              {...register("lastName")}
               placeholder="last name"
               value={values.lastName}
               onChange={({ target: { value } }) => {
@@ -122,9 +123,9 @@ const RegisterPage: React.FC = () => {
             allocateSpaceForDescription
             fullWidth
             label="Email"
-            name="email"
             placeholder="Enter your email address"
             value={values.email}
+            {...register("email")}
             onChange={({ target: { value } }) => {
               setValue("email", value);
               trigger("email");
@@ -138,7 +139,7 @@ const RegisterPage: React.FC = () => {
             label="Password"
             placeholder="Enter your password"
             type="password"
-            name="password"
+            {...register("password")}
             value={values.password}
             onChange={({ target: { value } }) => {
               setValue("password", value);
@@ -153,7 +154,7 @@ const RegisterPage: React.FC = () => {
             label="Confirm Password"
             placeholder="Confirm your password"
             type="password"
-            name="confirmPassword"
+            {...register("confirmPassword")}
             value={values.confirmPassword}
             onChange={({ target: { value } }) => {
               setValue("confirmPassword", value);
@@ -173,7 +174,14 @@ const RegisterPage: React.FC = () => {
               htmlFor="terms"
               className="text-grey dark:text-dark-700 text-sm font-medium ml-2"
             >
-              By signing up i agree to digiproxy&apos;s terms of service
+              By pressing continue I agree to{" "}
+              <Link href={"https://digiproxy.cc/terms-of-service"}>
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link href={"https://digiproxy.cc/privacy-polict"}>
+                Privacy Policy
+              </Link>
             </label>
           </div>
         </div>
