@@ -37,7 +37,6 @@ const AdvancedOrdersTable: React.FC<OrdersTableProps> = ({ orders }) => {
   };
 
   useEffect(() => {
-    console.log(activeNote);
     if (activeNote) {
       onOpen();
     }

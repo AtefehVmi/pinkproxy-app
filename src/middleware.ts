@@ -25,8 +25,6 @@ export async function middleware(request: NextRequest) {
 
   const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
 
-  console.log(`${pathname}, ${isPublicRoute}, ${isProtectedRoute}`);
-
   const hasCookie = (await cookies()).get("DigiSessionId");
 
   // redirect from login to dashboard if user authenticated

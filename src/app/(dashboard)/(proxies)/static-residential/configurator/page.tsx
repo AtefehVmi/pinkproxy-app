@@ -72,7 +72,7 @@ const Configurator = () => {
   const { data, isLoading } = useQuery({
     queryKey: [
       ...QUERY_KEYS.ESTIMATE(
-        ProductIdEnum.IPV6_DATACENTER,
+        ProductIdEnum.STATIC_RESIDENTIAL,
         1,
         getValues("planId")
       ),
@@ -82,7 +82,7 @@ const Configurator = () => {
     ],
     queryFn: () =>
       estimatePrice({
-        product: { id: ProductIdEnum.IPV6_DATACENTER },
+        product: { id: ProductIdEnum.STATIC_RESIDENTIAL },
         plan: {
           id: getValues("planId"),
           quantity: getValues("quantity"),
