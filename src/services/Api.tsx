@@ -55,13 +55,16 @@ instance.interceptors.response.use(
 
 // Auth -----------------------------------------------------------------------------------------
 
-export async function login(payload: {
-  email: string;
-  password: string;
-  challenge: string | null;
-  remember: boolean;
-}): Promise<any> {
-  return await instance.post(`/auth/login`, payload);
+export async function login(
+  payload: {
+    email: string;
+    password: string;
+    challenge: string | null;
+    remember: boolean;
+  },
+  code?: string
+): Promise<any> {
+  return await instance.post(`/auth/login${code ? `/${code}` : ""}`, payload);
 }
 
 export async function forgotPassword(payload: {

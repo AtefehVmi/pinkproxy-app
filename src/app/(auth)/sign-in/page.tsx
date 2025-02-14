@@ -30,6 +30,7 @@ const LoginPage: React.FC = () => {
     watch,
     handleSubmit,
     register,
+    getValues,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -47,7 +48,7 @@ const LoginPage: React.FC = () => {
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
     try {
-      await loginFetch(data).then((resp) => {
+      await loginFetch(data, getValues("code")).then((resp) => {
         if (resp.next_step === "verify_otp") {
           return setIsTotpRequired(true);
         }
