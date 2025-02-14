@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getOrders } from "@/services/user";
 import { useSearchParams } from "next/navigation";
 import FiltersCard from "../Shared/FiltersCard";
+import Pagination from "@/components/Pagination/Pagination";
 
 const OrdersTable = ({ productId }: { productId: ProductIdEnum }) => {
   const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
@@ -41,6 +42,11 @@ const OrdersTable = ({ productId }: { productId: ProductIdEnum }) => {
     <div className="grid grid-cols-7 gap-5 mt-10">
       <div className="order-2 lg:order-1 col-span-7 lg:col-span-5">
         <AdvancedOrdersTable orders={filteredOrders} />
+        <Pagination
+          limit={limit}
+          offset={offset}
+          isDataAvailable={filteredOrders?.length >= limit}
+        />
       </div>
 
       <FiltersCard />

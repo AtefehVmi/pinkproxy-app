@@ -172,9 +172,8 @@ const Pagination: React.FC<PaginationProps> = ({
           className="px-3"
           onClick={() => handlePageChange(currentOffset + currentLimit)}
           disabled={
-            isDataAvailable &&
-            !!totalCount &&
-            currentOffset + currentLimit >= totalCount
+            !isDataAvailable ||
+            (!!totalCount && currentOffset + currentLimit >= totalCount)
           }
         >
           <NextIcon />

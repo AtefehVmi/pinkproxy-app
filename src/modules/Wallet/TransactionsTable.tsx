@@ -8,6 +8,7 @@ import { getTransactions } from "@/services/user";
 import { Transaction } from "@/services/user/models";
 import FiltersCard from "../Shared/FiltersCard";
 import { useSearchParams } from "next/navigation";
+import Pagination from "@/components/Pagination/Pagination";
 
 const TransactionsTable = () => {
   const [filteredOrders, setFilteredOrders] = useState<Transaction[]>([]);
@@ -46,6 +47,11 @@ const TransactionsTable = () => {
     <div className="grid grid-cols-7 gap-5">
       <div className="col-span-7 lg:col-span-5">
         <TransactionsHistory balanceHistory={filteredOrders ?? []} />
+        <Pagination
+          limit={limit}
+          offset={offset}
+          isDataAvailable={filteredOrders?.length >= limit}
+        />
       </div>
 
       <FiltersCard />

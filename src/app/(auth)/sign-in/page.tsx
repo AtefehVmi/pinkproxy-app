@@ -35,7 +35,7 @@ const LoginPage: React.FC = () => {
     resolver: zodResolver(loginSchema),
   });
 
-  const { fetch: loginFetch } = useFetch(login, false, {
+  const { fetch: loginFetch, loading } = useFetch(login, false, {
     toastOnError: true,
   });
 
@@ -132,7 +132,12 @@ const LoginPage: React.FC = () => {
           />
         </div> */}
         <div className="flex flex-col gap-2">
-          <Button type="submit" variant="primary" className="w-full !py-3.5">
+          <Button
+            type="submit"
+            variant="primary"
+            className="w-full !py-3.5"
+            loading={loading}
+          >
             Login
           </Button>
           <Link

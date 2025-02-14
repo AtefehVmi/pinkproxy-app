@@ -104,7 +104,7 @@ const ActiveProxy = () => {
           </div>
 
           <div className="flex items-end">
-            <p className="text-xl leading-5 font-medium">$2.00</p>
+            <p className="text-xl leading-5 font-medium">$4.00</p>
             <p className="text-sm leading-[14px] font-semibold text-grey">
               /Week
             </p>

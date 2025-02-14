@@ -12,7 +12,7 @@ import { useSearchParams } from "next/navigation";
 import Pagination from "@/components/Pagination/Pagination";
 
 const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
-  const [filteredOrders, setFilteredOrders] = useState<Order[]>();
+  const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
 
   const params = useSearchParams();
   const startDate = params.get("startDate");
@@ -45,7 +45,7 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
         <Pagination
           limit={limit}
           offset={offset}
-          isDataAvailable={filteredOrders?.length === 0}
+          isDataAvailable={filteredOrders?.length >= limit}
         />
       </div>
 
