@@ -8,7 +8,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: {
     template: "%s | DigiProxy Dashboard",
-    default: "Dashboard",
+    default: "DigiProxy Dashboard",
   },
 };
 
