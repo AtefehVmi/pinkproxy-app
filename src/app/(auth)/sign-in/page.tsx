@@ -82,7 +82,7 @@ const LoginPage: React.FC = () => {
     <div className="w-full">
       <p className="mb-8 text-2xl font-semibold">Login</p>
       <Button className="w-full" onClick={loginGoogle}>
-        <GoogleIcon className="h-4 w-4 all-descendant:fill-white" />
+        <GoogleIcon className="h-4 w-4 all-descendant:fill-white text-white dark:text-black" />
         Login with Google
       </Button>
       <div className="flex w-full items-center justify-center gap-4 mt-5">
