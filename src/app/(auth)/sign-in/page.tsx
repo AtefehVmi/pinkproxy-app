@@ -11,7 +11,8 @@ import { ROUTES } from "@/constants/routes";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import useFetch from "@/hooks/useFetch";
-import { login } from "@/services/Api";
+import { login, loginWithGoogle } from "@/services/Api";
+import GoogleIcon from "public/icons/google.svg";
 // import { Turnstile } from "@marsidev/react-turnstile";
 
 const loginSchema = z.object({
@@ -41,6 +42,12 @@ const LoginPage: React.FC = () => {
   });
 
   const router = useRouter();
+
+  const loginGoogle = () => {
+    loginWithGoogle().then((res) => {
+      window.location.href = res.url;
+    });
+  };
 
   // const updateCaptcha = (token: string) => {
   //   setValue("challenge", token, { shouldValidate: true });
@@ -74,6 +81,15 @@ const LoginPage: React.FC = () => {
   return (
     <div className="w-full">
       <p className="mb-8 text-2xl font-semibold">Login</p>
+      <Button className="w-full" onClick={loginGoogle}>
+        <GoogleIcon className="h-4 w-4 all-descendant:fill-white" />
+        Login with Google
+      </Button>
+      <div className="flex w-full items-center justify-center gap-4 mt-5">
+        <div className="h-[1px] w-full border-t-2 border-solid border-black/5 dark:border-white/[0.15]" />
+        <span>OR</span>
+        <div className="h-[1px] w-full border-t-2 border-solid border-black/5 dark:border-white/[0.15]" />
+      </div>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="w-full flex flex-col gap-6"

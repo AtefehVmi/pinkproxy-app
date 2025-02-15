@@ -67,6 +67,10 @@ export async function login(
   return await instance.post(`/auth/login`, payload, { params: params });
 }
 
+export async function loginWithGoogle(): Promise<any> {
+  return await instance.get(`/auth/google`);
+}
+
 export async function forgotPassword(payload: {
   email: string;
   challenge: string | null;
