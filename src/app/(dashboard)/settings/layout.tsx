@@ -7,7 +7,6 @@ const options = [
   { label: "Notifications", value: "notifications" },
   { label: "Auto renewal", value: "auto-renewal" },
   { label: "API", value: "api" },
-  { label: "Documentation", value: "documentation" },
 ];
 
 const SettingsLayout: React.FC<{ children?: React.ReactNode }> = ({
