@@ -88,7 +88,7 @@ const Configurator = () => {
                 }
                 if (value) {
                   setGigRange([value]);
-                } else setGigRange([1]);
+                } else setGigRange([0]);
               }}
               endAdornment={
                 <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">
@@ -101,7 +101,13 @@ const Configurator = () => {
               <div className="w-full h-auto">
                 <Range
                   onChange={onChangeGig}
-                  values={gigRange[0] > 1000 ? [1000] : gigRange}
+                  values={
+                    gigRange[0] > 1000
+                      ? [1000]
+                      : gigRange[0] < 1
+                      ? [1]
+                      : gigRange
+                  }
                   min={1}
                   max={1000}
                   renderTrack={({ props, children }) => {
@@ -159,7 +165,9 @@ const Configurator = () => {
                 ) : (
                   <>
                     <p className="text-[28px] leading-7 font-medium">
-                      ${((prices?.final ?? 0) / gigRange[0]).toFixed(2)}
+                      {isNaN(+gigRange[0]) || gigRange[0] === 0
+                        ? "Enter a Value"
+                        : `${((prices?.final ?? 0) / gigRange[0]).toFixed(2)}`}
                     </p>
                     <p className="text-lg leading-[18px] font-medium text-grey">
                       /GB
