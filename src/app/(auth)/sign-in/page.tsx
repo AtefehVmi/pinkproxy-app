@@ -164,7 +164,7 @@ const LoginPage: React.FC = () => {
             type="submit"
             variant="primary"
             className="w-full !py-3.5"
-            loading={loading || !values.challenge}
+            loading={loading}
           >
             Login
           </Button>

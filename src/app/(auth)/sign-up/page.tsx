@@ -206,12 +206,7 @@ const RegisterPage: React.FC = () => {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Button
-            loading={!values.challenge}
-            type="submit"
-            variant="primary"
-            className="w-full !py-3.5"
-          >
+          <Button type="submit" variant="primary" className="w-full !py-3.5">
             Continue
           </Button>
           <Link
