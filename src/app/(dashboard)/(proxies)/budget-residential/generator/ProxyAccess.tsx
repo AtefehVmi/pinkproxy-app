@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useFetch from "@/hooks/useFetch";
 import TabMenu from "@/components/TabMenu";
 import Autocomplete from "@/components/Autocomplete";
@@ -70,6 +70,7 @@ export default function ProxyAccess({
   const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const handleChange = (newParams: Partial<typeof settings>) => {
     setSettings((prev) => ({ ...prev, ...newParams }));
@@ -176,7 +177,7 @@ export default function ProxyAccess({
   };
 
   const handleGenerate = () => {
-    const query = new URLSearchParams();
+    const query = new URLSearchParams(searchParams);
     Object.entries(settings).forEach(([key, value]) => {
       if (value) query.set(key, value.toString());
     });
