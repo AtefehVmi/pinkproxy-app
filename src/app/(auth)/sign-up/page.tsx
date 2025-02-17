@@ -13,16 +13,17 @@ import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
 import { registerUser } from "@/services/Api";
 import Cookies from "js-cookie";
-// import { Turnstile } from "@marsidev/react-turnstile";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useTheme } from "next-themes";
 
 const registerSchema = z
   .object({
-    firstName: z.string(),
-    lastName: z.string(),
+    firstName: z.string().nonempty(),
+    lastName: z.string().nonempty(),
     email: z.string().email("Invalid email address"),
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z.string().min(6),
-    // challenge: z.string().nonempty("Captcha is required"),
+    challenge: z.string().nonempty("Captcha is required"),
     referral: z.string().nullable().optional(),
   })
   .refine((val) => val.password === val.confirmPassword, {
@@ -57,12 +58,21 @@ const RegisterPage: React.FC = () => {
   });
 
   const router = useRouter();
+  const { theme } = useTheme();
 
-  // const updateCaptcha = (token: string) => {
-  //   setValue("challenge", token, { shouldValidate: true });
-  // };
+  const updateCaptcha = (token: string) => {
+    setValue("challenge", token, { shouldValidate: true });
+  };
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
+    if (!checked) {
+      return toast.error(
+        "You must agree with terms of service and privacy policy."
+      );
+    }
+    if (!values.challenge) {
+      return toast.error("Captcha was not solved, please refresh the page.");
+    }
     try {
       await registerFetch(data);
       localStorage.setItem("email", data.email);
@@ -91,9 +101,9 @@ const RegisterPage: React.FC = () => {
               description={errors.firstName?.message}
               allocateSpaceForDescription
               fullWidth
-              label="First Name"
+              label="First Name*"
               {...register("firstName")}
-              placeholder="first name"
+              placeholder="First name"
               value={values.firstName}
               onChange={({ target: { value } }) => {
                 setValue("firstName", value);
@@ -106,9 +116,9 @@ const RegisterPage: React.FC = () => {
               description={errors.lastName?.message}
               allocateSpaceForDescription
               fullWidth
-              label="Last Name"
+              label="Last Name*"
               {...register("lastName")}
-              placeholder="last name"
+              placeholder="Last name"
               value={values.lastName}
               onChange={({ target: { value } }) => {
                 setValue("lastName", value);
@@ -186,18 +196,18 @@ const RegisterPage: React.FC = () => {
           </div>
         </div>
 
-        {/* <div className="flex justify-center w-full">
+        <div className="flex justify-center w-full">
           <Turnstile
             siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY!}
             options={{
-              theme: "light",
+              theme: (theme ?? "dark") as "light" | "dark",
             }}
             onSuccess={updateCaptcha}
           />
-        </div> */}
+        </div>
         <div className="flex flex-col gap-2">
           <Button
-            // disabled={!checked}
+            loading={!values.challenge}
             type="submit"
             variant="primary"
             className="w-full !py-3.5"
