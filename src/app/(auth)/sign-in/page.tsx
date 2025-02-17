@@ -13,14 +13,14 @@ import { z } from "zod";
 import useFetch from "@/hooks/useFetch";
 import { login, loginWithGoogle } from "@/services/Api";
 import GoogleIcon from "public/icons/google.svg";
-import { Turnstile } from "@marsidev/react-turnstile";
-import { useTheme } from "next-themes";
-import { toast } from "react-toastify";
+// import { Turnstile } from "@marsidev/react-turnstile";
+// import { useTheme } from "next-themes";
+// import { toast } from "react-toastify";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().nonempty("Password is Required!"),
-  challenge: z.string().nonempty("Captcha is required"),
+  // challenge: z.string().nonempty("Captcha is required"),
   remember: z.boolean().default(false),
   code: z.string().optional(),
 });
@@ -34,7 +34,7 @@ const LoginPage: React.FC = () => {
     handleSubmit,
     register,
     getValues,
-    setValue,
+    // setValue,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -45,7 +45,7 @@ const LoginPage: React.FC = () => {
   });
 
   const router = useRouter();
-  const { theme } = useTheme();
+  // const { theme } = useTheme();
 
   const loginGoogle = () => {
     loginWithGoogle().then((res) => {
@@ -53,14 +53,14 @@ const LoginPage: React.FC = () => {
     });
   };
 
-  const updateCaptcha = (token: string) => {
-    setValue("challenge", token, { shouldValidate: true });
-  };
+  // const updateCaptcha = (token: string) => {
+  //   setValue("challenge", token, { shouldValidate: true });
+  // };
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
-    if (!values.challenge) {
-      return toast.error("Captcha was not solved, please refresh the page.");
-    }
+    // if (!values.challenge) {
+    //   return toast.error("Captcha was not solved, please refresh the page.");
+    // }
     try {
       const params = {} as { code?: string };
       if (isTotpRequired) {
@@ -151,13 +151,13 @@ const LoginPage: React.FC = () => {
         <div className="w-full bg-borderColor h-[1px]" />
 
         <div className="flex justify-center w-full">
-          <Turnstile
+          {/* <Turnstile
             siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY!}
             options={{
               theme: (theme ?? "dark") as "light" | "dark",
             }}
             onSuccess={updateCaptcha}
-          />
+          /> */}
         </div>
         <div className="flex flex-col gap-2">
           <Button
