@@ -55,7 +55,10 @@ const EditPasswordField = () => {
 
   const onSubmit: SubmitHandler<SubmitChangePassword> = async (data) => {
     try {
-      await changePasswordFetch(data);
+      await changePasswordFetch({
+        currentPassword: data.currentPassword,
+        password: data.newPassword,
+      });
       handleClose();
       toast.success("Password successfully changed");
     } catch (error) {

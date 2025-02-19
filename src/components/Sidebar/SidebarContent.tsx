@@ -20,6 +20,7 @@ import SupportIcon from "public/icons/message-fill.svg";
 import cn from "@/utils/cn";
 import useDisclosure from "@/hooks/useDisclosure";
 import SuggestionModal from "../SuggestionModal";
+import { ROUTES } from "@/constants/routes";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", icon: HomeIcon, href: "/" },
@@ -226,7 +227,7 @@ export default function SidebarContent() {
             if (window.$crisp) {
               window.$crisp.push(["do", "chat:open"]);
             } else {
-              router.push("https://discord.gg/digiproxy");
+              router.push(ROUTES.DISCORD);
             }
           }}
         >

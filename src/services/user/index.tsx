@@ -39,10 +39,11 @@ export async function getTransactionsChart(): Promise<Array<OrdersAggregate>> {
 export async function getOrders(
   active: boolean = true,
   count: string | number = 10,
-  current: string | number = 0
+  current: string | number = 0,
+  product?: number
 ): Promise<Array<Order>> {
   return await instance.get("/accounts/orders", {
-    params: { active, count: count ?? 10, current: current ?? 0 },
+    params: { active, count: count ?? 10, current: current ?? 0, product },
   });
 }
 
@@ -68,6 +69,7 @@ export async function changePassword(payload: {
   lastName?: string;
   email?: string;
   tfa?: boolean;
+  currentPassword?: string;
   password?: string;
   id?: string | number;
 }): Promise<any> {

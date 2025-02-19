@@ -22,7 +22,7 @@ const TransactionsTable = ({ product }: { product: ProductIdEnum }) => {
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
   const { data } = useQuery({
-    queryKey: [...QUERY_KEYS.TRANSACTIONS, limit, offset],
+    queryKey: [...QUERY_KEYS.ORDERS, limit, offset, product],
     queryFn: () => getOrders(false, limit, offset),
     select: (data) =>
       data.filter(

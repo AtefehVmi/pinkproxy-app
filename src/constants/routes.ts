@@ -28,4 +28,5 @@ export const ROUTES = {
 
   //
   TELEGRAM: "https://t.me/handsomewife",
+  DISCORD: "https://discord.gg/ETJVjjAJ6Q",
 };

@@ -11,8 +11,8 @@ import ChevronRightIcon from "public/icons/chevron-right.svg";
 
 const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
   const { data, isLoading } = useQuery({
-    queryKey: QUERY_KEYS.ORDERS,
-    queryFn: () => getOrders(),
+    queryKey: [...QUERY_KEYS.ORDERS, productId],
+    queryFn: () => getOrders(false, 1000, 0),
     select: (data) =>
       data.filter((order) =>
         productId ? order.product.id === productId : true

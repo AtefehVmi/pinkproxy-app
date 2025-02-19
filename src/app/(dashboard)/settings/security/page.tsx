@@ -89,7 +89,7 @@ const Security = () => {
               onClick={handleConnect2FA}
               loading={loading}
             >
-              Connect
+              {user.tfa && user.tfaType !== "mail" ? "Connected" : "Connect"}
             </Button>
           </div>
 
