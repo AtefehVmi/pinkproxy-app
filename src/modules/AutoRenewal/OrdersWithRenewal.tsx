@@ -20,7 +20,7 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
 
   const { data, isLoading, refetch } = useQuery({
     queryKey: [...QUERY_KEYS.ORDERS, ProductIdEnum.DATACENTER],
-    queryFn: () => getOrders(false, 10, 0),
+    queryFn: () => getOrders(false, 50, 0),
     select: (data) =>
       data.filter(
         (order) =>
@@ -109,7 +109,7 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
                 </div>
 
                 <div className="col-span-1">
-                  <TextSmall>{item.price}</TextSmall>
+                  <TextSmall>${item.price.toFixed(2)}</TextSmall>
                   <p className="text-sm leading-none font-medium text-grey mt-2.5">
                     Price
                   </p>
@@ -138,12 +138,12 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
                 )}
               >
                 <div className="flex gap-2">
-                  <TextSmall className="text-grey">Renewal period:</TextSmall>
-                  <TextSmall>3 Month</TextSmall>
+                  <TextSmall className="text-grey">Plan name:</TextSmall>
+                  <TextSmall>{item.product.name}</TextSmall>
                 </div>
                 <div className="flex gap-2">
                   <TextSmall className="text-grey">Price:</TextSmall>
-                  <TextSmall>200$ / 3 Month</TextSmall>
+                  <TextSmall>${item.price.toFixed(2)}</TextSmall>
                 </div>
               </div>
             </div>
