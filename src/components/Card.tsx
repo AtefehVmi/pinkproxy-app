@@ -1,0 +1,18 @@
+import cn from "@/utils/cn";
+import React from "react";
+
+const Card = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  return (
+    <div className={cn("bg-white dark:bg-dark-300 p-6", className)}>
+      {children}
+    </div>
+  );
+};
+
+export default Card;
