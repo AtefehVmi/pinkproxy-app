@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import InfoIcon from "public/icons/information-fill.svg";
 import DeleteIcon from "public/icons/delete-bin-icon.svg";
 import { useSearchParams } from "next/navigation";
+import { disableAutoRenewal, enableAutoRenewal } from "@/services/autoRenewal";
 
 const OrdersWithRenewal = ({ className }: { className?: string }) => {
   const params = useSearchParams();
@@ -17,7 +18,7 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
   const endDate = params.get("endDate");
   const status = params.get("status") ?? 1;
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: [...QUERY_KEYS.ORDERS, ProductIdEnum.DATACENTER],
     queryFn: () => getOrders(false, 10, 0),
     select: (data) =>
@@ -30,13 +31,26 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
       ),
   });
 
+  const handleToggle = async (newState: boolean, orderId: number) => {
+    try {
+      if (newState) {
+        await enableAutoRenewal(orderId);
+      } else {
+        await disableAutoRenewal(orderId);
+      }
+      await refetch();
+    } catch (error) {
+      console.error("Failed to update auto-renewal:", error);
+    }
+  };
+
   return (
     <div className={cn(className)}>
       <p className="text-lg leading-none font-medium">
         Orders with renewal <span className="text-grey">({data?.length})</span>
       </p>
 
-      <div className="flex flex-col gap-5 mt-5">
+      <div className="flex flex-col gap-5 mt-5 xl:overflow-visible overflow-x-auto items-stretch">
         {!isLoading && !(data && data.length) && (
           <div
             className={cn(
@@ -108,8 +122,11 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
                   </p>
                 </div>
 
-                <div className="col-span-2 flex items-center justify-end gap-5">
-                  <ToggleBox checked />
+                <div className="col-span-2 flex items-center justify-end gap-5 overflow-hidden">
+                  <ToggleBox
+                    checked={item.isAutorenewEnabled}
+                    onChange={(newState) => handleToggle(newState, item.id)}
+                  />
                   <DeleteIcon className="cursor-pointer" />
                 </div>
               </div>

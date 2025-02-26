@@ -1,9 +1,9 @@
 import { instance } from "../Api";
 
-export async function enableAutoRenewal() {
-  return await instance.post("/payments/autorenewal/enable/:id", {});
+export async function enableAutoRenewal(id: number) {
+  return await instance.post(`/payments/autorenewal/enable/${id}`);
 }
 
-export async function disableAutoRenewal() {
-  return await instance.post("/payments/autorenewal/disable/:id", {});
+export async function disableAutoRenewal(id: number) {
+  return await instance.post(`/payments/autorenewal/disable/${id}`, {});
 }
