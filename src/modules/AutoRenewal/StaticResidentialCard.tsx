@@ -16,7 +16,7 @@ const StaticResidentialCard = ({ className }: { className?: string }) => {
             <p className="text-lg leading-none font-medium">
               Static Residential
             </p>
-            <p className="mt-2 text-sm leading-none text-grey">
+            <p className="mt-2 text-sm leading-none text-grey dark:text-dark-700">
               Active IPS: 20
             </p>
           </div>
@@ -24,7 +24,7 @@ const StaticResidentialCard = ({ className }: { className?: string }) => {
         <Button variant="tertiary">Disable all</Button>
       </div>
 
-      <div className="h-px w-full bg-borderColor mt-7"></div>
+      <div className="h-px w-full bg-borderColor dark:bg-dark-500 mt-7"></div>
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mt-7">
         <div className="mb-3 md:mb-0">

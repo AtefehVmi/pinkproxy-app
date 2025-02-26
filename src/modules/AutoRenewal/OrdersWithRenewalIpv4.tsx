@@ -47,7 +47,8 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
   return (
     <div className={cn(className)}>
       <p className="text-lg leading-none font-medium">
-        Orders with renewal <span className="text-grey">({data?.length})</span>
+        Orders with renewal{" "}
+        <span className="text-grey dark:text-dark-700">({data?.length})</span>
       </p>
 
       <div className="flex flex-col gap-5 mt-5 xl:overflow-visible overflow-x-auto items-stretch">
@@ -55,7 +56,7 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
           <div
             className={cn(
               "bg-white dark:bg-dark-300 p-5 lg:text-base",
-              "border border-borderColor"
+              "border border-borderColor dark:border-dark-500"
             )}
           >
             No Orders to show
@@ -65,7 +66,7 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
           <div
             className={cn(
               "bg-white dark:bg-dark-300 p-5 lg:text-base",
-              "border border-borderColor"
+              "border border-borderColor dark:border-dark-500"
             )}
           >
             Loading...
@@ -77,7 +78,7 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
               <div
                 className={cn(
                   "bg-white dark:bg-dark-300 p-5 lg:text-base grid grid-cols-12 items-center",
-                  "border border-borderColor xl:overflow-visible overflow-x-auto items-stretch min-w-[700px]"
+                  "border border-borderColor dark:border-dark-500 xl:overflow-visible overflow-x-auto items-stretch min-w-[700px]"
                 )}
               >
                 <div className="col-span-3">
@@ -98,28 +99,28 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
                       ? "Pending..."
                       : new Date(+item.expire).toDateString()}
                   </TextSmall>
-                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                  <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-2.5">
                     Expire
                   </p>
                 </div>
 
                 <div className="col-span-1">
                   <TextSmall>{item.id}</TextSmall>
-                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                  <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-2.5">
                     ID
                   </p>
                 </div>
 
                 <div className="col-span-1">
                   <TextSmall>${item.price.toFixed(2)}</TextSmall>
-                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                  <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-2.5">
                     Price
                   </p>
                 </div>
 
                 <div className="col-span-2">
                   <TextSmall>{item.product.plan.quantity}</TextSmall>
-                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                  <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-2.5">
                     Quantity
                   </p>
                 </div>
@@ -135,18 +136,22 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
 
               <div
                 className={cn(
-                  "bg-tertiary px-5 py-4",
+                  "bg-tertiary dark:bg-dark-600 px-5 py-4",
                   "flex items-center justify-between min-w-[700px]"
                 )}
               >
                 <div className="flex gap-2">
-                  <TextSmall className="text-grey">Plan name:</TextSmall>
+                  <TextSmall className="text-grey dark:text-dark-700">
+                    Plan name:
+                  </TextSmall>
                   <TextSmall>
                     Datacenter {item.product.plan.productType}
                   </TextSmall>
                 </div>
                 <div className="flex gap-2">
-                  <TextSmall className="text-grey">Price:</TextSmall>
+                  <TextSmall className="text-grey dark:text-dark-700">
+                    Price:
+                  </TextSmall>
                   <TextSmall>${item.price.toFixed(2)}</TextSmall>
                 </div>
               </div>
