@@ -12,7 +12,7 @@ import DeleteIcon from "public/icons/delete-bin-icon.svg";
 import { useSearchParams } from "next/navigation";
 import { disableAutoRenewal, enableAutoRenewal } from "@/services/autoRenewal";
 
-const OrdersWithRenewal = ({ className }: { className?: string }) => {
+const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
   const params = useSearchParams();
   const startDate = params.get("startDate");
   const endDate = params.get("endDate");
@@ -30,6 +30,8 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
           (!endDate || new Date(+order.created) <= new Date(endDate))
       ),
   });
+
+  console.log(data);
 
   const handleToggle = async (newState: boolean, orderId: number) => {
     try {
@@ -82,7 +84,9 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
               >
                 <div className="col-span-3">
                   <div className="flex items-center gap-1.5">
-                    <TextSmall>{item.product.name}</TextSmall>
+                    <TextSmall>
+                      Datacenter {item.product.plan.productType}
+                    </TextSmall>
                     <InfoIcon className="cursor-pointer" />
                   </div>
                   <p className="text-sm leading-none font-medium text-primary mt-2.5">
@@ -139,7 +143,9 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
               >
                 <div className="flex gap-2">
                   <TextSmall className="text-grey">Plan name:</TextSmall>
-                  <TextSmall>{item.product.name}</TextSmall>
+                  <TextSmall>
+                    Datacenter {item.product.plan.productType}
+                  </TextSmall>
                 </div>
                 <div className="flex gap-2">
                   <TextSmall className="text-grey">Price:</TextSmall>
@@ -152,4 +158,4 @@ const OrdersWithRenewal = ({ className }: { className?: string }) => {
     </div>
   );
 };
-export default OrdersWithRenewal;
+export default OrdersWithRenewalIpv4;

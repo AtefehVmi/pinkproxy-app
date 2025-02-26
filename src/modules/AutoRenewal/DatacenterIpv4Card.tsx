@@ -4,7 +4,7 @@ import Text from "@/components/Text";
 import cn from "@/utils/cn";
 import DatacenterIcon from "public/products/datacenter.svg";
 import AddIcon from "public/icons/add-circle-line.svg";
-import OrdersWithRenewal from "./OrdersWithRenewal";
+import OrdersWithRenewalIpv4 from "./OrdersWithRenewalIpv4";
 
 const DatacenterIpv4Card = ({ className }: { className?: string }) => {
   return (
@@ -38,7 +38,7 @@ const DatacenterIpv4Card = ({ className }: { className?: string }) => {
         </Button>
       </div>
 
-      <OrdersWithRenewal className="mt-10" />
+      <OrdersWithRenewalIpv4 className="mt-10" />
     </Card>
   );
 };
