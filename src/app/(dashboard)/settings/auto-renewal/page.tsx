@@ -4,6 +4,7 @@ import BudgetResidentialCard from "@/modules/AutoRenewal/BudgetResidentialCard";
 import DatacenterIpv4Card from "@/modules/AutoRenewal/DatacenterIpv4Card";
 import DatacenterIpv6Card from "@/modules/AutoRenewal/DatacenterIpv6Card";
 import ResidentialCard from "@/modules/AutoRenewal/ResidentialCard";
+import StaticResidentialCard from "@/modules/AutoRenewal/StaticResidentialCard";
 import TotalOrders from "@/modules/AutoRenewal/TotalOrders";
 
 const AutoRenewal = () => {
@@ -24,6 +25,7 @@ const AutoRenewal = () => {
       <BudgetResidentialCard className="mt-5" />
       <DatacenterIpv4Card className="mt-5" />
       <DatacenterIpv6Card className="mt-5" />
+      <StaticResidentialCard className="mt-5" />
     </div>
   );
 };

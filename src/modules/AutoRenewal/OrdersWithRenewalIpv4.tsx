@@ -31,8 +31,6 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
       ),
   });
 
-  console.log(data);
-
   const handleToggle = async (newState: boolean, orderId: number) => {
     try {
       if (newState) {
