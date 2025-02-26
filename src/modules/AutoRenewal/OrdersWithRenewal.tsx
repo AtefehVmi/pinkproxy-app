@@ -1,0 +1,138 @@
+"use client";
+
+import TextSmall from "@/components/TextSmall";
+import ToggleBox from "@/components/ToggleBox";
+import { ProductIdEnum } from "@/constants/enums";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getOrders } from "@/services/user";
+import cn from "@/utils/cn";
+import { useQuery } from "@tanstack/react-query";
+import InfoIcon from "public/icons/information-fill.svg";
+import DeleteIcon from "public/icons/delete-bin-icon.svg";
+import { useSearchParams } from "next/navigation";
+
+const OrdersWithRenewal = ({ className }: { className?: string }) => {
+  const params = useSearchParams();
+  const startDate = params.get("startDate");
+  const endDate = params.get("endDate");
+  const status = params.get("status") ?? 1;
+
+  const { data, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.ORDERS, ProductIdEnum.DATACENTER],
+    queryFn: () => getOrders(false, 10, 0),
+    select: (data) =>
+      data.filter(
+        (order) =>
+          order.product.id === ProductIdEnum.DATACENTER &&
+          (!status || order.status === +status) &&
+          (!startDate || new Date(+order.created) >= new Date(startDate)) &&
+          (!endDate || new Date(+order.created) <= new Date(endDate))
+      ),
+  });
+
+  return (
+    <div className={cn(className)}>
+      <p className="text-lg leading-none font-medium">
+        Orders with renewal <span className="text-grey">({data?.length})</span>
+      </p>
+
+      <div className="flex flex-col gap-5 mt-5">
+        {!isLoading && !(data && data.length) && (
+          <div
+            className={cn(
+              "bg-white dark:bg-dark-300 p-5 lg:text-base",
+              "border border-borderColor"
+            )}
+          >
+            No Orders to show
+          </div>
+        )}
+        {isLoading && (
+          <div
+            className={cn(
+              "bg-white dark:bg-dark-300 p-5 lg:text-base",
+              "border border-borderColor"
+            )}
+          >
+            Loading...
+          </div>
+        )}
+        {data &&
+          data.map((item) => (
+            <div key={item.id}>
+              <div
+                className={cn(
+                  "bg-white dark:bg-dark-300 p-5 lg:text-base grid grid-cols-12 items-center",
+                  "border border-borderColor"
+                )}
+              >
+                <div className="col-span-3">
+                  <div className="flex items-center gap-1.5">
+                    <TextSmall>{item.product.name}</TextSmall>
+                    <InfoIcon className="cursor-pointer" />
+                  </div>
+                  <p className="text-sm leading-none font-medium text-primary mt-2.5">
+                    Active
+                  </p>
+                </div>
+
+                <div className="col-span-3">
+                  <TextSmall>
+                    {item.status === 0
+                      ? "Pending..."
+                      : new Date(+item.expire).toDateString()}
+                  </TextSmall>
+                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                    Expire
+                  </p>
+                </div>
+
+                <div className="col-span-1">
+                  <TextSmall>{item.id}</TextSmall>
+                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                    ID
+                  </p>
+                </div>
+
+                <div className="col-span-1">
+                  <TextSmall>{item.price}</TextSmall>
+                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                    Price
+                  </p>
+                </div>
+
+                <div className="col-span-2">
+                  <TextSmall>{item.product.plan.quantity}</TextSmall>
+                  <p className="text-sm leading-none font-medium text-grey mt-2.5">
+                    Quantity
+                  </p>
+                </div>
+
+                <div className="col-span-2 flex items-center justify-end gap-5">
+                  <ToggleBox checked />
+                  <DeleteIcon className="cursor-pointer" />
+                </div>
+              </div>
+
+              <div
+                className={cn(
+                  "bg-tertiary px-5 py-4",
+                  "flex items-center justify-between"
+                )}
+              >
+                <div className="flex gap-2">
+                  <TextSmall className="text-grey">Renewal period:</TextSmall>
+                  <TextSmall>3 Month</TextSmall>
+                </div>
+                <div className="flex gap-2">
+                  <TextSmall className="text-grey">Price:</TextSmall>
+                  <TextSmall>200$ / 3 Month</TextSmall>
+                </div>
+              </div>
+            </div>
+          ))}
+      </div>
+    </div>
+  );
+};
+export default OrdersWithRenewal;

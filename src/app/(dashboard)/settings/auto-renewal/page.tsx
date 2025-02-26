@@ -1,5 +1,6 @@
 import Card from "@/components/Card";
 import Text from "@/components/Text";
+import DatacenterIpv4Card from "@/modules/AutoRenewal/DatacenterIpv4Card";
 import ResidentialCard from "@/modules/AutoRenewal/ResidentialCard";
 import TotalOrders from "@/modules/AutoRenewal/TotalOrders";
 
@@ -18,6 +19,7 @@ const AutoRenewal = () => {
       </div>
 
       <ResidentialCard className="mt-10" />
+      <DatacenterIpv4Card className="mt-5" />
     </div>
   );
 };
