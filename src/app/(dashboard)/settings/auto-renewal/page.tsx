@@ -10,7 +10,7 @@ import TotalOrders from "@/modules/AutoRenewal/TotalOrders";
 const AutoRenewal = () => {
   return (
     <div className="lg:max-w-880 mx-auto">
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <TotalOrders />
         <Card className="flex flex-col gap-2">
           <p className="text-lg font-medium">About Auto Renewal</p>

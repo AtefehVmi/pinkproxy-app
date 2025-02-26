@@ -77,7 +77,7 @@ const OrdersWithRenewalStatic = ({ className }: { className?: string }) => {
               <div
                 className={cn(
                   "bg-white dark:bg-dark-300 p-5 lg:text-base grid grid-cols-12 items-center",
-                  "border border-borderColor"
+                  "border border-borderColor xl:overflow-visible overflow-x-auto items-stretch min-w-[700px]"
                 )}
               >
                 <div className="col-span-3">
@@ -133,7 +133,7 @@ const OrdersWithRenewalStatic = ({ className }: { className?: string }) => {
 
               <div
                 className={cn(
-                  "bg-tertiary px-5 py-4",
+                  "bg-tertiary px-5 py-4 min-w-[700px]",
                   "flex items-center justify-between"
                 )}
               >

@@ -24,18 +24,19 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
         <ToggleBox checked />
       </div>
 
-      <div className="mt-11 grid grid-cols-2 gap-10">
+      <div className="mt-11 grid grid-cols-1 md:grid-cols-2 gap-10">
         <div>
           <InputText
             label="When to add"
             placeholder="Enter value"
             endAdornment="GB"
+            className="max-w-[270px] md:max-w-full"
           />
 
           <InputText
             label="Amount to add"
             endAdornment="GB"
-            className="mt-7"
+            className="mt-7 max-w-[270px] md:max-w-full"
             value={200}
             readOnly
           />
@@ -43,8 +44,8 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
 
         <div className="bg-active p-5">
           <p className="text-lg leading-none font-medium">Budget Residential</p>
-          <div className="flex justify-between items-start mt-8">
-            <div className="flex items-baseline">
+          <div className="flex flex-col md:flex-row justify-between items-start mt-8">
+            <div className="flex items-baseline mb-3 md:mb-0">
               <p className="text-3xl leading-7 font-medium">$20</p>
               <p className="text-lg leading-none font-medium text-grey">
                 / 200 GB

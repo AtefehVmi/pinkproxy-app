@@ -9,8 +9,8 @@ import OrdersWithRenewalStatic from "./OrdersWithRenewalStatic";
 const StaticResidentialCard = ({ className }: { className?: string }) => {
   return (
     <Card className={cn(className)}>
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-3.5">
+      <div className="flex flex-col md:flex-row items-start justify-between">
+        <div className="flex items-center gap-3.5 mb-3 md:mb-0">
           <StaticImage width={46} height={46} />
           <div>
             <p className="text-lg leading-none font-medium">
@@ -26,8 +26,8 @@ const StaticResidentialCard = ({ className }: { className?: string }) => {
 
       <div className="h-px w-full bg-borderColor mt-7"></div>
 
-      <div className="flex justify-between items-center mt-7">
-        <div>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mt-7">
+        <div className="mb-3 md:mb-0">
           <p className="text-lg leading-none font-medium">
             Create auto renewal
           </p>
