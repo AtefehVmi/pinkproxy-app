@@ -34,11 +34,11 @@ const ResidentialCard = ({ className }: { className: string }) => {
               Premium Residential
             </p>
             <p className="mt-2 text-sm leading-none text-grey dark:text-dark-700">
-              Proxy status: Active
+              Proxy status: {autoTopup ? "Active" : "Inactive"}
             </p>
           </div>
         </div>
-        <ToggleBox checked />
+        <ToggleBox onChange={handleToggleChange} checked={autoTopup} />
       </div>
 
       <div className="mt-11 grid grid-cols-1 md:grid-cols-2 gap-10">
