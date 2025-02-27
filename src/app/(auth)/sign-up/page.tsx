@@ -190,7 +190,7 @@ const RegisterPage: React.FC = () => {
                 Terms of Service
               </Link>{" "}
               and{" "}
-              <Link href={"https://digiproxy.cc/privacy-polict"}>
+              <Link href={"https://digiproxy.cc/privacy-policy"}>
                 Privacy Policy
               </Link>
             </label>
