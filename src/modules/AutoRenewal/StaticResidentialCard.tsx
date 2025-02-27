@@ -3,7 +3,6 @@ import Card from "@/components/Card";
 import Text from "@/components/Text";
 import cn from "@/utils/cn";
 import StaticImage from "public/products/static_resi.svg";
-import AddIcon from "public/icons/add-circle-line.svg";
 import OrdersWithRenewalStatic from "./OrdersWithRenewalStatic";
 
 const StaticResidentialCard = ({ className }: { className?: string }) => {
