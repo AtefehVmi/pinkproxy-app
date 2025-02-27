@@ -16,9 +16,6 @@ const StaticResidentialCard = ({ className }: { className?: string }) => {
             <p className="text-lg leading-none font-medium">
               Static Residential
             </p>
-            <p className="mt-2 text-sm leading-none text-grey dark:text-dark-700">
-              Active IPS: 20
-            </p>
           </div>
         </div>
         <Button variant="tertiary">Disable all</Button>
@@ -32,12 +29,9 @@ const StaticResidentialCard = ({ className }: { className?: string }) => {
             Create auto renewal
           </p>
           <Text className="mt-2.5">
-            Connect instantly to a vast array of proxy providers
+            The selected proxies will be extended one day prior to expiring.
           </Text>
         </div>
-        <Button variant="tertiary" Icon={AddIcon}>
-          Add new
-        </Button>
       </div>
 
       <OrdersWithRenewalStatic className="mt-10" />

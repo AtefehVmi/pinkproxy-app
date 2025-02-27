@@ -3,7 +3,6 @@ import cn from "@/utils/cn";
 import TextSmall from "@/components/TextSmall";
 import ToggleBox from "@/components/ToggleBox";
 import InfoIcon from "public/icons/information-fill.svg";
-import DeleteIcon from "public/icons/delete-bin-icon.svg";
 import { Order } from "@/services/user/models";
 import { disableAutoRenewal, enableAutoRenewal } from "@/services/autoRenewal";
 import { useQueryClient } from "@tanstack/react-query";
@@ -95,14 +94,14 @@ const RenewalOrderList = ({ data, isLoading }: RenewalOrderProps) => {
                 </p>
               </div>
 
-              <div className="col-span-1">
+              <div className="col-span-2">
                 <TextSmall>${item.price.toFixed(2)}</TextSmall>
                 <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-2.5">
                   Price
                 </p>
               </div>
 
-              <div className="col-span-2">
+              <div className="col-span-1">
                 <TextSmall>{item.product.plan.quantity}</TextSmall>
                 <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-2.5">
                   Quantity
@@ -114,7 +113,6 @@ const RenewalOrderList = ({ data, isLoading }: RenewalOrderProps) => {
                   checked={item.isAutorenewEnabled}
                   onChange={(newState) => handleToggle(newState, item.id)}
                 />
-                <DeleteIcon className="cursor-pointer" />
               </div>
             </div>
 
