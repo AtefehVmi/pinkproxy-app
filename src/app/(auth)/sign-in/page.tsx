@@ -13,6 +13,7 @@ import { z } from "zod";
 import useFetch from "@/hooks/useFetch";
 import { login, loginWithGoogle } from "@/services/Api";
 import GoogleIcon from "public/icons/google.svg";
+import Captcha from "@/components/Captcha";
 // import { Turnstile } from "@marsidev/react-turnstile";
 // import { useTheme } from "next-themes";
 // import { toast } from "react-toastify";
@@ -20,7 +21,7 @@ import GoogleIcon from "public/icons/google.svg";
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().nonempty("Password is Required!"),
-  // challenge: z.string().nonempty("Captcha is required"),
+  captcha: z.string().nonempty("Captcha is required"),
   remember: z.boolean().default(false),
   code: z.string().optional(),
 });
@@ -34,7 +35,7 @@ const LoginPage: React.FC = () => {
     handleSubmit,
     register,
     getValues,
-    // setValue,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -53,9 +54,9 @@ const LoginPage: React.FC = () => {
     });
   };
 
-  // const updateCaptcha = (token: string) => {
-  //   setValue("challenge", token, { shouldValidate: true });
-  // };
+  const updateCaptcha = (token: string) => {
+    setValue("captcha", token, { shouldValidate: true });
+  };
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
     // if (!values.challenge) {
@@ -151,13 +152,7 @@ const LoginPage: React.FC = () => {
         <div className="w-full bg-borderColor h-[1px]" />
 
         <div className="flex justify-center w-full">
-          {/* <Turnstile
-            siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY!}
-            options={{
-              theme: (theme ?? "dark") as "light" | "dark",
-            }}
-            onSuccess={updateCaptcha}
-          /> */}
+          <Captcha setToken={updateCaptcha} />
         </div>
         <div className="flex flex-col gap-2">
           <Button
