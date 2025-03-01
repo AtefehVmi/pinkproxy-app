@@ -3,21 +3,45 @@
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import ToggleBox from "@/components/ToggleBox";
+import useFetch from "@/hooks/useFetch";
+import { changeAutoTopup } from "@/services/autoRenewal";
 import cn from "@/utils/cn";
 import RotatingImage from "public/icons/rotating-bg.svg";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 const ResidentialCard = ({ className }: { className: string }) => {
   const [autoTopup, setAutoTopup] = useState(true);
-  const [whenToAdd, setWhenToAdd] = useState("");
-  const [amountToAdd, setAmountToAdd] = useState(200);
+  const [whenToAdd, setWhenToAdd] = useState(1);
+  const [amountToAdd, setAmountToAdd] = useState(1);
 
-  const handleToggleChange = () => {
+  const { loading, fetch } = useFetch(changeAutoTopup, false, {
+    toastOnError: true,
+  });
+
+  const handleToggleChange = (value: boolean) => {
+    if (value) {
+      if (!whenToAdd || !amountToAdd) {
+        return toast.error("You need to add threshold and amount!");
+      }
+    }
+
     setAutoTopup((prev) => !prev);
+    fetch({
+      type: "premium",
+      enabled: value,
+      threshold: whenToAdd,
+      amount: amountToAdd,
+    }).then((resp) => {
+      toast.success(resp.message);
+    });
   };
 
   const handleWhenToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setWhenToAdd(e.target.value);
+    if (isNaN(+e.target.value)) {
+      return;
+    }
+    setWhenToAdd(+e.target.value);
   };
 
   const handleAmountToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {

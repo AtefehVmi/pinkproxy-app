@@ -6,18 +6,41 @@ import InputText from "@/components/InputText";
 import ToggleBox from "@/components/ToggleBox";
 import cn from "@/utils/cn";
 import BudgetImage from "public/products/budget_resi.svg";
+import useFetch from "@/hooks/useFetch";
+import { changeAutoTopup } from "@/services/autoRenewal";
+import { toast } from "react-toastify";
 
 const BudgetResidentialCard = ({ className }: { className: string }) => {
   const [autoTopup, setAutoTopup] = useState(true);
-  const [whenToAdd, setWhenToAdd] = useState("");
-  const [amountToAdd, setAmountToAdd] = useState(200);
+  const [whenToAdd, setWhenToAdd] = useState(1);
+  const [amountToAdd, setAmountToAdd] = useState(1);
 
-  const handleToggleChange = () => {
+  const { loading, fetch } = useFetch(changeAutoTopup, false, {
+    toastOnError: true,
+  });
+
+  const handleToggleChange = (value: boolean) => {
+    if (value) {
+      if (!whenToAdd || !amountToAdd) {
+        return toast.error("You need to add threshold and amount!");
+      }
+    }
     setAutoTopup((prev) => !prev);
+    fetch({
+      type: "budget",
+      enabled: value,
+      threshold: whenToAdd,
+      amount: amountToAdd,
+    }).then((resp) => {
+      toast.success(resp.message);
+    });
   };
 
   const handleWhenToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setWhenToAdd(e.target.value);
+    if (isNaN(+e.target.value)) {
+      return;
+    }
+    setWhenToAdd(+e.target.value);
   };
 
   const handleAmountToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {
