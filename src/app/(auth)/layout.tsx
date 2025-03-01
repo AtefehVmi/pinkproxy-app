@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Logo from "public/logo.svg";
-import AdvImage from "public/auth/adv.jpg";
-import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
