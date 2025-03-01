@@ -64,7 +64,7 @@ export async function enableEmailTFA(): Promise<any> {
 export async function disableEmailTFA(): Promise<any> {
   return await instance.post("/accounts/tfa/mail/disable");
 }
-export async function changePassword(payload: {
+export async function editProfile(payload: {
   firstName?: string;
   lastName?: string;
   email?: string;
