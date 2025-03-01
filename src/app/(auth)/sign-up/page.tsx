@@ -190,15 +190,16 @@ const RegisterPage: React.FC = () => {
                 Terms of Service
               </Link>{" "}
               and{" "}
-              <Link href={"https://digiproxy.cc/privacy-polict"}>
+              <Link href={"https://digiproxy.cc/privacy-policy"}>
                 Privacy Policy
               </Link>
             </label>
           </div>
         </div>
 
-        <div className="flex justify-center w-full">
+        <div className="flex flex-col justify-center items-center w-full gap-1.5">
           <Captcha setToken={updateCaptcha} />
+          <p className="text-red-400">{errors.captcha?.message || <></>}</p>
         </div>
         <div className="flex flex-col gap-2">
           <Button type="submit" variant="primary" className="w-full !py-3.5">

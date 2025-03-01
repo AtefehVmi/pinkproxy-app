@@ -6,7 +6,7 @@ import Modal from "@/components/Modal";
 import useDisclosure from "@/hooks/useDisclosure";
 import PencilIcon from "public/icons/pencil-fill.svg";
 import CrossIcon from "public/icons/cross.svg";
-import { changePassword } from "@/services/user";
+import { editProfile } from "@/services/user";
 import useFetch from "@/hooks/useFetch";
 import { toast } from "react-toastify";
 import { z } from "zod";
@@ -33,7 +33,7 @@ type SubmitChangePassword = z.infer<typeof changePasswordSchema>;
 const EditPasswordField = () => {
   const { onOpen, onClose, setIsOpen, isOpen } = useDisclosure();
 
-  const { fetch: changePasswordFetch } = useFetch(changePassword, false, {
+  const { fetch: changePasswordFetch } = useFetch(editProfile, false, {
     toastOnError: true,
   });
 

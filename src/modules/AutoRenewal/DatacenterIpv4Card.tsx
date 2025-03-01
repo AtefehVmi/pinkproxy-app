@@ -3,7 +3,6 @@ import Card from "@/components/Card";
 import Text from "@/components/Text";
 import cn from "@/utils/cn";
 import DatacenterIcon from "public/products/datacenter.svg";
-import AddIcon from "public/icons/add-circle-line.svg";
 import OrdersWithRenewalIpv4 from "./OrdersWithRenewalIpv4";
 
 const DatacenterIpv4Card = ({ className }: { className?: string }) => {

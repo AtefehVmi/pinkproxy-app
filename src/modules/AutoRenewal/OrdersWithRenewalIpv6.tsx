@@ -1,7 +1,5 @@
 "use client";
 
-import TextSmall from "@/components/TextSmall";
-import ToggleBox from "@/components/ToggleBox";
 import { ProductIdEnum } from "@/constants/enums";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getOrders } from "@/services/user";
