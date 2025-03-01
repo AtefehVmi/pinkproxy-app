@@ -1,23 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import ToggleBox from "@/components/ToggleBox";
 import cn from "@/utils/cn";
 import BudgetImage from "public/products/budget_resi.svg";
 import useFetch from "@/hooks/useFetch";
-import { changeAutoTopup } from "@/services/autoRenewal";
+import { changeAutoTopup, getAutoTopup } from "@/services/autoRenewal";
 import { toast } from "react-toastify";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+
+const type = "budget";
 
 const BudgetResidentialCard = ({ className }: { className: string }) => {
   const [autoTopup, setAutoTopup] = useState(true);
-  const [whenToAdd, setWhenToAdd] = useState(1);
-  const [amountToAdd, setAmountToAdd] = useState(1);
+  const [whenToAdd, setWhenToAdd] = useState<number>(0);
+  const [amountToAdd, setAmountToAdd] = useState<number>(0);
 
   const { loading, fetch } = useFetch(changeAutoTopup, false, {
     toastOnError: true,
   });
+
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.RESIDENTIAL_AUTO_TOP(type),
+    queryFn: () => getAutoTopup(type),
+  });
+
+  useEffect(() => {
+    if (!data) {
+      return;
+    }
+    setWhenToAdd(data.threshold);
+    setAmountToAdd(data.topup_amount);
+  }, [data]);
 
   const handleToggleChange = (value: boolean) => {
     if (value) {
@@ -27,7 +44,7 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
     }
     setAutoTopup((prev) => !prev);
     fetch({
-      type: "budget",
+      type: type,
       enabled: value,
       threshold: whenToAdd,
       amount: amountToAdd,
@@ -45,6 +62,19 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
 
   const handleAmountToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAmountToAdd(Number(e.target.value) || 0);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      fetch({
+        type: type,
+        enabled: autoTopup,
+        threshold: whenToAdd,
+        amount: amountToAdd,
+      }).then((resp) => {
+        toast.success(resp.message);
+      });
+    }
   };
 
   return (
@@ -73,14 +103,16 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
             className="max-w-[270px] md:max-w-full"
             value={whenToAdd}
             onChange={handleWhenToAddChange}
+            onKeyDown={handleKeyDown}
           />
 
           <InputText
-            label="Purchase below bandwidth:"
+            label="Top up:"
             endAdornment="GB"
             className="mt-5 max-w-[270px] md:max-w-full"
             value={amountToAdd}
             onChange={handleAmountToAddChange}
+            onKeyDown={handleKeyDown}
           />
         </div>
 

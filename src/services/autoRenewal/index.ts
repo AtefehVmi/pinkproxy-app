@@ -11,6 +11,12 @@ export async function changeAutoTopup(payload: {
   return await instance.post(`/payments/autorenewal/residential`, payload);
 }
 
+export async function getAutoTopup(type: string): Promise<any> {
+  return await instance.get(`/payments/autorenewal/residential`, {
+    params: { type },
+  });
+}
+
 export async function enableAutoRenewal(id: number): Promise<any> {
   return await instance.post(`/payments/autorenewal/enable/${id}`);
 }
