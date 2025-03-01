@@ -18,7 +18,7 @@ export default async function DatacenterIPV6() {
       name: "Plan 0 Month",
       desc: "Reliable for low-volume, limited data tasks.",
       price: "0",
-      tag: "Started Plan",
+      tag: "Starter Plan",
       unit: "PCS",
     },
     {
@@ -26,7 +26,7 @@ export default async function DatacenterIPV6() {
       name: "Plan 0 Month",
       desc: "Reliable access for low-mid volume, limited data tasks",
       price: "0",
-      tag: "Started Plan",
+      tag: "Starter Plan",
       unit: "PCS",
     },
     {

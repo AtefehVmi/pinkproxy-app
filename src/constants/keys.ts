@@ -12,6 +12,7 @@ export const QUERY_KEYS = {
   RESIDENTIAL_AUTO_TOP: (type: string) => ["auto_topup", type],
   ORDERS_CHARTS: ["orders", "orders_charts"],
   ORDERS: ["orders"],
+  ORDERS_RENEWAL: ["orders", "renewal"],
   TRANSACTIONS: ["transactions"],
   TRANSACTIONS_CHARTS: ["transactions", "transactions_charts"],
   REFERRAL_INFO: ["referral_info"],

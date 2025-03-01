@@ -128,9 +128,6 @@ const ResidentialCard = ({ className }: { className: string }) => {
                 / GB
               </p>
             </div>
-            <div className="bg-tertiary dark:bg-dark-600 p-2.5 text-sm leading-none font-medium text-grey dark:text-dark-700">
-              Save: 20% ($10)
-            </div>
           </div>
           <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-4">
             Automatically top up your traffic to never run out of gigs.

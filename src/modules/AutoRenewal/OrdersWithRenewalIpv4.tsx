@@ -16,8 +16,8 @@ const OrdersWithRenewalIpv4 = ({ className }: { className?: string }) => {
   const status = params.get("status") ?? 1;
 
   const { data, isLoading } = useQuery({
-    queryKey: QUERY_KEYS.ORDERS,
-    queryFn: () => getOrders(false, 50, 0),
+    queryKey: QUERY_KEYS.ORDERS_RENEWAL,
+    queryFn: () => getOrders(true, 50, 0),
     select: (data) =>
       data.filter(
         (order) =>
