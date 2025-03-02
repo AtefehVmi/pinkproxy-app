@@ -16,7 +16,7 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
     queryFn: () => getResidentialDetails(),
   });
 
-  const { data: autoTopup } = useQuery({
+  const { data: autoTopup, isLoading: topUpLoading } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_AUTO_TOP(type),
     queryFn: () => getAutoTopup(type),
   });
@@ -48,7 +48,13 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
         <TextSmall>Auto Topup</TextSmall>
         <Link href={ROUTES.AUTO_RENEWALS} className="flex gap-[10px]">
           <TextSmall className="text-grey dark:text-dark-700">
-            {autoTopup.enabled ? "Enabled" : "Disabled"}
+            {topUpLoading ? (
+              <Loader />
+            ) : autoTopup?.enabled ? (
+              "Enabled"
+            ) : (
+              "Disabled"
+            )}
           </TextSmall>
           <ChevronRightIcon />
         </Link>

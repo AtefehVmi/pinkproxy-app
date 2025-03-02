@@ -19,7 +19,7 @@ const ResidentialCard = ({ className }: { className: string }) => {
   const [whenToAdd, setWhenToAdd] = useState<number>(0);
   const [amountToAdd, setAmountToAdd] = useState<number>(0);
 
-  const { data, isLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_AUTO_TOP(type),
     queryFn: () => getAutoTopup(type),
   });
@@ -32,7 +32,7 @@ const ResidentialCard = ({ className }: { className: string }) => {
     setAmountToAdd(data.topup_amount);
   }, [data]);
 
-  const { loading, fetch } = useFetch(changeAutoTopup, false, {
+  const { fetch } = useFetch(changeAutoTopup, false, {
     toastOnError: true,
   });
 

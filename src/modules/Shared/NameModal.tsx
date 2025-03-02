@@ -14,7 +14,7 @@ import Text from "@/components/Text";
 import { toast } from "react-toastify";
 
 const NameModal = () => {
-  const { isOpen, setIsOpen, onClose } = useDisclosure();
+  const { isOpen, setIsOpen } = useDisclosure();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
 
