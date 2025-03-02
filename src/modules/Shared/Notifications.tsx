@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import NotificationIcon from "public/icons/notification-3-line.svg";
-import NotificationFillIcon from "public/icons/notif-fill.svg";
 import SettingsIcon from "public/icons/settings.svg";
 import { format, isToday, isYesterday } from "date-fns";
 
