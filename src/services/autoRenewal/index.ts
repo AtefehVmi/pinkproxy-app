@@ -24,3 +24,7 @@ export async function enableAutoRenewal(id: number): Promise<any> {
 export async function disableAutoRenewal(id: number): Promise<any> {
   return await instance.post(`/payments/autorenewal/disable/${id}`, {});
 }
+
+export async function disableAll(): Promise<any> {
+  return await instance.post(`/payments/autorenewal/disable/all`, {});
+}

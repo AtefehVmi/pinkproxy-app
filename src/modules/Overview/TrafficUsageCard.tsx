@@ -4,6 +4,7 @@ import Loader from "@/components/Loader";
 import TextSmall from "@/components/TextSmall";
 import { ProductIdEnum } from "@/constants/enums";
 import { QUERY_KEYS } from "@/constants/keys";
+import { ROUTES } from "@/constants/routes";
 import { getOrders } from "@/services/user";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
@@ -39,10 +40,10 @@ const TrafficUsageCard = ({ productId }: { productId: ProductIdEnum }) => {
 
         <div className="bg-active dark:bg-dark-400 p-3.5 mt-[30px] flex justify-between items-center">
           <TextSmall>Auto renewal</TextSmall>
-          <div className="flex gap-[10px]">
-            <TextSmall className="text-grey">Coming Soon...</TextSmall>
+          <Link href={ROUTES.AUTO_RENEWALS} className="flex gap-[10px]">
+            <TextSmall className="text-grey">Configure</TextSmall>
             <ChevronRightIcon />
-          </div>
+          </Link>
         </div>
       </div>
       <Link href={"./plans"} className="w-full">

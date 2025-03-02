@@ -3,6 +3,8 @@ import Button from "@/components/Button";
 import Loader from "@/components/Loader";
 import TextSmall from "@/components/TextSmall";
 import { QUERY_KEYS } from "@/constants/keys";
+import { ROUTES } from "@/constants/routes";
+import { getAutoTopup } from "@/services/autoRenewal";
 import { getResidentialDetails } from "@/services/residential";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
@@ -12,6 +14,11 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_DETAILS,
     queryFn: () => getResidentialDetails(),
+  });
+
+  const { data: autoTopup } = useQuery({
+    queryKey: QUERY_KEYS.RESIDENTIAL_AUTO_TOP(type),
+    queryFn: () => getAutoTopup(type),
   });
 
   const availableTraffic =
@@ -39,12 +46,12 @@ const TrafficLeftCard = ({ type }: { type: "budget" | "premium" }) => {
 
       <div className="bg-active dark:bg-dark-400 p-3.5 mt-5 flex justify-between items-center">
         <TextSmall>Auto Topup</TextSmall>
-        <div className="flex gap-[10px]">
-          <TextSmall className="text-grey dark:text-dark-600">
-            Coming Soon...
+        <Link href={ROUTES.AUTO_RENEWALS} className="flex gap-[10px]">
+          <TextSmall className="text-grey dark:text-dark-700">
+            {autoTopup.enabled ? "Enabled" : "Disabled"}
           </TextSmall>
           <ChevronRightIcon />
-        </div>
+        </Link>
       </div>
       <div className="grow flex items-end">
         <Link href={"./plans"} className="w-full">

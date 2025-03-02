@@ -5,7 +5,7 @@ import Modal from "@/components/Modal";
 import useFetch from "@/hooks/useFetch";
 import useDisclosure from "@/hooks/useDisclosure";
 import Button from "@/components/Button";
-import { editProfile, getProfile } from "@/services/user";
+import { editProfile, getNameChange, getProfile } from "@/services/user";
 import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/keys";
@@ -27,14 +27,18 @@ const NameModal = () => {
     toastOnError: true,
   });
 
+  const { data: shouldChange } = useFetch(getNameChange, true, {
+    toastOnError: true,
+  });
+
   useEffect(() => {
     if (!data) return;
-    if (!!!data.firstName || !!!data.lastName) {
+    if (shouldChange?.required || !!!data.firstName || !!!data.lastName) {
       setFirstName(data.firstName || "");
       setLastName(data.lastName || "");
       setIsOpen(true);
     }
-  }, [data, isLoading]);
+  }, [data, shouldChange, isLoading]);
 
   const handleSave = () => {
     if (firstName === "" || lastName === "") {
@@ -49,8 +53,26 @@ const NameModal = () => {
     return null;
   }
 
+  const getText = () => {
+    if (shouldChange?.required) {
+      return (
+        <>
+          Your name contains invalid or inappropriate words. Please input a
+          valid first name & last name.
+        </>
+      );
+    }
+    return (
+      <>
+        Existing customers need to fill out their profile with a First Name and
+        Last Name for our payment processor invoices, please input the preferred
+        name on the invoice.
+      </>
+    );
+  };
+
   return (
-    <Modal open={isOpen} onOpenChange={onClose}>
+    <Modal open={isOpen} onOpenChange={() => {}}>
       <Modal.Content className="p-5 lg:p-0">
         <div className="flex flex-col w-full md:w-[410px] bg-white dark:bg-dark-300 p-6 shadow-modalShadow">
           <div className="flex justify-between items-center">
@@ -59,11 +81,7 @@ const NameModal = () => {
             </h3>
           </div>
           <div className="mt-5">
-            <Text>
-              Existing customers need to fill out their profile with a First
-              Name and Last Name for our payment processor invoices, please
-              input the preferred name on the invoice.
-            </Text>
+            <Text>{getText()}</Text>
           </div>
 
           <div className="mt-[30px] flex flex-col gap-2">

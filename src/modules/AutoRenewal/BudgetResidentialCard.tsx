@@ -19,11 +19,11 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
   const [whenToAdd, setWhenToAdd] = useState<number>(0);
   const [amountToAdd, setAmountToAdd] = useState<number>(0);
 
-  const { loading, fetch } = useFetch(changeAutoTopup, false, {
+  const { fetch } = useFetch(changeAutoTopup, false, {
     toastOnError: true,
   });
 
-  const { data, isLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_AUTO_TOP(type),
     queryFn: () => getAutoTopup(type),
   });
