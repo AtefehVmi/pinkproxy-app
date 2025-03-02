@@ -30,9 +30,6 @@ const DatacenterIpv6Card = ({ className }: { className?: string }) => {
             The selected proxies will be extended one day prior to expiring.
           </Text>
         </div>
-        <Button variant="tertiary" Icon={AddIcon}>
-          Add new
-        </Button>
       </div>
 
       <OrdersWithRenewalIpv6 className="mt-10" />

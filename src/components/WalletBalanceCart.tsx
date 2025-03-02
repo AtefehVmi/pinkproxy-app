@@ -67,12 +67,12 @@ const WalletBalanceCart = () => {
         className="p-3.5 flex justify-between items-center bg-active dark:bg-dark-400 mt-4 mx-30"
       >
         <TextSmall>Auto renewal</TextSmall>
-        <div className="flex items-center gap-2.5">
+        <Link href={ROUTES.AUTO_RENEWALS} className="flex items-center gap-2.5">
           <TextSmall className="text-grey dark:text-dark-700">
-            Coming Soon...
+            Configure
           </TextSmall>
           <ChevronRight />
-        </div>
+        </Link>
       </Link>
     </div>
   );

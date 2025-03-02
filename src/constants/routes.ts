@@ -24,6 +24,7 @@ export const ROUTES = {
   DATACENTER_PLANS: "/datacenter-ipv4/plans",
   CART: "/cart",
   SETTINGS: "/settings",
+  AUTO_RENEWALS: "/settings/auto-renewal",
   REFERRALS: "/referrals",
 
   //

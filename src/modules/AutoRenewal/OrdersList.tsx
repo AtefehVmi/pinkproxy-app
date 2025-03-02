@@ -31,8 +31,6 @@ const RenewalOrderList = ({ data, isLoading }: RenewalOrderProps) => {
     }
   };
 
-  console.log(data);
-
   return (
     <div className="flex flex-col gap-5 mt-5 xl:overflow-visible overflow-x-auto items-stretch">
       {!isLoading && !(data && data.length) && (

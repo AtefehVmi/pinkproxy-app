@@ -1,27 +1,80 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import ToggleBox from "@/components/ToggleBox";
 import cn from "@/utils/cn";
 import BudgetImage from "public/products/budget_resi.svg";
+import useFetch from "@/hooks/useFetch";
+import { changeAutoTopup, getAutoTopup } from "@/services/autoRenewal";
+import { toast } from "react-toastify";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+
+const type = "budget";
 
 const BudgetResidentialCard = ({ className }: { className: string }) => {
   const [autoTopup, setAutoTopup] = useState(true);
-  const [whenToAdd, setWhenToAdd] = useState("");
-  const [amountToAdd, setAmountToAdd] = useState(200);
+  const [whenToAdd, setWhenToAdd] = useState<number>(0);
+  const [amountToAdd, setAmountToAdd] = useState<number>(0);
 
-  const handleToggleChange = () => {
+  const { fetch } = useFetch(changeAutoTopup, false, {
+    toastOnError: true,
+  });
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.RESIDENTIAL_AUTO_TOP(type),
+    queryFn: () => getAutoTopup(type),
+  });
+
+  useEffect(() => {
+    if (!data) {
+      return;
+    }
+    setWhenToAdd(data.threshold);
+    setAmountToAdd(data.topup_amount);
+  }, [data]);
+
+  const handleToggleChange = (value: boolean) => {
+    if (value) {
+      if (!whenToAdd || !amountToAdd) {
+        return toast.error("You need to add threshold and amount!");
+      }
+    }
     setAutoTopup((prev) => !prev);
+    fetch({
+      type: type,
+      enabled: value,
+      threshold: whenToAdd,
+      amount: amountToAdd,
+    }).then((resp) => {
+      toast.success(resp.message);
+    });
   };
 
   const handleWhenToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setWhenToAdd(e.target.value);
+    if (isNaN(+e.target.value)) {
+      return;
+    }
+    setWhenToAdd(+e.target.value);
   };
 
   const handleAmountToAddChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAmountToAdd(Number(e.target.value) || 0);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      fetch({
+        type: type,
+        enabled: autoTopup,
+        threshold: whenToAdd,
+        amount: amountToAdd,
+      }).then((resp) => {
+        toast.success(resp.message);
+      });
+    }
   };
 
   return (
@@ -50,14 +103,16 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
             className="max-w-[270px] md:max-w-full"
             value={whenToAdd}
             onChange={handleWhenToAddChange}
+            onKeyDown={handleKeyDown}
           />
 
           <InputText
-            label="Purchase below bandwidth:"
+            label="Top up:"
             endAdornment="GB"
             className="mt-5 max-w-[270px] md:max-w-full"
             value={amountToAdd}
             onChange={handleAmountToAddChange}
+            onKeyDown={handleKeyDown}
           />
         </div>
 
@@ -69,9 +124,6 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
               <p className="text-lg leading-none font-medium text-grey dark:text-dark-700">
                 / GB
               </p>
-            </div>
-            <div className="bg-tertiary dark:bg-dark-600 p-2.5 text-sm leading-none font-medium text-grey dark:text-dark-700">
-              Save: 20% ($10)
             </div>
           </div>
           <p className="text-sm leading-none font-medium text-grey dark:text-dark-700 mt-4">

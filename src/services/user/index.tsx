@@ -64,6 +64,11 @@ export async function enableEmailTFA(): Promise<any> {
 export async function disableEmailTFA(): Promise<any> {
   return await instance.post("/accounts/tfa/mail/disable");
 }
+
+export async function getNameChange(): Promise<{ required: boolean }> {
+  return await instance.get("/accounts/name-change");
+}
+
 export async function editProfile(payload: {
   firstName?: string;
   lastName?: string;

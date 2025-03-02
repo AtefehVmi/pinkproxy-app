@@ -106,9 +106,6 @@ const Notifications = () => {
                     {notifs.map((notif) => (
                       <div className="w-full flex gap-5" key={notif.id}>
                         <div>
-                          <NotificationFillIcon />
-                        </div>
-                        <div>
                           <div className="flex justify-between">
                             <div>
                               <span className="bg-primary w-2 h-2 rounded-full"></span>
