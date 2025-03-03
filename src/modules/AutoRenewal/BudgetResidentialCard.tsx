@@ -32,6 +32,7 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
     if (!data) {
       return;
     }
+    setAutoTopup(data.enabled);
     setWhenToAdd(data.threshold);
     setAmountToAdd(data.topup_amount);
   }, [data]);
@@ -87,7 +88,7 @@ const BudgetResidentialCard = ({ className }: { className: string }) => {
               Budget Residential
             </p>
             <p className="mt-2 text-sm leading-none text-grey dark:text-dark-700">
-              Auto Topup Status:
+              Auto Topup Status: {autoTopup ? "Active" : "Inactive"}
             </p>
           </div>
         </div>

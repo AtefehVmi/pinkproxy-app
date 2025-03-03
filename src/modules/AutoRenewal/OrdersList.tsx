@@ -7,6 +7,7 @@ import { Order } from "@/services/user/models";
 import { disableAutoRenewal, enableAutoRenewal } from "@/services/autoRenewal";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
+import Tooltip from "@/components/Tooltip";
 
 interface RenewalOrderProps {
   data: Order[];
@@ -65,9 +66,13 @@ const RenewalOrderList = ({ data, isLoading }: RenewalOrderProps) => {
               <div className="col-span-3">
                 <div className="flex items-center gap-1.5">
                   <TextSmall>
-                    Datacenter {item.product.plan.productType}
+                    {item.product.plan.productType.toLocaleUpperCase()}
                   </TextSmall>
-                  <InfoIcon className="cursor-pointer" />
+                  {item.note && (
+                    <Tooltip content={item.note}>
+                      <InfoIcon className="cursor-pointer" />
+                    </Tooltip>
+                  )}
                 </div>
                 <p className="text-sm leading-none font-medium text-primary mt-2.5">
                   Active
@@ -125,7 +130,7 @@ const RenewalOrderList = ({ data, isLoading }: RenewalOrderProps) => {
                   Plan name:
                 </TextSmall>
                 <TextSmall>
-                  Datacenter {item.product.plan.productType}
+                  {item.product.plan.productType.toLocaleUpperCase()}
                 </TextSmall>
               </div>
               <div className="flex gap-2">
