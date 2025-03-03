@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 
 const type = "premium";
 
-const ResidentialCard = ({ className }: { className: string }) => {
+const ResidentialCard = ({ className }: { className?: string }) => {
   const [autoTopup, setAutoTopup] = useState(true);
   const [whenToAdd, setWhenToAdd] = useState<number>(0);
   const [amountToAdd, setAmountToAdd] = useState<number>(0);
@@ -88,7 +88,7 @@ const ResidentialCard = ({ className }: { className: string }) => {
               Premium Residential
             </p>
             <p className="mt-2 text-sm leading-none text-grey dark:text-dark-700">
-              Proxy status: {autoTopup ? "Active" : "Inactive"}
+              Auto Top Up status: {autoTopup ? "Active" : "Inactive"}
             </p>
           </div>
         </div>

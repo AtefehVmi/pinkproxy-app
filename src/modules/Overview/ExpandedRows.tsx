@@ -9,6 +9,8 @@ import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { ProductIdEnum } from "@/constants/enums";
+import Link from "next/link";
+import { ROUTES } from "@/constants/routes";
 
 const portMap = {
   "http|https": "HTTPS",
@@ -118,8 +120,9 @@ const ExpandedRows = ({ details }: { details: Order }) => {
         </div>
         {details?.product.id !== ProductIdEnum.LTE_MOBILE && (
           <div className="flex gap-3.5">
-            <Button disabled>Auto renewal</Button>
-            <Button disabled>Extend order</Button>
+            <Link href={ROUTES.AUTO_RENEWALS}>
+              <Button>Auto renewal</Button>
+            </Link>
           </div>
         )}
       </div>

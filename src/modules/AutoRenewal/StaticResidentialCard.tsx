@@ -1,4 +1,3 @@
-import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Text from "@/components/Text";
 import cn from "@/utils/cn";
@@ -17,7 +16,6 @@ const StaticResidentialCard = ({ className }: { className?: string }) => {
             </p>
           </div>
         </div>
-        <Button variant="tertiary">Disable all</Button>
       </div>
 
       <div className="h-px w-full bg-borderColor dark:bg-dark-500 mt-7"></div>
