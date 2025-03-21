@@ -72,7 +72,7 @@ const LastOrders = () => {
                   : new Date(+item.expire).toDateString()}
               </TextSmall>
               <TextSmall className="col-span-2 lg:col-span-1" responsive>
-                {item.product.amount ?? item.product.plan.quantity}
+                {item?.product?.amount ?? item.product?.plan?.quantity ?? 0}
               </TextSmall>
               <TextSmall
                 className="text-primary col-span-2 lg:col-span-2"
