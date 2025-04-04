@@ -108,14 +108,6 @@ const DepositModal: React.FC<DepositModalProps> = ({
               >
                 Cryptocurrency
               </Button>
-              <Button
-                className="!py-3 !px-[18px]"
-                variant={method === "stripe" ? "primary" : "ghost"}
-                onClick={handleChangeMethod}
-                name="stripe"
-              >
-                Stripe
-              </Button>
             </div>
           </div>
 
