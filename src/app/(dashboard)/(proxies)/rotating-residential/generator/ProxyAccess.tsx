@@ -160,7 +160,7 @@ export default function ProxyAccess({
       if (!countriesLoading) {
         countriesFetch().then((data) => {
           setCountryOptions(() =>
-            data.map((country: Country) => ({
+            data?.map((country: Country) => ({
               label: country.name,
               value: country.code,
               extra: country,

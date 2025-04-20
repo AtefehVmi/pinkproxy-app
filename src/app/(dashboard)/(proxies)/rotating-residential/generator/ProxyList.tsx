@@ -129,7 +129,7 @@ export default function ProxyList(props: PropsType) {
           ) : (
             <>
               {proxies?.length > 0 &&
-                proxies.map((proxy: string, i: number) => (
+                proxies?.map((proxy: string, i: number) => (
                   <li
                     className="text-base font-medium break-words break-all"
                     key={`${id}-${i}`}

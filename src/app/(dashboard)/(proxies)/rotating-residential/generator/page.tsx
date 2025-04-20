@@ -48,6 +48,7 @@ export default async function Generator({
         error = "Something unexpected happened!";
       }
     }
+    console.error(error);
   }
 
   return (
