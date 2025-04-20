@@ -128,7 +128,7 @@ export default function ProxyList(props: PropsType) {
             <Loader />
           ) : (
             <>
-              {proxies?.length > 0 &&
+              {Array.isArray(proxies) &&
                 proxies?.map((proxy: string, i: number) => (
                   <li
                     className="text-base font-medium break-words break-all"
