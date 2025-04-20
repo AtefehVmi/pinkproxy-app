@@ -37,7 +37,9 @@ export default async function Generator({
         location: location ?? "",
         rotation,
       });
-    } catch {
+    } catch (err) {
+      console.log(err);
+
       error = "Something unexpected happened!";
     }
 
@@ -48,7 +50,6 @@ export default async function Generator({
         error = "Something unexpected happened!";
       }
     }
-    console.error(error);
   }
 
   return (
