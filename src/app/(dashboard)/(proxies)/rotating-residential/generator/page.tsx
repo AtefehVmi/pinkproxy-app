@@ -37,6 +37,8 @@ export default async function Generator({
         location: location ?? "",
         rotation,
       });
+
+      console.log(proxies);
     } catch (err) {
       console.log(err);
 
