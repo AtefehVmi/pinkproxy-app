@@ -75,7 +75,7 @@ const General = () => {
           <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Language</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <Text>Proxy delivers versatile proxy solutions</Text>
             </div>
             <Autocomplete
               fullWidth
@@ -103,7 +103,7 @@ const General = () => {
           <div className="flex flex-col gap-1.5 lg:gap-0 md:flex-row items-start lg:items-center justify-between">
             <div className="flex flex-col gap-2">
               <TextSmall>Time format</TextSmall>
-              <Text>DigiProxy delivers versatile proxy solutions</Text>
+              <Text>Proxy delivers versatile proxy solutions</Text>
             </div>
             <Autocomplete
               fullWidth

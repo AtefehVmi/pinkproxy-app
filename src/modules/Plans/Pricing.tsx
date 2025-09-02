@@ -138,10 +138,7 @@ const Pricing: React.FC<PricingProps> = ({ products, plans }) => {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => router.push("https://dashboard.digiproxy.cc")}
-                  className="w-full"
-                >
+                <button onClick={() => router.push("/")} className="w-full">
                   Buy now
                 </button>
               </div>

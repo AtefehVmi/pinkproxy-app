@@ -61,9 +61,9 @@ export default async function BudgetResidential() {
           Icon={BudgetIcon}
           title={"Budget Residential pricing"}
           desc={
-            "DigiProxy’s budget residential proxies make it easy to bypass geo-blocks, whether you’re viewing local news, checking regional search results, or scraping international data. You can handle large-scale tasks or browse multiple sites without hitting data limits. Enjoy smooth, unrestricted access to content worldwide."
+            "proxy’s budget residential proxies make it easy to bypass geo-blocks, whether you’re viewing local news, checking regional search results, or scraping international data. You can handle large-scale tasks or browse multiple sites without hitting data limits. Enjoy smooth, unrestricted access to content worldwide."
           }
-          href="https://digiproxy.cc/products/budget-residential-proxy"
+          href="/"
         />
         <Features
           features={[

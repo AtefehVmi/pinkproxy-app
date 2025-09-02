@@ -47,23 +47,23 @@ const paymentOptions: Option<string>[] = [
 const productInfo: Record<ProductIdEnum, JSX.Element> = {
   [ProductIdEnum.RESIDENTIAL]: (
     <>
-      DigiProxy’s rotating residential proxies offer real ISP-assigned IPs,
-      helping you avoid bans, CAPTCHAs, and geo-blocks while staying completely
+      Proxy’s rotating residential proxies offer real ISP-assigned IPs, helping
+      you avoid bans, CAPTCHAs, and geo-blocks while staying completely
       anonymous. Designed for large-scale scraping, they deliver fast, reliable
       connections to extract data efficiently.
     </>
   ),
   [ProductIdEnum.ROTATING_RESIDENTIAL]: (
     <>
-      DigiProxy’s rotating residential proxies offer real ISP-assigned IPs,
-      helping you avoid bans, CAPTCHAs, and geo-blocks while staying completely
+      Proxy’s rotating residential proxies offer real ISP-assigned IPs, helping
+      you avoid bans, CAPTCHAs, and geo-blocks while staying completely
       anonymous. Designed for large-scale scraping, they deliver fast, reliable
       connections to extract data efficiently.
     </>
   ),
   [ProductIdEnum.BUDGET_RESIDENTIAL]: (
     <>
-      DigiProxy’s budget residential proxies make it easy to bypass geo-blocks,
+      Proxy’s budget residential proxies make it easy to bypass geo-blocks,
       whether you’re viewing local news, checking regional search results, or
       scraping international data. You can handle large-scale tasks or browse
       multiple sites without hitting data limits. Enjoy smooth, unrestricted
@@ -82,11 +82,11 @@ const productInfo: Record<ProductIdEnum, JSX.Element> = {
   [ProductIdEnum.IPV6_DATACENTER]: (
     <>
       Our proxies are specifically optimized for high-volume data scraping, web
-      crawling, and automation. By using a large pool of IPv6 addresses,
-      DigiProxy minimizes the likelihood of IP bans, ensuring that your bulk
-      tasks proceed smoothly and efficiently. This makes them a perfect choice
-      for those needing IPv6 proxies for bulk tasks, such as collecting massive
-      datasets from a variety of online sources.
+      crawling, and automation. By using a large pool of IPv6 addresses, Proxy
+      minimizes the likelihood of IP bans, ensuring that your bulk tasks proceed
+      smoothly and efficiently. This makes them a perfect choice for those
+      needing IPv6 proxies for bulk tasks, such as collecting massive datasets
+      from a variety of online sources.
     </>
   ),
 
@@ -101,9 +101,9 @@ const productInfo: Record<ProductIdEnum, JSX.Element> = {
   [ProductIdEnum.LTE_MOBILE]: (
     <>
       Many digital services and platforms restrict content to mobile IP
-      addresses. DigiProxy’s LTE proxies enable you to access mobile-only
-      content and services seamlessly, providing full access to mobile apps,
-      websites, and services.
+      addresses. Proxy’s LTE proxies enable you to access mobile-only content
+      and services seamlessly, providing full access to mobile apps, websites,
+      and services.
     </>
   ),
 };
@@ -351,7 +351,7 @@ const Cart = () => {
                   <Text>
                     {productInfo[productId] ?? (
                       <p>
-                        DigiProxy’s rotating residential proxies offer real
+                        Proxy’s rotating residential proxies offer real
                         ISP-assigned IPs, helping you avoid bans, CAPTCHAs, and
                         geo-blocks while staying completely anonymous. Designed
                         for large-scale scraping, they deliver fast, reliable

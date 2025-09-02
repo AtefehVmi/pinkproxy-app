@@ -19,12 +19,12 @@ const dmsans = DM_Sans({
 export const metadata: Metadata = {
   title: {
     template: "%s | Your Premium Proxy Provider",
-    default: "DigiProxy | Your Premium Proxy Provider",
+    default: "Proxy | Your Premium Proxy Provider",
   },
   description:
     "A wide range of products offered with the most affordable prices to cover all your use cases",
   openGraph: {
-    title: "DigiProxy | Your Premium Proxy Provider",
+    title: "Proxy | Your Premium Proxy Provider",
     description:
       "A wide range of products offered with the most affordable prices to cover all your use cases",
   },

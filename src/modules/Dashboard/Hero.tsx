@@ -1,9 +1,8 @@
 import DashboardImage from "public/dashboard-image.png";
 import Image from "next/image";
-import { getAnnouncements } from "@/services/Api";
 
 const Hero = async () => {
-  const data = await getAnnouncements();
+  const data = [{ title: { en: "title" }, description: { en: "desc" } }];
 
   return (
     <div className="bg-hero dark:bg-dark-900 relative pt-2.5 px-2.5 flex flex-col md:flex-row justify-between">

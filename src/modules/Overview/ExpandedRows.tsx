@@ -46,7 +46,7 @@ const ExpandedRows = ({ details }: { details: Order }) => {
 
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "DigiProxy-Proxies.txt";
+    a.download = "Proxy-Proxies.txt";
     a.click();
     a.remove();
 

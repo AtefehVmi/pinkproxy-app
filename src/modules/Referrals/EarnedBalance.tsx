@@ -56,7 +56,7 @@ const EarnedBalance = () => {
         </div>
 
         <div className="flex lg:gap-[10px] items-center cursor-pointer lg:mt-1">
-          <Link href={"https://digiproxy.cc/referrals"} target="_blank">
+          <Link href={"/"} target="_blank">
             <TextSmall className="text-grey">Learn more</TextSmall>
           </Link>
           <ChevronRight />

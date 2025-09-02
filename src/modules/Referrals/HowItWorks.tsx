@@ -15,7 +15,8 @@ import Link from "next/link";
 const HowItWorks = () => {
   const [copied, setCopied] = useState(false);
 
-  const { data: referrals, isLoading } = useQuery({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.REFERRAL_INFO,
     queryFn: () => getReferralInfo(),
   });
@@ -40,7 +41,7 @@ const HowItWorks = () => {
           You can withdraw this earned money to your balance, or as crypto.
         </Text>
         <div className="flex gap-[10px] items-center mt-5 cursor-pointer text-deepRed dark:text-dark-800">
-          <Link href={"https://digiproxy.cc/referrals"} target="_blank">
+          <Link href={"/"} target="_blank">
             <TextSmall>Learn more</TextSmall>
           </Link>
           <ChevronRight />
@@ -57,12 +58,8 @@ const HowItWorks = () => {
             <input
               readOnly
               type="text"
-              value={
-                isLoading
-                  ? "loading"
-                  : `https://digiproxy.cc/?r=${referrals?.link}`
-              }
-              placeholder="www.digiproxy/referral/link/example"
+              value={isLoading ? "loading" : `/`}
+              placeholder="/"
               className="w-full border-[1px] border-borderColor rounded-[4px] placeholder:text-base placeholder:leading-4 placeholder:font-medium placeholder:text-grey py-3 px-4 pr-12" // Added padding for the GB text
             />
             <span className="absolute inset-y-0 right-4 flex items-center text-base leading-4 text-grey font-medium">
@@ -75,9 +72,7 @@ const HowItWorks = () => {
           variant="primary"
           className="flex items-center justify-center !py-3 !px-[18px] !gap-[6px]"
           Icon={CopyIcon}
-          onClick={() =>
-            handleCopy(`https://digiproxy.cc/?r=${referrals?.link}`)
-          }
+          onClick={() => handleCopy(`/`)}
           disabled={isLoading}
         >
           {copied ? "Copied" : "Copy link"}

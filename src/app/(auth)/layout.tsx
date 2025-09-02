@@ -4,7 +4,7 @@ import Logo from "public/logo.svg";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "DigiProxy Auth",
+  title: "Proxy Auth",
   description: "Experience the best proxy experience",
 };
 
@@ -17,7 +17,7 @@ export default async function AuthLayout({
     <div className="bg-white dark:bg-dark-300 min-h-screen dark:text-dark-800">
       <header className="p-6 bg-deepPurple dark:bg-dark-100">
         <div className="m-auto max-w-[47.5rem] flex justify-between items-center">
-          <Link href={"https://digiproxy.cc"}>
+          <Link href={"/"}>
             <Logo />
           </Link>
         </div>

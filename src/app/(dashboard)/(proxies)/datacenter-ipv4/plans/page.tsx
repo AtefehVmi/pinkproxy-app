@@ -101,7 +101,7 @@ export default async function DatacenterIPV4() {
           desc={
             "Our Datacenter IPv4 Proxies provide affordable proxy services, making them an excellent choice for businesses looking to reduce costs while still accessing the speed and performance of high-quality proxies. With low latency and consistent uptime, these proxies ensure a smooth experience even for high-volume tasks."
           }
-          href="https://digiproxy.cc/products/datacenter-ipv4-proxy"
+          href="/"
         />
         <Features
           features={[

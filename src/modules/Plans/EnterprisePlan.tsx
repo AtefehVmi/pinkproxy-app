@@ -14,9 +14,9 @@ const EnterprisePlan = () => {
             Enterprise Plan
           </h4>
           <Text>
-            If you are interested in reselling Digiproxy Proxies, please reach
-            out to us for information regarding reseller pricing. We anticipate
-            the opportunity to collaborate with you.
+            If you are interested in reselling Proxy Proxies, please reach out
+            to us for information regarding reseller pricing. We anticipate the
+            opportunity to collaborate with you.
           </Text>
         </div>
       </div>

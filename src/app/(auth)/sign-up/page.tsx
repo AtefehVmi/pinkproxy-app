@@ -186,13 +186,8 @@ const RegisterPage: React.FC = () => {
               className="text-grey dark:text-dark-700 text-sm font-medium ml-2"
             >
               By pressing continue I agree to{" "}
-              <Link href={"https://digiproxy.cc/terms-of-service"}>
-                Terms of Service
-              </Link>{" "}
-              and{" "}
-              <Link href={"https://digiproxy.cc/privacy-policy"}>
-                Privacy Policy
-              </Link>
+              <Link href={"/"}>Terms of Service</Link> and{" "}
+              <Link href={"/"}>Privacy Policy</Link>
             </label>
           </div>
         </div>

@@ -101,9 +101,9 @@ export default async function DatacenterIPV6() {
           Icon={DatacenterIcon}
           title={"Datacenter IPv6 Pricing"}
           desc={
-            "Our proxies are specifically optimized for high-volume data scraping, web crawling, and automation. By using a large pool of IPv6 addresses, DigiProxy minimizes the likelihood of IP bans, ensuring that your bulk tasks proceed smoothly and efficiently. This makes them a perfect choice for those needing IPv6 proxies for bulk tasks, such as collecting massive datasets from a variety of online sources."
+            "Our proxies are specifically optimized for high-volume data scraping, web crawling, and automation. By using a large pool of IPv6 addresses, Proxy minimizes the likelihood of IP bans, ensuring that your bulk tasks proceed smoothly and efficiently. This makes them a perfect choice for those needing IPv6 proxies for bulk tasks, such as collecting massive datasets from a variety of online sources."
           }
-          href="https://digiproxy.cc/products/datacenter-ipv6-proxy"
+          href="/"
         />
         <Features
           features={[

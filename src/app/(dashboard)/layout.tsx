@@ -8,8 +8,8 @@ import NameModal from "@/modules/Shared/NameModal";
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | DigiProxy Dashboard",
-    default: "DigiProxy Dashboard",
+    template: "%s | Proxy Dashboard",
+    default: "Proxy Dashboard",
   },
 };
 

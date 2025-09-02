@@ -40,7 +40,7 @@ const SuggestionModal: React.FC<SuggestionModalProps> = ({
           <div className="flex items-start gap-[10px] mt-5">
             <Info className="min-w-5 min-h-5" />
             <Text>
-              Thank you for using DigiProxy, we greatly
+              Thank you for using Proxy, we greatly
               <br /> appreciate your suggestions.
             </Text>
           </div>
